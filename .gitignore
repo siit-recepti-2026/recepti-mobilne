@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Licna podesavanja Android Studia
+.idea/
+
+# Firebase konfiguracija, deli se van repozitorijuma
+google-services.json
