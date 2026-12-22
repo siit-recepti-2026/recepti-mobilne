@@ -31,9 +31,22 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(polja);
     }
 
-    // Opciono polje: ako postoji, mora biti tekst duzine najvise max.
+    // Opciona polja: polje moze da ne postoji ili da bude null (Firestore tako upisuje
+    // prazna polja Java objekta); ako ima vrednost, ona mora biti ispravna.
+
     function opcioniTekst(podaci, polje, max) {
-      return !(polje in podaci) || (podaci[polje] is string && podaci[polje].size() <= max);
+      return podaci.get(polje, null) == null
+        || (podaci[polje] is string && podaci[polje].size() <= max);
+    }
+
+    function opcionaLista(podaci, polje, max) {
+      return podaci.get(polje, null) == null
+        || (podaci[polje] is list && podaci[polje].size() <= max);
+    }
+
+    function opcioniBroj(podaci, polje, min, max) {
+      return podaci.get(polje, null) == null
+        || (podaci[polje] is number && podaci[polje] >= min && podaci[polje] <= max);
     }
 
     // Lokacija {drzava, region, grad, lat, lng}, ista kao poreklo recepta.
@@ -43,8 +56,12 @@ service cloud.firestore {
         && opcioniTekst(l, 'drzava', 100)
         && opcioniTekst(l, 'region', 100)
         && opcioniTekst(l, 'grad', 100)
-        && (!('lat' in l) || (l.lat is number && l.lat >= -90 && l.lat <= 90))
-        && (!('lng' in l) || (l.lng is number && l.lng >= -180 && l.lng <= 180));
+        && opcioniBroj(l, 'lat', -90, 90)
+        && opcioniBroj(l, 'lng', -180, 180);
+    }
+
+    function opcionaLokacija(podaci, polje) {
+      return podaci.get(polje, null) == null || ispravnaLokacija(podaci[polje]);
     }
 
     // Korisnici (S1)
@@ -71,7 +88,7 @@ service cloud.firestore {
       allow update: if (jaSam(uid)
           && menjaSamo(['slikaId', 'region', 'biografija'])
           && opcioniTekst(request.resource.data, 'biografija', 1000)
-          && (!('region' in request.resource.data) || ispravnaLokacija(request.resource.data.region)))
+          && opcionaLokacija(request.resource.data, 'region'))
         || (jaSam(uid)
           && menjaSamo(['brojRecepata'])
           && request.resource.data.brojRecepata is int
@@ -109,7 +126,74 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // recepti i slike (S1): dodaju se u Z8 i Z9.
-    // Ostale kolekcije dodaju njihovi vlasnici.
+    // Recepti (S1)
+
+    // Limiti su isti kao u ValidacijaRecepta i na serveru (ISS).
+    // Pojedinacne sastojke i korake proverava aplikacija, jer pravila nemaju petlje.
+    function ispravanRecept(r) {
+      return r.naziv is string && r.naziv.trim().size() > 0 && r.naziv.size() <= 200
+        && r.tipJelaId is string && r.tipJelaId.size() > 0
+        && r.tipoviObrokaIds is list && r.tipoviObrokaIds.size() >= 1 && r.tipoviObrokaIds.size() <= 20
+        && r.tipoviIshraneIds is list && r.tipoviIshraneIds.size() >= 1 && r.tipoviIshraneIds.size() <= 20
+        && r.brojPorcija is int && r.brojPorcija >= 1 && r.brojPorcija <= 100
+        && r.ukupnoVremeMin is int && r.ukupnoVremeMin >= 1 && r.ukupnoVremeMin <= 10080
+        // Glavna slika postaje obavezna u Z9, kad bude gotov rad sa slikama
+        && opcioniTekst(r, 'glavnaSlikaId', 100)
+        && opcionaLista(r, 'dodatneSlikeIds', 10)
+        && (r.get('video', null) == null
+          || (r.video is string && r.video.size() <= 500 && r.video.matches('^https?://\\S+$')))
+        && opcionaLokacija(r, 'poreklo')
+        && opcioniTekst(r, 'prica', 5000)
+        && r.sastojci is list && r.sastojci.size() >= 1 && r.sastojci.size() <= 100
+        && r.namirnicaIds is list && r.namirnicaIds.size() <= 100
+        && r.koraci is list && r.koraci.size() >= 1 && r.koraci.size() <= 50
+        && opcioniTekst(r, 'opisIzmena', 2000);
+    }
+
+    match /recepti/{receptId} {
+      // Obrisan recept vide samo autor i administrator.
+      // Zato svaki upit nad receptima mora da sadrzi uslov obrisan == false.
+      allow read: if prijavljen()
+        && (resource.data.obrisan == false || jaSam(resource.data.autorId) || jeAdmin());
+
+      // Kreira samo korisnik sa potvrdjenim emailom, i to kao autor.
+      // Korisnicko ime i region autora moraju biti iz njegovog profila,
+      // a ocena, datum i brisanje imaju pocetne vrednosti.
+      allow create: if potvrdjen()
+        && request.resource.data.keys().hasOnly([
+             'naziv', 'autorId', 'autorKorisnickoIme', 'tipJelaId', 'tipoviObrokaIds',
+             'tipoviIshraneIds', 'brojPorcija', 'ukupnoVremeMin', 'glavnaSlikaId',
+             'dodatneSlikeIds', 'video', 'poreklo', 'regionAutora', 'prica', 'sastojci',
+             'namirnicaIds', 'koraci', 'originalId', 'opisIzmena', 'prosecnaOcena',
+             'brojOcena', 'datumKreiranja', 'obrisan'])
+        && request.resource.data.autorId == request.auth.uid
+        && request.resource.data.autorKorisnickoIme
+             == get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.korisnickoIme
+        && request.resource.data.get('regionAutora', null)
+             == get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.get('region', null)
+        && request.resource.data.prosecnaOcena == 0
+        && request.resource.data.brojOcena == 0
+        && request.resource.data.obrisan == false
+        && request.resource.data.datumKreiranja == request.time
+        && (request.resource.data.get('originalId', null) == null
+          || exists(/databases/$(database)/documents/recepti/$(request.resource.data.originalId)))
+        && ispravanRecept(request.resource.data);
+
+      // Autor menja sadrzaj recepta (ista polja kao u ReceptRepository) ili ga logicki brise.
+      // Autor, datum, ocena i veza ka originalu se ne menjaju.
+      // Izmena ocene (sekcija 8) i brisanje od strane administratora (sekcija 9) dodaju se kasnije.
+      allow update: if jaSam(resource.data.autorId)
+        && resource.data.obrisan == false
+        && ((menjaSamo([
+               'naziv', 'tipJelaId', 'tipoviObrokaIds', 'tipoviIshraneIds', 'brojPorcija',
+               'ukupnoVremeMin', 'glavnaSlikaId', 'dodatneSlikeIds', 'video', 'poreklo', 'prica',
+               'sastojci', 'namirnicaIds', 'koraci', 'opisIzmena'])
+             && ispravanRecept(request.resource.data))
+          || (menjaSamo(['obrisan']) && request.resource.data.obrisan == true));
+
+      allow delete: if false;
+    }
+
+    // slike (S1) dodaju se u Z9. Ostale kolekcije dodaju njihovi vlasnici.
   }
 }
