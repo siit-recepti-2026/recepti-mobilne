@@ -151,10 +151,12 @@ service cloud.firestore {
     }
 
     match /recepti/{receptId} {
-      // Obrisan recept vide samo autor i administrator.
+      // Aktivne recepte vidi i neprijavljen korisnik (odgovor asistenata);
+      // obrisan recept vide samo autor i administrator.
       // Zato svaki upit nad receptima mora da sadrzi uslov obrisan == false.
-      allow read: if prijavljen()
-        && (resource.data.obrisan == false || jaSam(resource.data.autorId) || jeAdmin());
+      allow read: if resource.data.obrisan == false
+        || jaSam(resource.data.autorId)
+        || jeAdmin();
 
       // Kreira samo korisnik sa potvrdjenim emailom, i to kao autor.
       // Korisnicko ime i region autora moraju biti iz njegovog profila,
