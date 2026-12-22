@@ -1,0 +1,115 @@
+rules_version = '2';
+
+// Pravila pristupa za Cloud Firestore.
+// Sve sto ovde nije izricito dozvoljeno je zabranjeno.
+// Svaki vlasnik kolekcije dodaje pravila za svoju kolekciju kroz PR.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Zajednicke funkcije
+
+    function prijavljen() {
+      return request.auth != null;
+    }
+
+    // Korisnik je potvrdio email preko aktivacionog mejla.
+    function potvrdjen() {
+      return prijavljen() && request.auth.token.email_verified == true;
+    }
+
+    function jaSam(uid) {
+      return prijavljen() && request.auth.uid == uid;
+    }
+
+    function jeAdmin() {
+      return prijavljen()
+        && get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.uloga == 'ADMINISTRATOR';
+    }
+
+    // Izmena dira samo navedena polja.
+    function menjaSamo(polja) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(polja);
+    }
+
+    // Opciono polje: ako postoji, mora biti tekst duzine najvise max.
+    function opcioniTekst(podaci, polje, max) {
+      return !(polje in podaci) || (podaci[polje] is string && podaci[polje].size() <= max);
+    }
+
+    // Lokacija {drzava, region, grad, lat, lng}, ista kao poreklo recepta.
+    function ispravnaLokacija(l) {
+      return l is map
+        && l.keys().hasOnly(['drzava', 'region', 'grad', 'lat', 'lng'])
+        && opcioniTekst(l, 'drzava', 100)
+        && opcioniTekst(l, 'region', 100)
+        && opcioniTekst(l, 'grad', 100)
+        && (!('lat' in l) || (l.lat is number && l.lat >= -90 && l.lat <= 90))
+        && (!('lng' in l) || (l.lng is number && l.lng >= -180 && l.lng <= 180));
+    }
+
+    // Korisnici (S1)
+
+    match /korisnici/{uid} {
+      allow read: if prijavljen();
+
+      // Pravi se pri registraciji, u istom batch upisu kao korisnickaImena/{ime}.
+      // Uloga je uvek KORISNIK, pa niko ne moze sam sebi da dodeli administratora.
+      allow create: if jaSam(uid)
+        && request.resource.data.keys().hasOnly(
+             ['korisnickoIme', 'email', 'uloga', 'obrisan', 'brojRecepata', 'slikaId', 'region', 'biografija'])
+        && request.resource.data.korisnickoIme is string
+        && request.resource.data.korisnickoIme.matches('^[A-Za-z0-9._-]{3,50}$')
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.uloga == 'KORISNIK'
+        && request.resource.data.obrisan == false
+        && request.resource.data.brojRecepata == 0
+        && getAfter(/databases/$(database)/documents/korisnickaImena/$(request.resource.data.korisnickoIme.lower())).data.uid == uid;
+
+      // Korisnik menja samo sliku, region i biografiju. Korisnicko ime se ne menja.
+      // brojRecepata se menja samo za jedan, pri objavi ili brisanju recepta (proverava se jos u Z8).
+      // Administrator menja samo ulogu, i to samo u ADMINISTRATOR.
+      allow update: if (jaSam(uid)
+          && menjaSamo(['slikaId', 'region', 'biografija'])
+          && opcioniTekst(request.resource.data, 'biografija', 1000)
+          && (!('region' in request.resource.data) || ispravnaLokacija(request.resource.data.region)))
+        || (jaSam(uid)
+          && menjaSamo(['brojRecepata'])
+          && request.resource.data.brojRecepata is int
+          && request.resource.data.brojRecepata >= 0
+          && (request.resource.data.brojRecepata == resource.data.brojRecepata + 1
+            || request.resource.data.brojRecepata == resource.data.brojRecepata - 1))
+        || (jeAdmin()
+          && menjaSamo(['uloga'])
+          && request.resource.data.uloga == 'ADMINISTRATOR');
+
+      // Brisanje je logicko, poljem obrisan.
+      allow delete: if false;
+
+      // Omiljeni recepti: privatna lista, vidi je i menja samo vlasnik.
+      match /omiljeni/{receptId} {
+        allow read, delete: if jaSam(uid);
+        allow create: if jaSam(uid)
+          && request.resource.data.keys().hasOnly(['datumDodavanja'])
+          && request.resource.data.datumDodavanja == request.time;
+        allow update: if false;
+      }
+    }
+
+    // Korisnicka imena (S1)
+    // Id dokumenta je korisnicko ime malim slovima.
+    // Cita se bez prijave, jer prijava korisnickim imenom prvo trazi email.
+    match /korisnickaImena/{ime} {
+      allow read: if true;
+      allow create: if prijavljen()
+        && ime.matches('^[a-z0-9._-]{3,50}$')
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && getAfter(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.korisnickoIme.lower() == ime;
+      allow update, delete: if false;
+    }
+
+    // recepti i slike (S1): dodaju se u Z8 i Z9.
+    // Ostale kolekcije dodaju njihovi vlasnici.
+  }
+}
