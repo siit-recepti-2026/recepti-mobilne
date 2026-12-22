@@ -137,8 +137,7 @@ service cloud.firestore {
         && r.tipoviIshraneIds is list && r.tipoviIshraneIds.size() >= 1 && r.tipoviIshraneIds.size() <= 20
         && r.brojPorcija is int && r.brojPorcija >= 1 && r.brojPorcija <= 100
         && r.ukupnoVremeMin is int && r.ukupnoVremeMin >= 1 && r.ukupnoVremeMin <= 10080
-        // Glavna slika postaje obavezna u Z9, kad bude gotov rad sa slikama
-        && opcioniTekst(r, 'glavnaSlikaId', 100)
+        && r.glavnaSlikaId is string && r.glavnaSlikaId.size() > 0 && r.glavnaSlikaId.size() <= 100
         && opcionaLista(r, 'dodatneSlikeIds', 10)
         && (r.get('video', null) == null
           || (r.video is string && r.video.size() <= 500 && r.video.matches('^https?://\\S+$')))
@@ -196,6 +195,25 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    // slike (S1) dodaju se u Z9. Ostale kolekcije dodaju njihovi vlasnici.
+    // Slike (S1): JPEG kao Base64; svaka slika ima dokumente {id} i {id}_mala.
+    match /slike/{slikaId} {
+      // Slike recepata vidi i neprijavljen korisnik
+      allow read: if true;
+      allow create: if potvrdjen()
+        && request.resource.data.keys().hasOnly(['podaci', 'vlasnikId', 'sirina', 'visina', 'datum'])
+        && request.resource.data.vlasnikId == request.auth.uid
+        && request.resource.data.podaci is string
+        && request.resource.data.podaci.size() > 0
+        && request.resource.data.podaci.size() <= 900000
+        && request.resource.data.sirina is int
+        && request.resource.data.sirina > 0 && request.resource.data.sirina <= 1024
+        && request.resource.data.visina is int
+        && request.resource.data.visina > 0 && request.resource.data.visina <= 1024
+        && request.resource.data.datum == request.time;
+      allow update: if false;
+      allow delete: if prijavljen() && resource.data.vlasnikId == request.auth.uid;
+    }
+
+    // Ostale kolekcije dodaju njihovi vlasnici.
   }
 }

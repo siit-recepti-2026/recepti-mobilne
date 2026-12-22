@@ -23,4 +23,8 @@
     <string name="tip_pripreme_kuvanje_na_pari">Kuvanje na pari</string>
     <string name="tip_pripreme_bez_termicke_obrade">Bez termičke obrade</string>
     <string name="tip_pripreme_ostalo">Ostalo</string>
+    <string name="izbor_slike_naslov">Dodaj sliku</string>
+    <string name="izbor_slike_galerija">Iz galerije</string>
+    <string name="izbor_slike_kamera">Kamerom</string>
+    <string name="izbor_slike_bez_dozvole">Bez dozvole za kameru sliku možeš izabrati iz galerije.</string>
 </resources>
