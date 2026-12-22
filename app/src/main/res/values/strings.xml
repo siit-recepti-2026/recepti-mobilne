@@ -14,4 +14,13 @@
     <string name="izbor_namirnice_prazno">Nema namirnice sa tim nazivom.</string>
     <string name="izbor_namirnice_naziv_i_brend">%1$s (%2$s)</string>
     <string name="otkazi">Otkaži</string>
+    <string name="tip_pripreme_kuvanje">Kuvanje</string>
+    <string name="tip_pripreme_pecenje">Pečenje</string>
+    <string name="tip_pripreme_przenje">Prženje</string>
+    <string name="tip_pripreme_dinstanje">Dinstanje</string>
+    <string name="tip_pripreme_grilovanje">Grilovanje</string>
+    <string name="tip_pripreme_pohovanje">Pohovanje</string>
+    <string name="tip_pripreme_kuvanje_na_pari">Kuvanje na pari</string>
+    <string name="tip_pripreme_bez_termicke_obrade">Bez termičke obrade</string>
+    <string name="tip_pripreme_ostalo">Ostalo</string>
 </resources>

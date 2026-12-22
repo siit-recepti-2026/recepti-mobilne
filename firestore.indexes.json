@@ -1,0 +1,31 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "recepti",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "obrisan", "order": "ASCENDING" },
+        { "fieldPath": "datumKreiranja", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "recepti",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "obrisan", "order": "ASCENDING" },
+        { "fieldPath": "autorId", "order": "ASCENDING" },
+        { "fieldPath": "datumKreiranja", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "recepti",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "obrisan", "order": "ASCENDING" },
+        { "fieldPath": "originalId", "order": "ASCENDING" },
+        { "fieldPath": "datumKreiranja", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
