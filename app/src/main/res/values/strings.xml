@@ -9,4 +9,9 @@
     <string name="jedinica_kasicica">kašičica</string>
     <string name="jedinica_solja">šolja</string>
     <string name="jedinica_pakovanje">pak.</string>
+    <string name="izbor_namirnice_naslov">Izaberi namirnicu</string>
+    <string name="izbor_namirnice_pretraga">Naziv namirnice</string>
+    <string name="izbor_namirnice_prazno">Nema namirnice sa tim nazivom.</string>
+    <string name="izbor_namirnice_naziv_i_brend">%1$s (%2$s)</string>
+    <string name="otkazi">Otkaži</string>
 </resources>
