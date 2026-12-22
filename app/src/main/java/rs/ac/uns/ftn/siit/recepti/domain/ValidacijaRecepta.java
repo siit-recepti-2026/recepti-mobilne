@@ -59,6 +59,9 @@ public final class ValidacijaRecepta {
         if (recept.getUkupnoVremeMin() < MIN_VREME_MIN || recept.getUkupnoVremeMin() > MAX_VREME_MIN) {
             greske.add(new GreskaRecepta(Vrsta.VREME_PRIPREME_NEISPRAVNO));
         }
+        if (prazno(recept.getGlavnaSlikaId())) {
+            greske.add(new GreskaRecepta(Vrsta.GLAVNA_SLIKA_OBAVEZNA));
+        }
         if (recept.getDodatneSlikeIds() != null && recept.getDodatneSlikeIds().size() > MAX_DODATNIH_SLIKA) {
             greske.add(new GreskaRecepta(Vrsta.PREVISE_DODATNIH_SLIKA));
         }
