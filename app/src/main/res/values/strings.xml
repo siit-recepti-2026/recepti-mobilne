@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Recepti</string>
+    <string name="jedinica_gram">g</string>
+    <string name="jedinica_kilogram">kg</string>
+    <string name="jedinica_mililitar">ml</string>
+    <string name="jedinica_litar">l</string>
+    <string name="jedinica_komad">kom</string>
+    <string name="jedinica_kasika">kašika</string>
+    <string name="jedinica_kasicica">kašičica</string>
+    <string name="jedinica_solja">šolja</string>
+    <string name="jedinica_pakovanje">pak.</string>
 </resources>
