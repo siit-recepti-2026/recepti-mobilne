@@ -1,5 +1,6 @@
 package rs.ac.uns.ftn.siit.recepti.data.repository;
 
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -32,6 +33,20 @@ public class NamirnicaRepository {
 
     public LiveData<List<Namirnica>> getSveNamirnice() {
         return sveNamirnice;
+    }
+
+    @Nullable
+    public Namirnica pronadjiPoId(String id) {
+        List<Namirnica> sve = sveNamirnice.getValue();
+        if (sve == null) {
+            return null;
+        }
+        for (Namirnica namirnica : sve) {
+            if (namirnica.getId().equals(id)) {
+                return namirnica;
+            }
+        }
+        return null;
     }
 
     private List<Namirnica> privremeniPodaci() {
