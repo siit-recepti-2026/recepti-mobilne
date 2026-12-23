@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/pocetnaFragment" android:icon="@drawable/ic_nav_pocetna" android:title="@string/nav_pocetna" />
+    <item android:id="@+id/pretragaFragment" android:icon="@drawable/ic_nav_pretraga" android:title="@string/nav_pretraga" />
+    <item android:id="@+id/mapaFragment" android:icon="@drawable/ic_nav_mapa" android:title="@string/nav_mapa" />
+    <item android:id="@+id/namirniceFragment" android:icon="@drawable/ic_nav_namirnice" android:title="@string/nav_namirnice" />
+    <item android:id="@+id/profilFragment" android:icon="@drawable/ic_nav_profil" android:title="@string/nav_profil" />
+</menu>
