@@ -128,6 +128,13 @@ service cloud.firestore {
 
     // Recepti (S1)
 
+    // Aktivne šifarnike čitaju svi delovi aplikacije, uključujući javnu pretragu.
+    match /{kolekcija}/{stavkaId} {
+      allow read: if kolekcija in ['tipoviJela', 'tipoviObroka', 'tipoviIshrane',
+                                  'kategorijeNamirnica', 'alergeni']
+        && (resource.data.obrisan == false || jeAdmin());
+    }
+
     // Limiti su isti kao u ValidacijaRecepta i na serveru (ISS).
     // Pojedinacne sastojke i korake proverava aplikacija, jer pravila nemaju petlje.
     function ispravanRecept(r) {
