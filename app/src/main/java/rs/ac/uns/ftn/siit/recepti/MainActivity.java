@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.MenuItem;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -81,13 +82,8 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(toolbar, navigacija, konfiguracija);
         NavigationUI.setupWithNavController(donjaNavigacija, navigacija);
 
-        donjaNavigacija.setOnItemSelectedListener(stavka -> {
-            int id = stavka.getItemId();
-            if (!proveriPristup(id)) {
-                return false;
-            }
-            return NavigationUI.onNavDestinationSelected(stavka, navigacija);
-        });
+        donjaNavigacija.setOnItemSelectedListener(this::izaberiDonjuStavku);
+        donjaNavigacija.setOnItemReselectedListener(this::izaberiDonjuStavku);
         toolbar.setOnMenuItemClickListener(stavka -> {
             if (stavka.getItemId() == R.id.meni_odjava) {
                 sesija.odjavi();
@@ -152,6 +148,23 @@ public class MainActivity extends AppCompatActivity {
             getPreferences(MODE_PRIVATE).edit().putBoolean("trazena_dozvola_notifikacija", true).apply();
             dozvolaNotifikacija.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
+    }
+
+    private boolean izaberiDonjuStavku(MenuItem stavka) {
+        int id = stavka.getItemId();
+        if (!proveriPristup(id)) {
+            return false;
+        }
+        if (id == R.id.pocetnaFragment) {
+            otvoriPocetnu();
+            return true;
+        }
+        if (trenutnoOdrediste() == R.id.prijavaFragment
+                || trenutnoOdrediste() == R.id.registracijaFragment) {
+            // Napuštanje prijave ne treba da sačuva ekran za sledeći izbor kartice.
+            otvoriPocetnu();
+        }
+        return NavigationUI.onNavDestinationSelected(stavka, navigacija);
     }
 
     private boolean traziPrijavu(int odrediste) {
