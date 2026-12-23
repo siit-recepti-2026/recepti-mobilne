@@ -1,6 +1,7 @@
 package rs.ac.uns.ftn.siit.recepti;
 
 import android.os.Bundle;
+import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -67,13 +68,8 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(toolbar, navigacija, konfiguracija);
         NavigationUI.setupWithNavController(donjaNavigacija, navigacija);
 
-        donjaNavigacija.setOnItemSelectedListener(stavka -> {
-            int id = stavka.getItemId();
-            if (!proveriPristup(id)) {
-                return false;
-            }
-            return NavigationUI.onNavDestinationSelected(stavka, navigacija);
-        });
+        donjaNavigacija.setOnItemSelectedListener(this::izaberiDonjuStavku);
+        donjaNavigacija.setOnItemReselectedListener(this::izaberiDonjuStavku);
         toolbar.setOnMenuItemClickListener(stavka -> {
             if (stavka.getItemId() == R.id.meni_odjava) {
                 sesija.odjavi();
@@ -108,6 +104,23 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(Bundle outState) {
         outState.putInt(POSLE_PRIJAVE, odredistePoslePrijave);
         super.onSaveInstanceState(outState);
+    }
+
+    private boolean izaberiDonjuStavku(MenuItem stavka) {
+        int id = stavka.getItemId();
+        if (!proveriPristup(id)) {
+            return false;
+        }
+        if (id == R.id.pocetnaFragment) {
+            otvoriPocetnu();
+            return true;
+        }
+        if (trenutnoOdrediste() == R.id.prijavaFragment
+                || trenutnoOdrediste() == R.id.registracijaFragment) {
+            // Napuštanje prijave ne treba da sačuva ekran za sledeći izbor kartice.
+            otvoriPocetnu();
+        }
+        return NavigationUI.onNavDestinationSelected(stavka, navigacija);
     }
 
     private boolean traziPrijavu(int odrediste) {
