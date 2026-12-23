@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="recepti_primary">#D8CFBC</color>
+    <color name="recepti_on_primary">#302E23</color>
+    <color name="recepti_primary_container">#484437</color>
+    <color name="recepti_on_primary_container">#F2E8D4</color>
+    <color name="recepti_secondary">#D8D0BB</color>
+    <color name="recepti_on_secondary">#373223</color>
+    <color name="recepti_secondary_container">#4E4836</color>
+    <color name="recepti_on_secondary_container">#F6EBD8</color>
+    <color name="recepti_surface">#201E19</color>
+    <color name="recepti_on_surface">#F1EADF</color>
+    <color name="recepti_surface_variant">#3A362F</color>
+    <color name="recepti_on_surface_variant">#D8D1C3</color>
+    <color name="recepti_outline">#A59F90</color>
+    <color name="brendirana_namirnica">#90CAF9</color>
+</resources>

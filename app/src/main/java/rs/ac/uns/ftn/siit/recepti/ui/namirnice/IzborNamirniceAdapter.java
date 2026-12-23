@@ -2,14 +2,12 @@ package rs.ac.uns.ftn.siit.recepti.ui.namirnice;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -17,6 +15,7 @@ import java.util.List;
 
 import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
+import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazBrenda;
 
 public class IzborNamirniceAdapter
         extends RecyclerView.Adapter<IzborNamirniceAdapter.NamirnicaViewHolder> {
@@ -78,23 +77,8 @@ public class IzborNamirniceAdapter
                 tekstNaziv.setText(context.getString(R.string.izbor_namirnice_naziv_i_brend,
                         namirnica.getNaziv(), namirnica.getBrend()));
             }
-            if (namirnica.jeBrendirana()) {
-                tekstNaziv.setTextColor(bojaBrenda(context, namirnica.getBojaTeksta()));
-            } else {
-                tekstNaziv.setTextColor(obicnaBoja);
-            }
+            PrikazBrenda.oboji(tekstNaziv, namirnica, obicnaBoja);
             tekstJedinica.setText(namirnica.getMernaJedinica().getOznakaResId());
-        }
-
-        private static int bojaBrenda(Context context, String boja) {
-            if (boja != null) {
-                try {
-                    return Color.parseColor(boja);
-                } catch (IllegalArgumentException e) {
-                    // Neispravan zapis boje u bazi: koristi se podrazumevana boja ispod.
-                }
-            }
-            return ContextCompat.getColor(context, R.color.brendirana_namirnica);
         }
     }
 }
