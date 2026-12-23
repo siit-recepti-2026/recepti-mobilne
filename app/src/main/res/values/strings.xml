@@ -88,4 +88,7 @@
     <string name="kartica_ocena">★ %1$.1f (%2$d)</string>
     <string name="kartica_nema_ocena">Nema ocena</string>
     <string name="kartica_nema_slike">Bez slike</string>
+    <string name="notif_kanal_sistemske">Sistemske notifikacije</string>
+    <string name="notif_kanal_podsetnici">Podsetnici</string>
+    <string name="notif_kanal_tajmer">Tajmer kuvanja</string>
 </resources>
