@@ -1,0 +1,12 @@
+{
+  "name": "recepti-pocetni-podaci",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.mjs",
+    "test": "node --test seed.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "14.7.0"
+  }
+}

@@ -1,0 +1,1280 @@
+{
+  "tipoviJela": {
+    "supa": {
+      "naziv": "Supa",
+      "obrisan": false
+    },
+    "corba": {
+      "naziv": "Čorba",
+      "obrisan": false
+    },
+    "testenina": {
+      "naziv": "Testenina",
+      "obrisan": false
+    },
+    "pica": {
+      "naziv": "Pica",
+      "obrisan": false
+    },
+    "sendvic": {
+      "naziv": "Sendvič",
+      "obrisan": false
+    },
+    "burger": {
+      "naziv": "Burger",
+      "obrisan": false
+    },
+    "rizoto": {
+      "naziv": "Rižoto",
+      "obrisan": false
+    },
+    "jelo-od-mesa": {
+      "naziv": "Jelo od mesa",
+      "obrisan": false
+    },
+    "jelo-od-ribe": {
+      "naziv": "Jelo od ribe",
+      "obrisan": false
+    },
+    "jelo-od-povrca": {
+      "naziv": "Jelo od povrća",
+      "obrisan": false
+    },
+    "pekarski-proizvod": {
+      "naziv": "Pekarski proizvod",
+      "obrisan": false
+    },
+    "kolac": {
+      "naziv": "Kolač",
+      "obrisan": false
+    },
+    "torta": {
+      "naziv": "Torta",
+      "obrisan": false
+    },
+    "palacinke": {
+      "naziv": "Palačinke",
+      "obrisan": false
+    }
+  },
+  "tipoviObroka": {
+    "dorucak": {
+      "naziv": "Doručak",
+      "obrisan": false
+    },
+    "rucak": {
+      "naziv": "Ručak",
+      "obrisan": false
+    },
+    "vecera": {
+      "naziv": "Večera",
+      "obrisan": false
+    },
+    "glavna-jela": {
+      "naziv": "Glavna jela",
+      "obrisan": false
+    },
+    "predjela": {
+      "naziv": "Predjela",
+      "obrisan": false
+    },
+    "salate": {
+      "naziv": "Salate",
+      "obrisan": false
+    },
+    "deserti": {
+      "naziv": "Deserti",
+      "obrisan": false
+    },
+    "pica": {
+      "naziv": "Pića",
+      "obrisan": false
+    }
+  },
+  "tipoviIshrane": {
+    "vegetarijanska": {
+      "naziv": "Vegetarijanska",
+      "obrisan": false
+    },
+    "veganska": {
+      "naziv": "Veganska",
+      "obrisan": false
+    },
+    "posna": {
+      "naziv": "Posna",
+      "obrisan": false
+    },
+    "mrsna": {
+      "naziv": "Mrsna",
+      "obrisan": false
+    },
+    "hrono": {
+      "naziv": "Hrono",
+      "obrisan": false
+    },
+    "pesketarijanska": {
+      "naziv": "Pesketarijanska",
+      "obrisan": false
+    }
+  },
+  "kategorijeNamirnica": {
+    "povrce": {
+      "naziv": "Povrće",
+      "obrisan": false
+    },
+    "voce": {
+      "naziv": "Voće",
+      "obrisan": false
+    },
+    "meso": {
+      "naziv": "Meso",
+      "obrisan": false
+    },
+    "riba": {
+      "naziv": "Riba",
+      "obrisan": false
+    },
+    "mlecni": {
+      "naziv": "Mlečni proizvodi",
+      "obrisan": false
+    },
+    "zitarice": {
+      "naziv": "Žitarice",
+      "obrisan": false
+    },
+    "zacini": {
+      "naziv": "Začini",
+      "obrisan": false
+    },
+    "orasasti": {
+      "naziv": "Orašasti plodovi",
+      "obrisan": false
+    },
+    "ostalo": {
+      "naziv": "Ostalo",
+      "obrisan": false
+    }
+  },
+  "alergeni": {
+    "gluten": {
+      "naziv": "Gluten",
+      "obrisan": false,
+      "opis": "Žitarice koje sadrže gluten, poput pšenice, raži i ječma."
+    },
+    "ljuskari": {
+      "naziv": "Ljuskari",
+      "obrisan": false,
+      "opis": "Ljuskari, poput kozica, rakova i jastoga."
+    },
+    "jaja": {
+      "naziv": "Jaja",
+      "obrisan": false,
+      "opis": "Jaja i proizvodi od jaja."
+    },
+    "riba": {
+      "naziv": "Riba",
+      "obrisan": false,
+      "opis": "Riba i proizvodi od ribe."
+    },
+    "kikiriki": {
+      "naziv": "Kikiriki",
+      "obrisan": false,
+      "opis": "Kikiriki i proizvodi od kikirikija."
+    },
+    "soja": {
+      "naziv": "Soja",
+      "obrisan": false,
+      "opis": "Soja i proizvodi od soje."
+    },
+    "mleko": {
+      "naziv": "Mleko",
+      "obrisan": false,
+      "opis": "Mleko i mlečni proizvodi."
+    },
+    "orasasti-plodovi": {
+      "naziv": "Orašasti plodovi",
+      "obrisan": false,
+      "opis": "Orašasti plodovi, poput oraha, badema i lešnika."
+    },
+    "celer": {
+      "naziv": "Celer",
+      "obrisan": false,
+      "opis": "Celer i proizvodi od celera."
+    },
+    "slacica": {
+      "naziv": "Slačica",
+      "obrisan": false,
+      "opis": "Slačica i proizvodi od slačice, poput senfa."
+    },
+    "susam": {
+      "naziv": "Susam",
+      "obrisan": false,
+      "opis": "Susam i proizvodi od susama."
+    },
+    "sumpor-dioksid-i-sulfiti": {
+      "naziv": "Sumpor-dioksid i sulfiti",
+      "obrisan": false,
+      "opis": "Sumpor-dioksid i sulfiti u hrani i piću."
+    },
+    "lupina": {
+      "naziv": "Lupina",
+      "obrisan": false,
+      "opis": "Lupina i proizvodi od lupine."
+    },
+    "mekusci": {
+      "naziv": "Mekušci",
+      "obrisan": false,
+      "opis": "Mekušci, poput dagnji, lignji i hobotnice."
+    }
+  },
+  "namirnice": {
+    "krompir": {
+      "naziv": "Krompir",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "crni-luk": {
+      "naziv": "Crni luk",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "beli-luk": {
+      "naziv": "Beli luk",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "sargarepa": {
+      "naziv": "Šargarepa",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "paradajz": {
+      "naziv": "Paradajz",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "paprika": {
+      "naziv": "Paprika",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "krastavac": {
+      "naziv": "Krastavac",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "tikvica": {
+      "naziv": "Tikvica",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "jabuka": {
+      "naziv": "Jabuka",
+      "kategorijaId": "voce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "banana": {
+      "naziv": "Banana",
+      "kategorijaId": "voce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "limun": {
+      "naziv": "Limun",
+      "kategorijaId": "voce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "pomorandza": {
+      "naziv": "Pomorandža",
+      "kategorijaId": "voce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "jagoda": {
+      "naziv": "Jagoda",
+      "kategorijaId": "voce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "borovnica": {
+      "naziv": "Borovnica",
+      "kategorijaId": "voce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "pileci-file": {
+      "naziv": "Pileći file",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "cureci-file": {
+      "naziv": "Ćureći file",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "mlevena-junetina": {
+      "naziv": "Mlevena junetina",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "svinjski-file": {
+      "naziv": "Svinjski file",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "slanina": {
+      "naziv": "Slanina",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "sunka": {
+      "naziv": "Šunka",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "losos": {
+      "naziv": "Losos",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "riba"
+      ],
+      "obrisan": false
+    },
+    "tuna": {
+      "naziv": "Tuna",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "riba"
+      ],
+      "obrisan": false
+    },
+    "pastrmka": {
+      "naziv": "Pastrmka",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "riba"
+      ],
+      "obrisan": false
+    },
+    "oslic": {
+      "naziv": "Oslić",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "riba"
+      ],
+      "obrisan": false
+    },
+    "sardina": {
+      "naziv": "Sardina",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "riba"
+      ],
+      "obrisan": false
+    },
+    "n02": {
+      "naziv": "Mleko",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "jogurt": {
+      "naziv": "Jogurt",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "maslac": {
+      "naziv": "Maslac",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "kisela-pavlaka": {
+      "naziv": "Kisela pavlaka",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "pavlaka-za-kuvanje": {
+      "naziv": "Pavlaka za kuvanje",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "mocarela": {
+      "naziv": "Mocarela",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "parmezan": {
+      "naziv": "Parmezan",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "n01": {
+      "naziv": "Pšenično brašno",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten"
+      ],
+      "obrisan": false
+    },
+    "kukuruzno-brasno": {
+      "naziv": "Kukuruzno brašno",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n07": {
+      "naziv": "Pirinač",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "ovsene-pahuljice": {
+      "naziv": "Ovsene pahuljice",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten"
+      ],
+      "obrisan": false
+    },
+    "kus-kus": {
+      "naziv": "Kus-kus",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten"
+      ],
+      "obrisan": false
+    },
+    "testenina": {
+      "naziv": "Testenina",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten"
+      ],
+      "obrisan": false
+    },
+    "n05": {
+      "naziv": "So",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n06": {
+      "naziv": "Crni biber",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "mlevena-paprika": {
+      "naziv": "Mlevena paprika",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "origano": {
+      "naziv": "Origano",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "bosiljak": {
+      "naziv": "Bosiljak",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "persun": {
+      "naziv": "Peršun",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "cimet": {
+      "naziv": "Cimet",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "orah": {
+      "naziv": "Orah",
+      "kategorijaId": "orasasti",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "orasasti-plodovi"
+      ],
+      "obrisan": false
+    },
+    "badem": {
+      "naziv": "Badem",
+      "kategorijaId": "orasasti",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "orasasti-plodovi"
+      ],
+      "obrisan": false
+    },
+    "lesnik": {
+      "naziv": "Lešnik",
+      "kategorijaId": "orasasti",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "orasasti-plodovi"
+      ],
+      "obrisan": false
+    },
+    "indijski-orah": {
+      "naziv": "Indijski orah",
+      "kategorijaId": "orasasti",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "orasasti-plodovi"
+      ],
+      "obrisan": false
+    },
+    "pistac": {
+      "naziv": "Pistać",
+      "kategorijaId": "orasasti",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "orasasti-plodovi"
+      ],
+      "obrisan": false
+    },
+    "n03": {
+      "naziv": "Jaja",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "jaja"
+      ],
+      "obrisan": false
+    },
+    "suncokretovo-ulje": {
+      "naziv": "Suncokretovo ulje",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "maslinovo-ulje": {
+      "naziv": "Maslinovo ulje",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n04": {
+      "naziv": "Šećer",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "suvi-kvasac": {
+      "naziv": "Suvi kvasac",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "prasak-za-pecivo": {
+      "naziv": "Prašak za pecivo",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "voda": {
+      "naziv": "Voda",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "celer": {
+      "naziv": "Celer",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "celer"
+      ],
+      "obrisan": false
+    },
+    "vegeta": {
+      "naziv": "Vegeta",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "BRENDIRANA",
+      "brend": "Vegeta",
+      "bojaTeksta": "#B3261E",
+      "barkod": null,
+      "dozvoljenaBezKolicine": true,
+      "alergenIds": [
+        "celer"
+      ],
+      "obrisan": false
+    },
+    "hleb": {
+      "naziv": "Hleb",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten"
+      ],
+      "obrisan": false
+    },
+    "pasulj": {
+      "naziv": "Pasulj",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "leblebija": {
+      "naziv": "Leblebija",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "pecurke": {
+      "naziv": "Pečurke",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "spanac": {
+      "naziv": "Spanać",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "patlidzan": {
+      "naziv": "Patlidžan",
+      "kategorijaId": "povrce",
+      "mernaJedinica": "KOMAD",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "junece-meso": {
+      "naziv": "Juneće meso",
+      "kategorijaId": "meso",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "lignje": {
+      "naziv": "Lignje",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mekusci"
+      ],
+      "obrisan": false
+    },
+    "kozice": {
+      "naziv": "Kozice",
+      "kategorijaId": "riba",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "ljuskari"
+      ],
+      "obrisan": false
+    },
+    "feta-sir": {
+      "naziv": "Feta sir",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "senf": {
+      "naziv": "Senf",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "KASICICA",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "slacica"
+      ],
+      "obrisan": false
+    },
+    "susam": {
+      "naziv": "Susam",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "susam"
+      ],
+      "obrisan": false
+    },
+    "tahini": {
+      "naziv": "Tahini",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "susam"
+      ],
+      "obrisan": false
+    },
+    "tofu": {
+      "naziv": "Tofu",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "soja"
+      ],
+      "obrisan": false
+    },
+    "soja-sos": {
+      "naziv": "Soja sos",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten",
+        "soja"
+      ],
+      "obrisan": false
+    },
+    "crno-vino": {
+      "naziv": "Crno vino",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "sumpor-dioksid-i-sulfiti"
+      ],
+      "obrisan": false
+    },
+    "kakao": {
+      "naziv": "Kakao",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n09": {
+      "naziv": "Kikiriki",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "kikiriki"
+      ],
+      "obrisan": false
+    },
+    "med": {
+      "naziv": "Med",
+      "kategorijaId": "ostalo",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n08": {
+      "naziv": "Đumbir",
+      "kategorijaId": "zacini",
+      "mernaJedinica": "GRAM",
+      "vrsta": "GENERICKA",
+      "brend": null,
+      "bojaTeksta": null,
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [],
+      "obrisan": false
+    },
+    "n10": {
+      "naziv": "Jogurt 2,8%",
+      "kategorijaId": "mlecni",
+      "mernaJedinica": "MILILITAR",
+      "vrsta": "BRENDIRANA",
+      "brend": "Imlek",
+      "bojaTeksta": "#1E88E5",
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "mleko"
+      ],
+      "obrisan": false
+    },
+    "n11": {
+      "naziv": "Testenina penne",
+      "kategorijaId": "zitarice",
+      "mernaJedinica": "GRAM",
+      "vrsta": "BRENDIRANA",
+      "brend": "Barilla",
+      "bojaTeksta": "#E53935",
+      "barkod": null,
+      "dozvoljenaBezKolicine": false,
+      "alergenIds": [
+        "gluten",
+        "jaja"
+      ],
+      "obrisan": false
+    }
+  }
+}
