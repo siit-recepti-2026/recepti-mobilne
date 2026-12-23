@@ -1,9 +1,16 @@
 package rs.ac.uns.ftn.siit.recepti;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -23,6 +30,8 @@ import java.util.Objects;
 import rs.ac.uns.ftn.siit.recepti.data.model.StanjeSesije;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
 import rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment;
+import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeHelper;
+import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeUzivo;
 
 public class MainActivity extends AppCompatActivity {
     private static final String POSLE_PRIJAVE = "odredistePoslePrijave";
@@ -32,6 +41,11 @@ public class MainActivity extends AppCompatActivity {
     private MaterialToolbar toolbar;
     private int odredistePoslePrijave;
     private String prethodniKorisnik;
+    private NotifikacijeUzivo notifikacijeUzivo;
+    private final ActivityResultLauncher<String> dozvolaNotifikacija =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), odobrena -> {
+                if (odobrena && notifikacijeUzivo != null) notifikacijeUzivo.osvezi();
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,13 +111,43 @@ public class MainActivity extends AppCompatActivity {
                         sesija.osvezi();
                     }
                 });
+        notifikacijeUzivo = NotifikacijeUzivo.getInstance(this);
         sesija.getStanje().observe(this, this::promenjenaSesija);
+        otvoriNotifikacijeIzIntenta();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putInt(POSLE_PRIJAVE, odredistePoslePrijave);
         super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        otvoriNotifikacijeIzIntenta();
+    }
+
+    private void otvoriNotifikacijeIzIntenta() {
+        Intent intent = getIntent();
+        if (!NotifikacijeHelper.AKCIJA_OTVORI.equals(intent.getAction()) || !sesija.jePrijavljen()) return;
+        String uid = intent.getStringExtra(NotifikacijeHelper.PRIMALAC);
+        intent.setAction(null);
+        if (Objects.equals(uid, sesija.getKorisnikId())) {
+            navigacija.navigate(R.id.notifikacijeFragment, null,
+                    new NavOptions.Builder().setLaunchSingleTop(true).build());
+        }
+    }
+
+    private void proveriDozvoluNotifikacija() {
+        if (Build.VERSION.SDK_INT >= 33 && sesija.jePrijavljen()
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED
+                && !getPreferences(MODE_PRIVATE).getBoolean("trazena_dozvola_notifikacija", false)) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("trazena_dozvola_notifikacija", true).apply();
+            dozvolaNotifikacija.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     private boolean izaberiDonjuStavku(MenuItem stavka) {
@@ -182,6 +226,8 @@ public class MainActivity extends AppCompatActivity {
         } else {
             proveriPristup(trenutnoOdrediste());
         }
+        proveriDozvoluNotifikacija();
+        otvoriNotifikacijeIzIntenta();
     }
 
     private int trenutnoOdrediste() {

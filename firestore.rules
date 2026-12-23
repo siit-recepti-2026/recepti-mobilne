@@ -110,6 +110,27 @@ service cloud.firestore {
           && request.resource.data.datumDodavanja == request.time;
         allow update: if false;
       }
+
+      // Lokalni događaji pripadaju samo prijavljenom korisniku. Admin može poslati odluku.
+      // Kreiranje obaveštenja o novom predlogu/prijavi biće povezano sa tim dokumentima.
+      match /notifikacije/{notifikacijaId} {
+        allow read: if jaSam(uid);
+        allow create: if potvrdjen()
+          && ((jaSam(uid) && request.resource.data.tip in
+                ['ISTEK_ROKA', 'PLANIRANA_KUPOVINA', 'ISTEK_TAJMERA'])
+              || (jeAdmin() && request.resource.data.tip in ['ODLUKA_O_PREDLOGU', 'ODLUKA_O_PRIJAVI']))
+          && request.resource.data.keys().hasOnly(['naslov', 'tekst', 'tip', 'datum', 'procitana', 'link'])
+          && request.resource.data.naslov is string
+          && request.resource.data.naslov.size() > 0 && request.resource.data.naslov.size() <= 200
+          && request.resource.data.tekst is string
+          && request.resource.data.tekst.size() > 0 && request.resource.data.tekst.size() <= 2000
+          && request.resource.data.datum is timestamp
+          && request.resource.data.procitana == false
+          && opcioniTekst(request.resource.data, 'link', 500);
+        allow update: if jaSam(uid) && menjaSamo(['procitana'])
+          && request.resource.data.procitana is bool;
+        allow delete: if false;
+      }
     }
 
     // Korisnicka imena (S1)
