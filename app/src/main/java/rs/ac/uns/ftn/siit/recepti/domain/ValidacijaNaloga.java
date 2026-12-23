@@ -67,6 +67,11 @@ public final class ValidacijaNaloga {
         return ponovljena.equals(lozinka) ? null : Greska.LOZINKE_SE_RAZLIKUJU;
     }
 
+    // Korisnicko ime ne sme da sadrzi @, pa unos sa @ moze biti samo email.
+    public static boolean jeEmail(String unos) {
+        return unos.contains("@");
+    }
+
     // Id dokumenta u korisnickaImena: "Marko" i "marko" su isto ime.
     public static String kljucImena(String ime) {
         return ime.trim().toLowerCase(Locale.ROOT);
