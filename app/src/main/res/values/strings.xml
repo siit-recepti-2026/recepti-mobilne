@@ -74,4 +74,18 @@
     <string name="nav_prijava">Prijava</string>
     <string name="nav_registracija">Registracija</string>
     <string name="nav_odjava">Odjava</string>
+    <string name="potvrdi">Potvrdi</string>
+    <string name="ucitavanje">Učitavanje…</string>
+    <string name="pokusaj_ponovo">Pokušaj ponovo</string>
+    <string name="kartica_autor">Autor: %1$s</string>
+    <string name="kartica_tip_jela">Tip jela: %1$s</string>
+    <string name="kartica_tip_obroka">Obroci: %1$s</string>
+    <string name="kartica_tip_ishrane">Ishrana: %1$s</string>
+    <string name="kartica_alergeni">Alergeni: %1$s</string>
+    <string name="kartica_bez_alergena">Nema evidentiranih alergena</string>
+    <string name="kartica_nedostupno">Nedostupno</string>
+    <string name="kartica_porcije_vreme">%1$d porcija · %2$d min</string>
+    <string name="kartica_ocena">★ %1$.1f (%2$d)</string>
+    <string name="kartica_nema_ocena">Nema ocena</string>
+    <string name="kartica_nema_slike">Bez slike</string>
 </resources>

@@ -3,4 +3,17 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="brendirana_namirnica">#1E88E5</color>
+    <color name="recepti_primary">#565449</color>
+    <color name="recepti_on_primary">#FFFBF4</color>
+    <color name="recepti_primary_container">#E7DFCE</color>
+    <color name="recepti_on_primary_container">#222219</color>
+    <color name="recepti_secondary">#676044</color>
+    <color name="recepti_on_secondary">#FFFFFF</color>
+    <color name="recepti_secondary_container">#D8CFBC</color>
+    <color name="recepti_on_secondary_container">#242218</color>
+    <color name="recepti_surface">#FFFBF4</color>
+    <color name="recepti_on_surface">#1C1B16</color>
+    <color name="recepti_surface_variant">#EEE7D9</color>
+    <color name="recepti_on_surface_variant">#565449</color>
+    <color name="recepti_outline">#817C70</color>
 </resources>

@@ -1,8 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.Recepti" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/recepti_primary</item>
+        <item name="colorOnPrimary">@color/recepti_on_primary</item>
+        <item name="colorPrimaryContainer">@color/recepti_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/recepti_on_primary_container</item>
+        <item name="colorSecondary">@color/recepti_secondary</item>
+        <item name="colorOnSecondary">@color/recepti_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/recepti_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/recepti_on_secondary_container</item>
+        <item name="colorSurface">@color/recepti_surface</item>
+        <item name="colorOnSurface">@color/recepti_on_surface</item>
+        <item name="colorSurfaceVariant">@color/recepti_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/recepti_on_surface_variant</item>
+        <item name="colorOutline">@color/recepti_outline</item>
+        <item name="android:colorBackground">@color/recepti_surface</item>
+        <item name="android:fontFamily">sans</item>
     </style>
 
     <style name="Theme.Recepti" parent="Base.Theme.Recepti" />
