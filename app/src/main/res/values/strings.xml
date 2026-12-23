@@ -27,4 +27,26 @@
     <string name="izbor_slike_galerija">Iz galerije</string>
     <string name="izbor_slike_kamera">Kamerom</string>
     <string name="izbor_slike_bez_dozvole">Bez dozvole za kameru sliku možeš izabrati iz galerije.</string>
+    <string name="nalog_korisnicko_ime">Korisničko ime</string>
+    <string name="nalog_email">Email</string>
+    <string name="nalog_lozinka">Lozinka</string>
+    <string name="nalog_lozinka_pomoc">Najmanje 8 znakova, bar jedno slovo i jedan broj</string>
+    <string name="nalog_greska_obavezno">Ovo polje je obavezno.</string>
+    <string name="nalog_greska_ime_duzina">Korisničko ime mora imati od 3 do 50 znakova.</string>
+    <string name="nalog_greska_ime_znakovi">Dozvoljena su slova bez kvačica, brojevi i znakovi . _ -</string>
+    <string name="nalog_greska_email">Email nije u ispravnom formatu.</string>
+    <string name="nalog_greska_lozinka_duzina">Lozinka mora imati od 8 do 72 znaka.</string>
+    <string name="nalog_greska_lozinka_slovo_broj">Lozinka mora sadržati bar jedno slovo i bar jedan broj.</string>
+    <string name="nalog_greska_lozinke_razlicite">Lozinke se ne poklapaju.</string>
+    <string name="nalog_greska_ime_zauzeto">Korisničko ime je zauzeto.</string>
+    <string name="nalog_greska_email_zauzet">Nalog sa ovim emailom već postoji.</string>
+    <string name="nalog_greska_slaba_lozinka">Lozinka je preslaba.</string>
+    <string name="nalog_greska_nema_mreze">Nema internet veze. Pokušaj ponovo.</string>
+    <string name="nalog_greska_nepoznata">Došlo je do greške. Pokušaj ponovo.</string>
+    <string name="registracija_naslov">Registracija</string>
+    <string name="registracija_ponovi_lozinku">Ponovi lozinku</string>
+    <string name="registracija_dugme">Registruj se</string>
+    <string name="registracija_uspeh_naslov">Proveri email</string>
+    <string name="registracija_uspeh">Poslali smo link za aktivaciju naloga na %1$s. Otvori ga, pa se prijavi.</string>
+    <string name="registracija_na_prijavu">Na prijavu</string>
 </resources>
