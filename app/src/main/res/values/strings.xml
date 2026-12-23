@@ -63,4 +63,15 @@
     <string name="registracija_uspeh_naslov">Proveri email</string>
     <string name="registracija_uspeh">Poslali smo link za aktivaciju naloga na %1$s. Otvori ga, pa se prijavi.</string>
     <string name="registracija_na_prijavu">Na prijavu</string>
+    <string name="nav_pocetna">Početna</string>
+    <string name="nav_pretraga">Pretraga</string>
+    <string name="nav_mapa">Mapa</string>
+    <string name="nav_namirnice">Namirnice</string>
+    <string name="nav_profil">Profil</string>
+    <string name="nav_notifikacije">Notifikacije</string>
+    <string name="nav_kupovina">Kupovina</string>
+    <string name="nav_administracija">Administracija</string>
+    <string name="nav_prijava">Prijava</string>
+    <string name="nav_registracija">Registracija</string>
+    <string name="nav_odjava">Odjava</string>
 </resources>

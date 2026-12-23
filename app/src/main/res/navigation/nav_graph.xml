@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/pocetnaFragment">
+
+    <fragment android:id="@+id/pocetnaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.pocetna.PocetnaFragment" android:label="@string/nav_pocetna" />
+    <fragment android:id="@+id/pretragaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.pretraga.PretragaFragment" android:label="@string/nav_pretraga" />
+    <fragment android:id="@+id/mapaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.mapa.MapaFragment" android:label="@string/nav_mapa" />
+    <fragment android:id="@+id/namirniceFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.namirnice.NamirniceFragment" android:label="@string/nav_namirnice" />
+    <fragment android:id="@+id/profilFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.profil.ProfilFragment" android:label="@string/nav_profil" />
+    <fragment android:id="@+id/notifikacijeFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.notifikacije.NotifikacijeFragment" android:label="@string/nav_notifikacije" />
+    <fragment android:id="@+id/kupovinaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.kupovina.KupovinaFragment" android:label="@string/nav_kupovina" />
+    <fragment android:id="@+id/administracijaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.admin.AdministracijaFragment" android:label="@string/nav_administracija" />
+    <fragment android:id="@+id/prijavaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment" android:label="@string/nav_prijava" />
+    <fragment android:id="@+id/registracijaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.nalog.RegistracijaFragment" android:label="@string/nav_registracija" />
+</navigation>
