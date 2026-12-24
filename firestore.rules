@@ -152,6 +152,25 @@ service cloud.firestore {
         // Brisanje je logicko, poljem obrisan.
         allow delete: if false;
       }
+
+      // Liste za kupovinu (S2): privatne, vidi ih i menja samo vlasnik.
+      match /listeKupovine/{listaId} {
+        allow read: if jaSam(uid);
+        allow create, update: if jaSam(uid)
+          && request.resource.data.keys().hasOnly(
+               ['naziv', 'datumKreiranja', 'planiraniDatum', 'trajna', 'arhivirana', 'stavke', 'obrisan'])
+          && request.resource.data.naziv is string
+          && request.resource.data.naziv.trim().size() > 0 && request.resource.data.naziv.size() <= 100
+          && request.resource.data.datumKreiranja is timestamp
+          && (request.resource.data.get('planiraniDatum', null) == null
+            || request.resource.data.planiraniDatum is timestamp)
+          && request.resource.data.trajna is bool
+          && request.resource.data.arhivirana is bool
+          && request.resource.data.stavke is list && request.resource.data.stavke.size() <= 200
+          && request.resource.data.obrisan is bool;
+        // Brisanje je logicko, poljem obrisan.
+        allow delete: if false;
+      }
     }
 
     // Korisnicka imena (S1)
