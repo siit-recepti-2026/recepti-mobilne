@@ -131,6 +131,27 @@ service cloud.firestore {
           && request.resource.data.procitana is bool;
         allow delete: if false;
       }
+
+      // Evidencija namirnica (S2): privatna, vidi je i menja samo vlasnik.
+      match /evidencija/{stavkaId} {
+        allow read: if jaSam(uid);
+        allow create, update: if jaSam(uid)
+          && request.resource.data.keys().hasOnly(
+               ['namirnicaId', 'naziv', 'brend', 'kolicina', 'mernaJedinica',
+                'rokTrajanja', 'barkod', 'izmenjeno', 'obrisan'])
+          && opcioniTekst(request.resource.data, 'namirnicaId', 100)
+          && request.resource.data.naziv is string
+          && request.resource.data.naziv.size() > 0 && request.resource.data.naziv.size() <= 200
+          && opcioniTekst(request.resource.data, 'brend', 100)
+          && opcioniBroj(request.resource.data, 'kolicina', 0, 9999999999)
+          && opcioniTekst(request.resource.data, 'mernaJedinica', 20)
+          && opcioniTekst(request.resource.data, 'rokTrajanja', 10)
+          && opcioniTekst(request.resource.data, 'barkod', 50)
+          && request.resource.data.izmenjeno is int
+          && request.resource.data.obrisan is bool;
+        // Brisanje je logicko, poljem obrisan.
+        allow delete: if false;
+      }
     }
 
     // Korisnicka imena (S1)

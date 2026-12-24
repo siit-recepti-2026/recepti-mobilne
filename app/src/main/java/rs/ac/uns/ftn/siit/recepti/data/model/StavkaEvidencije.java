@@ -2,10 +2,11 @@ package rs.ac.uns.ftn.siit.recepti.data.model;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 import java.io.Serializable;
+import com.google.firebase.firestore.DocumentId;
 
 // Jedna namirnica iz evidencije korisnika. Obavezni su samo namirnicaId i naziv.
 public class StavkaEvidencije implements Serializable {
-
+    @DocumentId
     private String id;
     private String namirnicaId;
     private String naziv;
