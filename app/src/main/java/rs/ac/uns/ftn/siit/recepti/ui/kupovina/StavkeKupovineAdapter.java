@@ -108,9 +108,11 @@ public class StavkeKupovineAdapter extends RecyclerView.Adapter<StavkeKupovineAd
             naziv.setTextColor(obicnaBoja);
             Namirnica namirnica = NamirnicaRepository.getInstance()
                     .pronadjiPoId(stavka.getNamirnicaId());
-            if (namirnica != null && namirnica.jeBrendirana()) {
-                naziv.setText(context.getString(R.string.izbor_namirnice_naziv_i_brend,
-                        stavka.getNaziv(), namirnica.getBrend()));
+            if (namirnica != null) {
+                if (namirnica.getBrend() != null) {
+                    naziv.setText(context.getString(R.string.izbor_namirnice_naziv_i_brend,
+                            stavka.getNaziv(), namirnica.getBrend()));
+                }
                 PrikazBrenda.oboji(naziv, namirnica, obicnaBoja);
             }
 
