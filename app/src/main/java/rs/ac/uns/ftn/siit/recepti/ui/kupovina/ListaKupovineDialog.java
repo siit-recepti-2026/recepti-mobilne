@@ -36,6 +36,7 @@ public class ListaKupovineDialog extends DialogFragment {
     private EditText unosPlanirano;
     private CheckBox izborTrajna;
     private TextInputLayout poljeNaziv;
+    private TextInputLayout poljePlanirano;
     private Date planirano;
 
     public static ListaKupovineDialog napravi(ListaKupovine lista) {
@@ -56,7 +57,7 @@ public class ListaKupovineDialog extends DialogFragment {
         unosNaziv = forma.findViewById(R.id.unos_naziv_liste);
         unosPlanirano = forma.findViewById(R.id.unos_planirano);
         izborTrajna = forma.findViewById(R.id.izbor_trajna);
-        TextInputLayout poljePlanirano = forma.findViewById(R.id.polje_planirano);
+        poljePlanirano = forma.findViewById(R.id.polje_planirano);
 
         unosNaziv.setText(lista.getNaziv());
         izborTrajna.setChecked(lista.isTrajna());
@@ -95,6 +96,9 @@ public class ListaKupovineDialog extends DialogFragment {
     private void postaviPlanirano(Date termin) {
         planirano = termin;
         unosPlanirano.setText(Datumi.prikaziSaVremenom(termin));
+        poljePlanirano.setHelperText(getString(termin != null && termin.before(new Date())
+                ? R.string.podsetnik_proslo
+                : R.string.podsetnik_pomoc));
     }
 
     // Prvo se bira datum, a posle njega vreme.
@@ -127,6 +131,9 @@ public class ListaKupovineDialog extends DialogFragment {
         lista.setTrajna(izborTrajna.isChecked());
 
         new ViewModelProvider(requireParentFragment()).get(ListeKupovineViewModel.class).sacuvaj(lista);
+        if (planirano != null) {
+            DozvolaAlarma.zatrazi(requireContext());
+        }
         dismiss();
     }
 }
