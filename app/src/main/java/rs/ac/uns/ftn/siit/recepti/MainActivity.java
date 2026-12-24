@@ -29,6 +29,7 @@ import java.util.Objects;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.StanjeSesije;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
+import rs.ac.uns.ftn.siit.recepti.data.sync.EvidencijaWorker;
 import rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeHelper;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeUzivo;
@@ -213,6 +214,10 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         prethodniKorisnik = uid;
+
+        if (uid != null) {
+            EvidencijaWorker.zakazi(this, uid);
+        }
 
         if (trenutnoOdrediste() == R.id.prijavaFragment && sesija.jePrijavljen()) {
             int cilj = odredistePoslePrijave;
