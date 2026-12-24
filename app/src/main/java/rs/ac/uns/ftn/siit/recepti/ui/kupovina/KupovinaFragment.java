@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 
 import java.util.Collections;
 import java.util.List;
@@ -63,6 +65,12 @@ public class KupovinaFragment extends Fragment implements ListeKupovineAdapter.A
         }
     }
 
+    @Override
+    public void otvori(ListaKupovine lista) {
+        NavHostFragment.findNavController(this).navigate(R.id.listaKupovineFragment,
+                ListaKupovineFragment.argumenti(lista.getId()),
+                new NavOptions.Builder().setLaunchSingleTop(true).build());
+    }
     @Override
     public void izmeni(ListaKupovine lista) {
         otvoriFormu(lista);

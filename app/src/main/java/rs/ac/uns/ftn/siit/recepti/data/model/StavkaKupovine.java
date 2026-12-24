@@ -6,7 +6,7 @@ import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 
 // Jedna namirnica na listi za kupovinu. Cuva se unutar dokumenta liste.
 public class StavkaKupovine implements Serializable {
-
+    private String id;
     private String namirnicaId;
     private String naziv;
     private Double kolicina;
@@ -17,6 +17,9 @@ public class StavkaKupovine implements Serializable {
     public StavkaKupovine() {
     }
 
+    public String getId() { return id; }
+
+    public void setId(String id) { this.id = id; }
     public String getNamirnicaId() { return namirnicaId; }
     public void setNamirnicaId(String namirnicaId) { this.namirnicaId = namirnicaId; }
 

@@ -19,6 +19,8 @@ import rs.ac.uns.ftn.siit.recepti.util.Datumi;
 public class ListeKupovineAdapter extends RecyclerView.Adapter<ListeKupovineAdapter.ListaViewHolder> {
 
     public interface Akcije {
+        void otvori(ListaKupovine lista);
+
         void izmeni(ListaKupovine lista);
 
         void obrisi(ListaKupovine lista);
@@ -48,6 +50,7 @@ public class ListeKupovineAdapter extends RecyclerView.Adapter<ListeKupovineAdap
     public void onBindViewHolder(@NonNull ListaViewHolder holder, int position) {
         ListaKupovine lista = liste.get(position);
         holder.prikazi(lista);
+        holder.itemView.setOnClickListener(v -> akcije.otvori(lista));
         holder.dugmeIzmeni.setOnClickListener(v -> akcije.izmeni(lista));
         holder.dugmeObrisi.setOnClickListener(v -> akcije.obrisi(lista));
     }
