@@ -242,6 +242,29 @@ service cloud.firestore {
       allow delete: if prijavljen() && resource.data.vlasnikId == request.auth.uid;
     }
 
+    // Namirnice (S2)
+
+    function ispravnaNamirnica(n) {
+      return n.keys().hasOnly(['naziv', 'kategorijaId', 'mernaJedinica', 'vrsta', 'brend',
+                               'bojaTeksta', 'barkod', 'dozvoljenaBezKolicine', 'alergenIds', 'obrisan'])
+        && n.naziv is string && n.naziv.trim().size() > 0 && n.naziv.size() <= 200
+        && n.kategorijaId is string && n.kategorijaId.size() > 0
+        && n.mernaJedinica is string
+        && n.vrsta in ['GENERICKA', 'BRENDIRANA']
+        && opcioniTekst(n, 'brend', 100)
+        && opcioniTekst(n, 'bojaTeksta', 9)
+        && opcioniTekst(n, 'barkod', 50)
+        && n.dozvoljenaBezKolicine is bool
+        && opcionaLista(n, 'alergenIds', 20)
+        && n.obrisan is bool;
+    }
+
+    match /namirnice/{namirnicaId} {
+      // Citaju se i obrisane, jer ih stari recepti i dalje koriste. Aplikacija ih ne nudi za izbor.
+      allow read: if true;
+      allow create, update: if jeAdmin() && ispravnaNamirnica(request.resource.data);
+      allow delete: if false;
+    }
     // Ostale kolekcije dodaju njihovi vlasnici.
   }
 }

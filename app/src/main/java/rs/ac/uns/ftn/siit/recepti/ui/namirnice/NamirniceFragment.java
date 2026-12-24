@@ -44,6 +44,9 @@ public class NamirniceFragment extends Fragment implements EvidencijaAdapter.Akc
 
         stanje.ucitavanje();
         viewModel.getEvidencija().observe(getViewLifecycleOwner(), this::prikazi);
+        // Boja brendirane namirnice se zna tek kad se ucita spisak namirnica
+        viewModel.getNamirnice().observe(getViewLifecycleOwner(),
+                namirnice -> adapter.notifyDataSetChanged());
 
         view.findViewById(R.id.dugme_dodaj).setOnClickListener(v ->
                 IzborNamirniceDialog.prikazi(getChildFragmentManager()));

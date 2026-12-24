@@ -1,27 +1,35 @@
 package rs.ac.uns.ftn.siit.recepti.data.repository;
 
+import android.util.Log;
+
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.QuerySnapshot;
+
+import java.text.Collator;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
-import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
-import rs.ac.uns.ftn.siit.recepti.data.model.enums.VrstaNamirnice;
 
+// Spisak namirnica iz Firestore-a. Ucitava se jednom i vazi za celu aplikaciju.
 public class NamirnicaRepository {
+
+    private static final String OZNAKA = "NamirnicaRepository";
+    private static final String KOLEKCIJA = "namirnice";
 
     private static NamirnicaRepository instanca;
 
-    private final MutableLiveData<List<Namirnica>> sveNamirnice;
+    private final MutableLiveData<List<Namirnica>> sveNamirnice = new MutableLiveData<>();
+    private ListenerRegistration slusac;
 
     private NamirnicaRepository() {
-        // Privremeni podaci dok ne postoje Firebase projekat (Z6) i početni podaci (Z5).
-        sveNamirnice = new MutableLiveData<>(privremeniPodaci());
     }
 
     public static synchronized NamirnicaRepository getInstance() {
@@ -31,13 +39,18 @@ public class NamirnicaRepository {
         return instanca;
     }
 
+    // Lista sadrzi i obrisane namirnice, jer ih stari recepti i dalje koriste.
     public LiveData<List<Namirnica>> getSveNamirnice() {
+        if (slusac == null) {
+            slusac = FirebaseFirestore.getInstance().collection(KOLEKCIJA)
+                    .addSnapshotListener(this::primi);
+        }
         return sveNamirnice;
     }
 
     @Nullable
     public Namirnica pronadjiPoId(String id) {
-        List<Namirnica> sve = sveNamirnice.getValue();
+        List<Namirnica> sve = getSveNamirnice().getValue();
         if (sve == null) {
             return null;
         }
@@ -49,41 +62,23 @@ public class NamirnicaRepository {
         return null;
     }
 
-    private List<Namirnica> privremeniPodaci() {
-        List<Namirnica> lista = new ArrayList<>();
-        lista.add(new Namirnica("n01", "Brašno", "zitarice", MernaJedinica.GRAM,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.singletonList("gluten")));
-        lista.add(new Namirnica("n02", "Mleko", "mlecni", MernaJedinica.LITAR,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.singletonList("mleko")));
-        lista.add(new Namirnica("n03", "Jaja", "ostalo", MernaJedinica.KOMAD,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.singletonList("jaja")));
-        lista.add(new Namirnica("n04", "Šećer", "ostalo", MernaJedinica.GRAM,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.emptyList()));
-        lista.add(new Namirnica("n05", "So", "zacini", MernaJedinica.KASICICA,
-                VrstaNamirnice.GENERICKA, null, null, null, true,
-                Collections.emptyList()));
-        lista.add(new Namirnica("n06", "Biber", "zacini", MernaJedinica.KASICICA,
-                VrstaNamirnice.GENERICKA, null, null, null, true,
-                Collections.emptyList()));
-        lista.add(new Namirnica("n07", "Pirinač", "zitarice", MernaJedinica.GRAM,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.emptyList()));
-        lista.add(new Namirnica("n08", "Đumbir", "zacini", MernaJedinica.GRAM,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.emptyList()));
-        lista.add(new Namirnica("n09", "Kikiriki", "orasasti", MernaJedinica.GRAM,
-                VrstaNamirnice.GENERICKA, null, null, null, false,
-                Collections.singletonList("kikiriki")));
-        lista.add(new Namirnica("n10", "Jogurt 2,8%", "mlecni", MernaJedinica.MILILITAR,
-                VrstaNamirnice.BRENDIRANA, "Imlek", "#1E88E5", null, false,
-                Collections.singletonList("mleko")));
-        lista.add(new Namirnica("n11", "Testenina penne", "zitarice", MernaJedinica.GRAM,
-                VrstaNamirnice.BRENDIRANA, "Barilla", "#E53935", null, false,
-                Arrays.asList("gluten", "jaja")));
-        return lista;
+    private void primi(@Nullable QuerySnapshot snimak, @Nullable FirebaseFirestoreException greska) {
+        if (greska != null) {
+            Log.w(OZNAKA, "Namirnice nisu ucitane", greska);
+            // Firestore posle greske prekida slusanje, pa ce sledeci poziv pokusati ponovo
+            slusac = null;
+            return;
+        }
+        if (snimak != null) {
+            sveNamirnice.setValue(sortirane(snimak.toObjects(Namirnica.class)));
+        }
+    }
+
+    private static List<Namirnica> sortirane(List<Namirnica> namirnice) {
+        // Collator zna srpski redosled slova: c, č, ć, d, dž, đ...
+        Collator redosled = Collator.getInstance(Locale.forLanguageTag("sr-Latn"));
+        List<Namirnica> rezultat = new ArrayList<>(namirnice);
+        rezultat.sort((a, b) -> redosled.compare(a.getNaziv(), b.getNaziv()));
+        return rezultat;
     }
 }
