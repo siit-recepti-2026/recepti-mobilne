@@ -1,9 +1,10 @@
 package rs.ac.uns.ftn.siit.recepti.data.model;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
+import java.io.Serializable;
 
 // Jedna namirnica iz evidencije korisnika. Obavezni su samo namirnicaId i naziv.
-public class StavkaEvidencije {
+public class StavkaEvidencije implements Serializable {
 
     private String id;
     private String namirnicaId;

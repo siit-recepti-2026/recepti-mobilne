@@ -91,4 +91,19 @@
     <string name="notif_kanal_sistemske">Sistemske notifikacije</string>
     <string name="notif_kanal_podsetnici">Podsetnici</string>
     <string name="notif_kanal_tajmer">Tajmer kuvanja</string>
+    <string name="evidencija_prazna">Evidencija je prazna. Dodaj prvu namirnicu.</string>
+    <string name="evidencija_dodaj">Dodaj namirnicu</string>
+    <string name="evidencija_obrisi">Obriši namirnicu %1$s</string>
+    <string name="evidencija_obrisi_naslov">Obriši namirnicu?</string>
+    <string name="evidencija_obrisi_poruka">Namirnica %1$s će biti uklonjena iz evidencije.</string>
+    <string name="evidencija_kolicina_prikaz">Količina: %1$s %2$s</string>
+    <string name="evidencija_rok_prikaz">Rok: %1$s</string>
+    <string name="evidencija_brend">Brend</string>
+    <string name="evidencija_kolicina">Količina</string>
+    <string name="evidencija_kolicina_greska">Unesi broj veći od nule.</string>
+    <string name="evidencija_jedinica">Merna jedinica</string>
+    <string name="evidencija_rok">Rok trajanja</string>
+    <string name="evidencija_rok_ukloni">Ukloni rok trajanja</string>
+    <string name="sacuvaj">Sačuvaj</string>
+    <string name="obrisi">Obriši</string>
 </resources>
