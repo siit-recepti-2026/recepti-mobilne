@@ -30,6 +30,9 @@ import rs.ac.uns.ftn.siit.recepti.data.repository.NotifikacijaRepository;
 public final class NotifikacijeHelper {
     public static final String AKCIJA_OTVORI = "rs.ac.uns.ftn.siit.recepti.OTVORI_NOTIFIKACIJE";
     public static final String PRIMALAC = "primalacId";
+    public static final String LINK = "link";
+    // Vrednost polja link: klik na obavestenje otvara evidenciju namirnica
+    public static final String LINK_EVIDENCIJA = "evidencija";
     private static final String SISTEMSKE = "sistemske";
     private static final String PODSETNICI = "podsetnici";
     private static final String TAJMER = "tajmer";
@@ -84,7 +87,7 @@ public final class NotifikacijeHelper {
                         ? PODSETNICI : SISTEMSKE;
         int id = n.getId().hashCode();
         Intent intent = new Intent(context, MainActivity.class)
-                .setAction(AKCIJA_OTVORI).putExtra(PRIMALAC, uid)
+                .setAction(AKCIJA_OTVORI).putExtra(PRIMALAC, uid).putExtra(LINK, n.getLink())
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent klik = PendingIntent.getActivity(context, id, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

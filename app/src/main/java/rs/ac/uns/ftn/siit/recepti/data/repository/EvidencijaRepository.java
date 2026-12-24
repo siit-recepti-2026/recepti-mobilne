@@ -23,6 +23,7 @@ import java.util.concurrent.Executors;
 import rs.ac.uns.ftn.siit.recepti.data.local.EvidencijaDao;
 import rs.ac.uns.ftn.siit.recepti.data.model.StavkaEvidencije;
 import rs.ac.uns.ftn.siit.recepti.data.sync.EvidencijaWorker;
+import rs.ac.uns.ftn.siit.recepti.data.sync.RokTrajanjaWorker;
 
 // Evidencija namirnica. Sve izmene se prvo upisuju u lokalnu bazu, pa radi i bez interneta.
 // EvidencijaWorker ih zatim salje u Firestore, u korisnici/{uid}/evidencija.
@@ -53,6 +54,11 @@ public class EvidencijaRepository {
         return evidencijaKorisnika(korisnikId);
     }
 
+    // Direktno citanje iz baze, za poslove u pozadini. Ekrani koriste getEvidencija.
+    public List<StavkaEvidencije> ucitaj(String korisnikId) {
+        return dao.ucitaj(korisnikId);
+    }
+
     // Koristi se i za novu i za izmenjenu stavku.
     public void sacuvaj(String korisnikId, StavkaEvidencije stavka) {
         if (stavka.getId() == null) {
@@ -63,6 +69,7 @@ public class EvidencijaRepository {
             dao.sacuvaj(korisnikId, stavka);
             osvezi(korisnikId);
             EvidencijaWorker.zakazi(context, korisnikId);
+            RokTrajanjaWorker.zakazi(context, korisnikId);
         });
     }
 

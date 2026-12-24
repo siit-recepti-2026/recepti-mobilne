@@ -106,4 +106,6 @@
     <string name="evidencija_rok_ukloni">Ukloni rok trajanja</string>
     <string name="sacuvaj">Sačuvaj</string>
     <string name="obrisi">Obriši</string>
+    <string name="rok_obavestenje_naslov">Uskoro ističe rok: %1$s</string>
+    <string name="rok_obavestenje_tekst">Rok trajanja ističe %1$s</string>
 </resources>

@@ -33,6 +33,7 @@ import rs.ac.uns.ftn.siit.recepti.data.sync.EvidencijaWorker;
 import rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeHelper;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeUzivo;
+import rs.ac.uns.ftn.siit.recepti.data.sync.RokTrajanjaWorker;
 
 public class MainActivity extends AppCompatActivity {
     private static final String POSLE_PRIJAVE = "odredistePoslePrijave";
@@ -136,6 +137,11 @@ public class MainActivity extends AppCompatActivity {
         String uid = intent.getStringExtra(NotifikacijeHelper.PRIMALAC);
         intent.setAction(null);
         if (Objects.equals(uid, sesija.getKorisnikId())) {
+            if (NotifikacijeHelper.LINK_EVIDENCIJA.equals(intent.getStringExtra(NotifikacijeHelper.LINK))) {
+                BottomNavigationView donjaNavigacija = findViewById(R.id.donja_navigacija);
+                donjaNavigacija.setSelectedItemId(R.id.namirniceFragment);
+                return;
+            }
             navigacija.navigate(R.id.notifikacijeFragment, null,
                     new NavOptions.Builder().setLaunchSingleTop(true).build());
         }
@@ -217,6 +223,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (uid != null) {
             EvidencijaWorker.zakazi(this, uid);
+            RokTrajanjaWorker.zakazi(this, uid);
         }
 
         if (trenutnoOdrediste() == R.id.prijavaFragment && sesija.jePrijavljen()) {
