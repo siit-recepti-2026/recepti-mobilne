@@ -178,13 +178,16 @@ public class MainActivity extends AppCompatActivity {
         return odrediste == R.id.profilFragment
                 || odrediste == R.id.namirniceFragment
                 || odrediste == R.id.kupovinaFragment
+                || odrediste == R.id.listaKupovineFragment
                 || odrediste == R.id.notifikacijeFragment
                 || odrediste == R.id.administracijaFragment;
     }
 
     private boolean proveriPristup(int odrediste) {
         if (traziPrijavu(odrediste) && !sesija.jePrijavljen()) {
-            odredistePoslePrijave = odrediste;
+            // Jedna lista ne moze da se otvori bez svog id-ja, pa se posle prijave otvara pregled lista.
+            odredistePoslePrijave = odrediste == R.id.listaKupovineFragment
+                    ? R.id.kupovinaFragment : odrediste;
             if (trenutnoOdrediste() != R.id.prijavaFragment) {
                 navigacija.navigate(R.id.prijavaFragment, null,
                         new NavOptions.Builder()

@@ -4,7 +4,6 @@ import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 
@@ -21,8 +20,8 @@ import java.time.LocalDate;
 
 import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.StavkaEvidencije;
-import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 import rs.ac.uns.ftn.siit.recepti.domain.Kolicina;
+import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.IzborJedinice;
 import rs.ac.uns.ftn.siit.recepti.util.Datumi;
 
 // Forma za novu i za postojecu stavku evidencije. Otvara se iz NamirniceFragment.
@@ -60,7 +59,7 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         poljeKolicina = forma.findViewById(R.id.polje_kolicina);
         TextInputLayout poljeRok = forma.findViewById(R.id.polje_rok);
 
-        pripremiJedinice();
+        IzborJedinice.pripremi(izborJedinica, stavka.getMernaJedinica());
         unosBrend.setText(stavka.getBrend());
         unosKolicina.setText(Kolicina.prikazi(stavka.getKolicina()));
         // Posle okretanja telefona vazi izabrani rok, a ne onaj iz baze
@@ -93,21 +92,6 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         outState.putString(ROK, rok);
     }
 
-    private void pripremiJedinice() {
-        MernaJedinica[] jedinice = MernaJedinica.values();
-        String[] oznake = new String[jedinice.length];
-        for (int i = 0; i < jedinice.length; i++) {
-            oznake[i] = getString(jedinice[i].getOznakaResId());
-        }
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_spinner_item, oznake);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        izborJedinica.setAdapter(adapter);
-        if (stavka.getMernaJedinica() != null) {
-            izborJedinica.setSelection(stavka.getMernaJedinica().ordinal());
-        }
-    }
-
     private void postaviRok(String noviRok) {
         rok = noviRok;
         unosRok.setText(Datumi.prikazi(rok));
@@ -135,7 +119,7 @@ public class StavkaEvidencijeDialog extends DialogFragment {
 
         stavka.setBrend(brend.isEmpty() ? null : brend);
         stavka.setKolicina(kolicina);
-        stavka.setMernaJedinica(MernaJedinica.values()[izborJedinica.getSelectedItemPosition()]);
+        stavka.setMernaJedinica(IzborJedinice.procitaj(izborJedinica));
         stavka.setRokTrajanja(rok);
 
         new ViewModelProvider(requireParentFragment()).get(EvidencijaViewModel.class).sacuvaj(stavka);
