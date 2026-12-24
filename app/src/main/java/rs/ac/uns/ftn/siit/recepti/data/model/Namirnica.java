@@ -1,5 +1,6 @@
 package rs.ac.uns.ftn.siit.recepti.data.model;
 
+import com.google.firebase.firestore.DocumentId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +8,7 @@ import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.VrstaNamirnice;
 
 public class Namirnica {
-
+    @DocumentId
     private String id;
     private String naziv;
     private String kategorijaId;

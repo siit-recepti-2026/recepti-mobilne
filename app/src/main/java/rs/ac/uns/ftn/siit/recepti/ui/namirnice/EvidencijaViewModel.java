@@ -12,6 +12,8 @@ import java.util.List;
 import rs.ac.uns.ftn.siit.recepti.data.model.StavkaEvidencije;
 import rs.ac.uns.ftn.siit.recepti.data.repository.EvidencijaRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
+import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
+import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
 
 public class EvidencijaViewModel extends AndroidViewModel {
 
@@ -31,6 +33,10 @@ public class EvidencijaViewModel extends AndroidViewModel {
 
     public LiveData<List<StavkaEvidencije>> getEvidencija() {
         return evidencija;
+    }
+
+    public LiveData<List<Namirnica>> getNamirnice() {
+        return NamirnicaRepository.getInstance().getSveNamirnice();
     }
 
     public void sacuvaj(StavkaEvidencije stavka) {
