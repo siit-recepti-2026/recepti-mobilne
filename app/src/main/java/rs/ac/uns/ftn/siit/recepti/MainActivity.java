@@ -34,6 +34,8 @@ import rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeHelper;
 import rs.ac.uns.ftn.siit.recepti.util.NotifikacijeUzivo;
 import rs.ac.uns.ftn.siit.recepti.data.sync.RokTrajanjaWorker;
+import rs.ac.uns.ftn.siit.recepti.data.sync.PodsetniciKupovine;
+import rs.ac.uns.ftn.siit.recepti.ui.kupovina.ListaKupovineFragment;
 
 public class MainActivity extends AppCompatActivity {
     private static final String POSLE_PRIJAVE = "odredistePoslePrijave";
@@ -114,6 +116,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
         notifikacijeUzivo = NotifikacijeUzivo.getInstance(this);
+        PodsetniciKupovine.pokreni(this);
         sesija.getStanje().observe(this, this::promenjenaSesija);
         otvoriNotifikacijeIzIntenta();
     }
@@ -137,11 +140,21 @@ public class MainActivity extends AppCompatActivity {
         String uid = intent.getStringExtra(NotifikacijeHelper.PRIMALAC);
         intent.setAction(null);
         if (Objects.equals(uid, sesija.getKorisnikId())) {
-            if (NotifikacijeHelper.LINK_EVIDENCIJA.equals(intent.getStringExtra(NotifikacijeHelper.LINK))) {
-                BottomNavigationView donjaNavigacija = findViewById(R.id.donja_navigacija);
-                donjaNavigacija.setSelectedItemId(R.id.namirniceFragment);
-                return;
-            }
+            otvoriLink(intent.getStringExtra(NotifikacijeHelper.LINK));
+        }
+    }
+
+    private void otvoriLink(String link) {
+        if (NotifikacijeHelper.LINK_EVIDENCIJA.equals(link)) {
+            BottomNavigationView donjaNavigacija = findViewById(R.id.donja_navigacija);
+            donjaNavigacija.setSelectedItemId(R.id.namirniceFragment);
+        } else if (link != null && link.startsWith(NotifikacijeHelper.LINK_LISTA)) {
+            // Ispod liste stoji pregled svih lista, da strelica nazad vodi na njega
+            navigacija.navigate(R.id.kupovinaFragment, null,
+                    new NavOptions.Builder().setPopUpTo(R.id.pocetnaFragment, false).build());
+            navigacija.navigate(R.id.listaKupovineFragment, ListaKupovineFragment.argumenti(
+                    link.substring(NotifikacijeHelper.LINK_LISTA.length())));
+        } else {
             navigacija.navigate(R.id.notifikacijeFragment, null,
                     new NavOptions.Builder().setLaunchSingleTop(true).build());
         }

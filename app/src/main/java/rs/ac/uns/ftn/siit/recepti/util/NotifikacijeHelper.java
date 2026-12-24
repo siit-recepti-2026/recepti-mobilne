@@ -31,8 +31,12 @@ public final class NotifikacijeHelper {
     public static final String AKCIJA_OTVORI = "rs.ac.uns.ftn.siit.recepti.OTVORI_NOTIFIKACIJE";
     public static final String PRIMALAC = "primalacId";
     public static final String LINK = "link";
+
     // Vrednost polja link: klik na obavestenje otvara evidenciju namirnica
     public static final String LINK_EVIDENCIJA = "evidencija";
+
+    // Posle kose crte ide id liste za kupovinu koju klik otvara
+    public static final String LINK_LISTA = "lista/";
     private static final String SISTEMSKE = "sistemske";
     private static final String PODSETNICI = "podsetnici";
     private static final String TAJMER = "tajmer";
