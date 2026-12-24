@@ -132,4 +132,11 @@
     <string name="stavke_sve_kupljeno">Označi sve kao kupljeno</string>
     <string name="stavke_kupljeno">Kupljeno: %1$s</string>
     <string name="stavke_obrisi_poruka">Namirnica %1$s će biti uklonjena sa liste.</string>
+    <string name="podsetnik_naslov">Vreme je za kupovinu</string>
+    <string name="podsetnik_tekst">%1$s, planirano za %2$s</string>
+    <string name="podsetnik_pomoc">U izabrano vreme stiže ti podsetnik.</string>
+    <string name="podsetnik_proslo">To vreme je prošlo, pa podsetnik neće stići.</string>
+    <string name="podsetnik_dozvola_naslov">Podsetnik u tačno vreme</string>
+    <string name="podsetnik_dozvola_poruka">Da bi podsetnik stigao u minut, uključi dozvolu za alarme i podsetnike. Bez nje može malo da kasni.</string>
+    <string name="podsetnik_dozvola_otvori">Otvori podešavanja</string>
 </resources>
