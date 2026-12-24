@@ -11,8 +11,11 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.color.MaterialColors;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
@@ -21,6 +24,7 @@ import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
 import rs.ac.uns.ftn.siit.recepti.domain.Kolicina;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazBrenda;
 import rs.ac.uns.ftn.siit.recepti.util.Datumi;
+import rs.ac.uns.ftn.siit.recepti.domain.RokTrajanja;
 
 public class EvidencijaAdapter extends RecyclerView.Adapter<EvidencijaAdapter.StavkaViewHolder> {
 
@@ -70,6 +74,7 @@ public class EvidencijaAdapter extends RecyclerView.Adapter<EvidencijaAdapter.St
         private final TextView rok;
         private final View dugmeObrisi;
         private final ColorStateList obicnaBoja;
+        private final ColorStateList obicnaBojaRoka;
 
         StavkaViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -78,6 +83,7 @@ public class EvidencijaAdapter extends RecyclerView.Adapter<EvidencijaAdapter.St
             rok = itemView.findViewById(R.id.evidencija_rok);
             dugmeObrisi = itemView.findViewById(R.id.evidencija_obrisi);
             obicnaBoja = naziv.getTextColors();
+            obicnaBojaRoka = rok.getTextColors();
         }
 
         void prikazi(StavkaEvidencije stavka) {
@@ -95,11 +101,22 @@ public class EvidencijaAdapter extends RecyclerView.Adapter<EvidencijaAdapter.St
             rok.setVisibility(stavka.getRokTrajanja() != null ? View.VISIBLE : View.GONE);
             rok.setText(context.getString(R.string.evidencija_rok_prikaz,
                     Datumi.prikazi(stavka.getRokTrajanja())));
+            obojiRok(stavka.getRokTrajanja());
 
             dugmeObrisi.setContentDescription(
                     context.getString(R.string.evidencija_obrisi, stavka.getNaziv()));
         }
 
+        // Crveno je ono sto je isteklo ili uskoro istice
+        private void obojiRok(String datum) {
+            LocalDate danas = LocalDate.now();
+            if (RokTrajanja.jeIstekao(datum, danas)
+                    || RokTrajanja.uskoroIstice(datum, danas, RokTrajanja.DANA_PRE_ISTEKA)) {
+                rok.setTextColor(MaterialColors.getColor(rok, androidx.appcompat.R.attr.colorError));
+            } else {
+                rok.setTextColor(obicnaBojaRoka);
+            }
+        }
         private void prikaziNaziv(Context context, StavkaEvidencije stavka) {
             naziv.setTextColor(obicnaBoja);
             if (stavka.getBrend() == null) {
