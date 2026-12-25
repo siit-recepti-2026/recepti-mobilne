@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazStanja
+        android:id="@+id/stanje"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/sadrzaj"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="720dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/glavna_slika"
+                    android:layout_width="match_parent"
+                    android:layout_height="280dp"
+                    android:background="?attr/colorSurfaceVariant"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Large" />
+
+                <TextView
+                    android:id="@+id/naziv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/autor"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-12dp"
+                    android:textAllCaps="false" />
+
+                <TextView
+                    android:id="@+id/osnovno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="4dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+                <LinearLayout
+                    android:id="@+id/akcije_autora"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/dugme_obrisi"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recept_obrisi"
+                        app:icon="@drawable/ic_obrisi" />
+                </LinearLayout>
+
+                <!-- Rezim kuvanja je #21; dugme se ukljucuje kad ekran bude gotov -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dugme_rezim_kuvanja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/recept_rezim_kuvanja"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dugme_video"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/recept_video"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/naslov_prica"
+                    style="@style/NaslovOdeljkaRecepta"
+                    android:text="@string/recept_prica" />
+
+                <TextView
+                    android:id="@+id/prica"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                <TextView
+                    android:id="@+id/naslov_slike"
+                    style="@style/NaslovOdeljkaRecepta"
+                    android:text="@string/recept_fotografije" />
+
+                <HorizontalScrollView
+                    android:id="@+id/okvir_slike"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/dodatne_slike"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    style="@style/NaslovOdeljkaRecepta"
+                    android:text="@string/recept_sastojci" />
+
+                <LinearLayout
+                    android:id="@+id/sastojci"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/alergeni"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    style="@style/NaslovOdeljkaRecepta"
+                    android:text="@string/recept_koraci" />
+
+                <LinearLayout
+                    android:id="@+id/koraci"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- Ocene i komentari (sekcija 8, Ilija) -->
+                <FrameLayout
+                    android:id="@+id/ocene_i_komentari"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

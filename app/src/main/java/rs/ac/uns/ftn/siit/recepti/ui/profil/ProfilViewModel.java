@@ -5,12 +5,19 @@ import android.net.Uri;
 
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import rs.ac.uns.ftn.siit.recepti.data.model.KarticaRecepta;
 import rs.ac.uns.ftn.siit.recepti.data.model.Korisnik;
 import rs.ac.uns.ftn.siit.recepti.data.model.Lokacija;
+import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
 import rs.ac.uns.ftn.siit.recepti.data.repository.KorisnikRepository;
+import rs.ac.uns.ftn.siit.recepti.data.repository.ReceptRepository;
 import rs.ac.uns.ftn.siit.recepti.util.Callback;
 
 public class ProfilViewModel extends ViewModel {
@@ -21,6 +28,7 @@ public class ProfilViewModel extends ViewModel {
 
     private String uid;
     private LiveData<Korisnik> profil;
+    private final MediatorLiveData<List<KarticaRecepta>> recepti = new MediatorLiveData<>();
 
     public void postavi(String uid) {
         if (this.uid == null) {
@@ -30,6 +38,20 @@ public class ProfilViewModel extends ViewModel {
     }
 
     public LiveData<Korisnik> getProfil() { return profil; }
+    public LiveData<List<KarticaRecepta>> getRecepti() { return recepti; }
+
+    // Ponovo se cita pri svakom povratku na profil, jer je recept u medjuvremenu mogao biti obrisan
+    public void ucitajRecepte() {
+        LiveData<List<Recept>> izvor = ReceptRepository.getInstance().getReceptiAutora(uid);
+        recepti.addSource(izvor, lista -> {
+            recepti.removeSource(izvor);
+            List<KarticaRecepta> kartice = new ArrayList<>();
+            for (Recept r : lista) {
+                kartice.add(KarticaRecepta.od(r));
+            }
+            recepti.setValue(kartice);
+        });
+    }
     public LiveData<Boolean> getCuvanjeSlike() { return cuvanjeSlike; }
     public LiveData<Boolean> getIzmenaNeuspela() { return izmenaNeuspela; }
 

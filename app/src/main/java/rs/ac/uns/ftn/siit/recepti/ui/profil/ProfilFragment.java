@@ -10,6 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
@@ -20,6 +23,8 @@ import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.Korisnik;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.IzborLokacijeDialog;
+import rs.ac.uns.ftn.siit.recepti.ui.recept.DetaljiReceptaFragment;
+import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.KarticaReceptaAdapter;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.PrikazLokacije;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.IzborSlike;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.PrikazSlike;
@@ -52,6 +57,7 @@ public class ProfilFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(ProfilViewModel.class);
+        prikazanaSlikaId = null;
 
         stanje = view.findViewById(R.id.stanje);
         sadrzaj = view.findViewById(R.id.sadrzaj);
@@ -90,6 +96,7 @@ public class ProfilFragment extends Fragment {
         }
 
         viewModel.postavi(uid);
+        prikaziRecepte(view);
         stanje.ucitavanje();
         viewModel.getProfil().observe(getViewLifecycleOwner(), this::prikazi);
         View cuvanjeSlike = view.findViewById(R.id.cuvanje_slike);
@@ -100,6 +107,31 @@ public class ProfilFragment extends Fragment {
                 Snackbar.make(view, R.string.profil_izmena_neuspela, Snackbar.LENGTH_LONG).show();
                 viewModel.porukaPrikazana();
             }
+        });
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (viewModel.getProfil() != null) {
+            viewModel.ucitajRecepte();
+        }
+    }
+
+    private void prikaziRecepte(View view) {
+        RecyclerView lista = view.findViewById(R.id.recepti);
+        View prazno = view.findViewById(R.id.recepti_prazno);
+        int kolone = getResources().getConfiguration().screenWidthDp >= 600 ? 2 : 1;
+        lista.setLayoutManager(new GridLayoutManager(requireContext(), kolone));
+        KarticaReceptaAdapter adapter = new KarticaReceptaAdapter(getViewLifecycleOwner(), recept -> {
+            Bundle argumenti = new Bundle();
+            argumenti.putString(DetaljiReceptaFragment.ARG_RECEPT_ID, recept.getId());
+            NavHostFragment.findNavController(this).navigate(R.id.detaljiReceptaFragment, argumenti);
+        });
+        lista.setAdapter(adapter);
+        viewModel.getRecepti().observe(getViewLifecycleOwner(), recepti -> {
+            adapter.postaviRecepte(recepti);
+            prazno.setVisibility(recepti.isEmpty() ? View.VISIBLE : View.GONE);
         });
     }
 
