@@ -1,0 +1,58 @@
+package rs.ac.uns.ftn.siit.recepti.ui.recept;
+
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import java.util.List;
+
+import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
+import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
+import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
+import rs.ac.uns.ftn.siit.recepti.data.repository.ReceptRepository;
+import rs.ac.uns.ftn.siit.recepti.util.Callback;
+
+public class DetaljiReceptaViewModel extends ViewModel {
+
+    public enum Brisanje { U_TOKU, USPELO, NEUSPELO }
+
+    private final MutableLiveData<Brisanje> brisanje = new MutableLiveData<>();
+    private String receptId;
+    private LiveData<Recept> recept;
+
+    public void postavi(String receptId) {
+        if (this.receptId == null) {
+            this.receptId = receptId;
+            recept = ReceptRepository.getInstance().getRecept(receptId);
+        }
+    }
+
+    public LiveData<Recept> getRecept() { return recept; }
+    public LiveData<Brisanje> getBrisanje() { return brisanje; }
+
+    public LiveData<List<Namirnica>> getNamirnice() {
+        return NamirnicaRepository.getInstance().getSveNamirnice();
+    }
+
+    public void obrisi() {
+        if (brisanje.getValue() == Brisanje.U_TOKU) {
+            return;
+        }
+        brisanje.setValue(Brisanje.U_TOKU);
+        ReceptRepository.getInstance().obrisi(receptId, new Callback<Void>() {
+            @Override
+            public void uspeh(Void v) {
+                brisanje.setValue(Brisanje.USPELO);
+            }
+
+            @Override
+            public void greska(Exception e) {
+                brisanje.setValue(Brisanje.NEUSPELO);
+            }
+        });
+    }
+
+    public void porukaPrikazana() {
+        brisanje.setValue(null);
+    }
+}

@@ -13,6 +13,7 @@
     <fragment android:id="@+id/kupovinaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.kupovina.KupovinaFragment" android:label="@string/nav_kupovina" />
     <fragment android:id="@+id/listaKupovineFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.kupovina.ListaKupovineFragment" android:label="@string/nav_lista_kupovine" />
     <fragment android:id="@+id/administracijaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.admin.AdministracijaFragment" android:label="@string/nav_administracija" />
+    <fragment android:id="@+id/detaljiReceptaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.recept.DetaljiReceptaFragment" android:label="@string/nav_detalji_recepta" />
     <fragment android:id="@+id/prijavaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.nalog.PrijavaFragment" android:label="@string/nav_prijava" />
     <fragment android:id="@+id/registracijaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.nalog.RegistracijaFragment" android:label="@string/nav_registracija" />
 </navigation>

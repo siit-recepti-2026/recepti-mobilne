@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="recept_sicica_sirina">144dp</dimen>
+    <dimen name="recept_sicica_visina">108dp</dimen>
+    <dimen name="recept_sicica_razmak">8dp</dimen>
+</resources>
