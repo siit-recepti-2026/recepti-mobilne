@@ -1,8 +1,11 @@
 package rs.ac.uns.ftn.siit.recepti.data.repository;
 
+import android.content.Context;
+import android.net.Uri;
 import android.util.Log;
 
 import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
 
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
@@ -15,6 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.Source;
 import com.google.firebase.firestore.WriteBatch;
 
@@ -22,6 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.Korisnik;
+import rs.ac.uns.ftn.siit.recepti.data.model.Lokacija;
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.Uloga;
 import rs.ac.uns.ftn.siit.recepti.domain.NalogException;
 import rs.ac.uns.ftn.siit.recepti.domain.NalogException.Razlog;
@@ -276,6 +281,118 @@ public class KorisnikRepository {
 
     public void odjavi() {
         auth.signOut();
+    }
+
+    // Profil
+
+    // Prati profil uzivo, pa se vidi i nova slika i promena broja recepata.
+    // Vrednost je null ako profil ne postoji, ako je obrisan ili ako citanje nije uspelo.
+    public LiveData<Korisnik> getProfil(String uid) {
+        return new LiveData<Korisnik>() {
+            private ListenerRegistration pracenje;
+
+            @Override
+            protected void onActive() {
+                pracenje = db.collection(KORISNICI).document(uid).addSnapshotListener((dokument, e) -> {
+                    if (e != null) {
+                        Log.e(TAG, "Citanje profila " + uid + " nije uspelo", e);
+                        setValue(null);
+                        return;
+                    }
+                    Korisnik profil = dokument != null && dokument.exists() ? procitajProfil(dokument) : null;
+                    setValue(profil == null || profil.isObrisan() ? null : profil);
+                });
+            }
+
+            @Override
+            protected void onInactive() {
+                if (pracenje != null) {
+                    pracenje.remove();
+                    pracenje = null;
+                }
+            }
+        };
+    }
+
+    public void izmeniBiografiju(String biografija, Callback<Void> callback) {
+        String tekst = biografija == null ? "" : biografija.trim();
+        if (tekst.length() > ValidacijaNaloga.MAX_BIOGRAFIJA) {
+            callback.greska(new IllegalArgumentException("Biografija je preduga"));
+            return;
+        }
+        izmeniPolje("biografija", tekst.isEmpty() ? null : tekst, callback);
+    }
+
+    // null brise region. Vec objavljeni recepti cuvaju svoju kopiju regiona.
+    public void izmeniRegion(@Nullable Lokacija region, Callback<Void> callback) {
+        izmeniPolje("region", region == null ? null : uMapu(region), callback);
+    }
+
+    // Prvo se upise nova slika, pa profil, pa se brise stara; callback dobija id nove slike.
+    public void promeniSliku(Context context, Uri uri, @Nullable String staraSlikaId, Callback<String> callback) {
+        SlikaRepository slike = SlikaRepository.getInstance();
+        slike.sacuvaj(context, uri, new Callback<String>() {
+            @Override
+            public void uspeh(String novaSlikaId) {
+                izmeniPolje("slikaId", novaSlikaId, new Callback<Void>() {
+                    @Override
+                    public void uspeh(Void v) {
+                        if (staraSlikaId != null) {
+                            slike.obrisi(staraSlikaId, bezOdgovora("Brisanje stare slike nije uspelo"));
+                        }
+                        callback.uspeh(novaSlikaId);
+                    }
+
+                    @Override
+                    public void greska(Exception e) {
+                        slike.obrisi(novaSlikaId, bezOdgovora("Brisanje nekoriscene slike nije uspelo"));
+                        callback.greska(e);
+                    }
+                });
+            }
+
+            @Override
+            public void greska(Exception e) {
+                callback.greska(e);
+            }
+        });
+    }
+
+    private void izmeniPolje(String polje, @Nullable Object vrednost, Callback<Void> callback) {
+        String uid = getUid();
+        if (uid == null) {
+            callback.greska(new IllegalStateException("Korisnik nije prijavljen"));
+            return;
+        }
+        db.collection(KORISNICI).document(uid).update(polje, vrednost)
+                .addOnSuccessListener(v -> callback.uspeh(null))
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Izmena polja " + polje + " nije uspela", e);
+                    callback.greska(prevedi(e));
+                });
+    }
+
+    private static Map<String, Object> uMapu(Lokacija lokacija) {
+        Map<String, Object> mapa = new HashMap<>();
+        mapa.put("drzava", lokacija.getDrzava());
+        mapa.put("region", lokacija.getRegion());
+        mapa.put("grad", lokacija.getGrad());
+        mapa.put("lat", lokacija.getLat());
+        mapa.put("lng", lokacija.getLng());
+        return mapa;
+    }
+
+    private static <T> Callback<T> bezOdgovora(String poruka) {
+        return new Callback<T>() {
+            @Override
+            public void uspeh(T rezultat) {
+            }
+
+            @Override
+            public void greska(Exception e) {
+                Log.w(TAG, poruka, e);
+            }
+        };
     }
 
     // Zbog zastite od nabrajanja emailova Firebase ne kaze da li je pogresan email ili lozinka.
