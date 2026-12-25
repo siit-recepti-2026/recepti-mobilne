@@ -18,16 +18,34 @@ public class ListeKupovineViewModel extends AndroidViewModel {
     private final ListaKupovineRepository repository = ListaKupovineRepository.getInstance();
     private final String korisnikId;
     private final LiveData<List<ListaKupovine>> aktivne;
+    private final LiveData<List<ListaKupovine>> arhivirane;
+    // Koja kartica je otvorena; pamti se ovde da bi ostala ista posle okretanja telefona
+    private boolean arhiva;
 
     public ListeKupovineViewModel(@NonNull Application application) {
         super(application);
         korisnikId = SesijaKorisnika.getInstance(application).getKorisnikId();
         // Neprijavljenog korisnika MainActivity salje na prijavu, pa za njega nema sta da se ucita.
         aktivne = korisnikId == null ? new MutableLiveData<>() : repository.getAktivne(korisnikId);
+        arhivirane = korisnikId == null
+                ? new MutableLiveData<>()
+                : repository.getArhivirane(korisnikId);
     }
 
     public LiveData<List<ListaKupovine>> getAktivne() {
         return aktivne;
+    }
+
+    public LiveData<List<ListaKupovine>> getArhivirane() {
+        return arhivirane;
+    }
+
+    public boolean isArhiva() {
+        return arhiva;
+    }
+
+    public void setArhiva(boolean arhiva) {
+        this.arhiva = arhiva;
     }
 
     public void sacuvaj(ListaKupovine lista) {

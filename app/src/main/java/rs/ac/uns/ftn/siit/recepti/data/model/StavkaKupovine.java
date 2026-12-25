@@ -17,6 +17,17 @@ public class StavkaKupovine implements Serializable {
     public StavkaKupovine() {
     }
 
+    public StavkaKupovine kopija() {
+        StavkaKupovine kopija = new StavkaKupovine();
+        kopija.id = id;
+        kopija.namirnicaId = namirnicaId;
+        kopija.naziv = naziv;
+        kopija.kolicina = kolicina;
+        kopija.mernaJedinica = mernaJedinica;
+        kopija.kupljeno = kupljeno;
+        return kopija;
+    }
+
     public String getId() { return id; }
 
     public void setId(String id) { this.id = id; }

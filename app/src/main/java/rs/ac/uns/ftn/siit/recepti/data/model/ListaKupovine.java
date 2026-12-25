@@ -36,6 +36,11 @@ public class ListaKupovine implements Serializable {
         return broj;
     }
 
+    // Kupovina je zavrsena kada je sve sa liste kupljeno. Prazna lista nije zavrsena.
+    public boolean jeZavrsena() {
+        return !stavke.isEmpty() && brojKupljenih() == stavke.size();
+    }
+
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 
