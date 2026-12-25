@@ -138,6 +138,25 @@
                         android:layout_height="wrap_content"
                         android:textAppearance="?attr/textAppearanceBodyLarge" />
                 </LinearLayout>
+
+                <TextView
+                    style="@style/NaslovOdeljkaRecepta"
+                    android:text="@string/profil_recepti" />
+
+                <TextView
+                    android:id="@+id/recepti_prazno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profil_nema_recepata"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recepti"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-8dp"
+                    android:nestedScrollingEnabled="false" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
