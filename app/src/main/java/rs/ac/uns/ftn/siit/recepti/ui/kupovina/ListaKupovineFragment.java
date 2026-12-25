@@ -86,7 +86,11 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
             javiAkoJeArhivirana(true);
         });
         view.findViewById(R.id.dugme_aktiviraj).setOnClickListener(v -> viewModel.aktivirajPonovo());
-        view.findViewById(R.id.dugme_nova_od_stare).setOnClickListener(v -> napraviNovu());
+        view.findViewById(R.id.dugme_nova_od_stare).setOnClickListener(v -> {
+            // Brz dupli klik bi napravio dve liste
+            v.setEnabled(false);
+            napraviNovu();
+        });
         dugmeDodaj.setOnClickListener(v -> IzborNamirniceDialog.prikazi(getChildFragmentManager()));
         IzborNamirniceDialog.slusajIzbor(getChildFragmentManager(), getViewLifecycleOwner(),
                 this::dodaj);

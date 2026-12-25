@@ -88,9 +88,10 @@ public class ListaKupovineViewModel extends AndroidViewModel {
     }
 
     // Vraca i listu i oznake "kupljeno" na stanje pre arhiviranja.
+    // Ako je lista u medjuvremenu ponovo aktivirana, ne radi nista, da ne bi obrisao nove izmene.
     public void ponistiArhiviranje() {
         ListaKupovine trenutna = lista.getValue();
-        if (trenutna != null && preArhiviranja != null) {
+        if (trenutna != null && trenutna.isArhivirana() && preArhiviranja != null) {
             upisi(trenutna, preArhiviranja, false);
         }
     }
