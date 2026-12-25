@@ -96,6 +96,9 @@ public class ListeKupovineAdapter extends RecyclerView.Adapter<ListeKupovineAdap
                     Datumi.prikaziSaVremenom(lista.getPlaniraniDatum())));
             trajna.setVisibility(lista.isTrajna() ? View.VISIBLE : View.GONE);
 
+            // Arhivirana lista se ne menja dok se ponovo ne aktivira
+            dugmeIzmeni.setVisibility(lista.isArhivirana() ? View.GONE : View.VISIBLE);
+
             dugmeIzmeni.setContentDescription(
                     context.getString(R.string.kupovina_izmeni, lista.getNaziv()));
             dugmeObrisi.setContentDescription(
