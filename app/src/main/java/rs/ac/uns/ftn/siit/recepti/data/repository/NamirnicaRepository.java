@@ -62,6 +62,21 @@ public class NamirnicaRepository {
         return null;
     }
 
+    // Namirnica sa spiska kojoj je administrator upisao bar-kod.
+    @Nullable
+    public Namirnica pronadjiPoBarkodu(String barkod) {
+        List<Namirnica> sve = getSveNamirnice().getValue();
+        if (sve == null) {
+            return null;
+        }
+        for (Namirnica namirnica : sve) {
+            if (!namirnica.isObrisan() && barkod.equals(namirnica.getBarkod())) {
+                return namirnica;
+            }
+        }
+        return null;
+    }
+
     private void primi(@Nullable QuerySnapshot snimak, @Nullable FirebaseFirestoreException greska) {
         if (greska != null) {
             Log.w(OZNAKA, "Namirnice nisu ucitane", greska);
