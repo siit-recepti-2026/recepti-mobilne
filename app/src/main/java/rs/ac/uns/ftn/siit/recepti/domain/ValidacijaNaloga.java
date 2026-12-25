@@ -12,6 +12,7 @@ public final class ValidacijaNaloga {
     public static final int MAX_EMAIL = 255;
     public static final int MIN_LOZINKA = 8;
     public static final int MAX_LOZINKA = 72;
+    public static final int MAX_BIOGRAFIJA = 1000;
 
     public enum Greska {
         OBAVEZNO,

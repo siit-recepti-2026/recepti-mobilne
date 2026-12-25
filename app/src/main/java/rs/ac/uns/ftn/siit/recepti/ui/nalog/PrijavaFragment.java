@@ -22,6 +22,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import rs.ac.uns.ftn.siit.recepti.R;
+import rs.ac.uns.ftn.siit.recepti.util.Tastatura;
 import rs.ac.uns.ftn.siit.recepti.data.model.Korisnik;
 import rs.ac.uns.ftn.siit.recepti.domain.NalogException.Razlog;
 
@@ -80,7 +81,7 @@ public class PrijavaFragment extends Fragment {
 
         dugmePrijavi.setOnClickListener(v -> prijavi());
         unosLozinka.setOnEditorActionListener((v, akcija, dogadjaj) -> {
-            if (akcija == EditorInfo.IME_ACTION_DONE) {
+            if (akcija == EditorInfo.IME_ACTION_DONE || Tastatura.jeEnter(dogadjaj)) {
                 prijavi();
                 return true;
             }
@@ -109,8 +110,7 @@ public class PrijavaFragment extends Fragment {
             unos.setVisibility(jeste ? View.GONE : View.VISIBLE);
             nepotvrdjen.setVisibility(jeste ? View.VISIBLE : View.GONE);
             if (jeste) {
-                WindowCompat.getInsetsController(requireActivity().getWindow(), view)
-                        .hide(WindowInsetsCompat.Type.ime());
+                sakrijTastaturu();
             }
         });
         viewModel.getAktivacija().observe(getViewLifecycleOwner(), aktivacija -> {
@@ -133,6 +133,8 @@ public class PrijavaFragment extends Fragment {
         if (korisnik == null) {
             return;
         }
+        // Posle prijave se prelazi na drugi ekran, a tastatura bi ostala otvorena preko njega
+        sakrijTastaturu();
         Bundle rezultat = new Bundle();
         rezultat.putString(AKCIJA, AKCIJA_PRIJAVLJEN);
         rezultat.putString(UID, korisnik.getId());
@@ -140,6 +142,11 @@ public class PrijavaFragment extends Fragment {
         rezultat.putString(ULOGA, korisnik.getUloga().name());
         getParentFragmentManager().setFragmentResult(REZULTAT, rezultat);
         viewModel.prijavaObradjena();
+    }
+
+    private void sakrijTastaturu() {
+        WindowCompat.getInsetsController(requireActivity().getWindow(), requireView())
+                .hide(WindowInsetsCompat.Type.ime());
     }
 
     private void prikaziGresku(@Nullable Razlog razlog) {

@@ -20,6 +20,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import rs.ac.uns.ftn.siit.recepti.R;
+import rs.ac.uns.ftn.siit.recepti.util.Tastatura;
 import rs.ac.uns.ftn.siit.recepti.domain.NalogException;
 import rs.ac.uns.ftn.siit.recepti.domain.ValidacijaNaloga.Greska;
 
@@ -74,7 +75,7 @@ public class RegistracijaFragment extends Fragment {
 
         dugmeRegistruj.setOnClickListener(v -> registruj());
         unosPonovljena.setOnEditorActionListener((v, akcija, dogadjaj) -> {
-            if (akcija == EditorInfo.IME_ACTION_DONE) {
+            if (akcija == EditorInfo.IME_ACTION_DONE || Tastatura.jeEnter(dogadjaj)) {
                 registruj();
                 return true;
             }
