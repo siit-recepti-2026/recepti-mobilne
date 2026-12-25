@@ -34,13 +34,16 @@ public class StavkeKupovineAdapter extends RecyclerView.Adapter<StavkeKupovineAd
 
     private final Akcije akcije;
     private List<StavkaKupovine> stavke = new ArrayList<>();
+    private boolean samoPregled;
 
     public StavkeKupovineAdapter(Akcije akcije) {
         this.akcije = akcije;
     }
 
-    public void postaviStavke(List<StavkaKupovine> nove) {
+    // samoPregled: stavke arhivirane liste mogu samo da se gledaju
+    public void postaviStavke(List<StavkaKupovine> nove, boolean samoPregled) {
         stavke = nove;
+        this.samoPregled = samoPregled;
         notifyDataSetChanged();
     }
 
@@ -60,6 +63,10 @@ public class StavkeKupovineAdapter extends RecyclerView.Adapter<StavkeKupovineAd
                 akcije.oznaci(stavka, holder.kupljeno.isChecked()));
         holder.itemView.setOnClickListener(v -> akcije.izmeni(stavka));
         holder.dugmeObrisi.setOnClickListener(v -> akcije.obrisi(stavka));
+
+        holder.kupljeno.setEnabled(!samoPregled);
+        holder.itemView.setClickable(!samoPregled);
+        holder.dugmeObrisi.setVisibility(samoPregled ? View.GONE : View.VISIBLE);
     }
 
     @Override

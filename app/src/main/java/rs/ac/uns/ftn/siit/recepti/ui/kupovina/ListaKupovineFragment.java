@@ -3,13 +3,18 @@ package rs.ac.uns.ftn.siit.recepti.ui.kupovina;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.Collections;
 
@@ -26,6 +31,7 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
 
     private static final String LISTA_ID = "listaId";
     private static final String FORMA = "forma_stavke";
+    private static final int TRAJANJE_PORUKE_MS = 6000;
 
     private ListaKupovineViewModel viewModel;
     private StavkeKupovineAdapter adapter;
@@ -34,6 +40,8 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
     private TextView naziv;
     private TextView napredak;
     private View dugmeSveKupljeno;
+    private View dugmeArhiviraj;
+    private View dugmadArhive;
     private View dugmeDodaj;
 
     public ListaKupovineFragment() {
@@ -55,6 +63,8 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
         naziv = view.findViewById(R.id.zaglavlje_naziv);
         napredak = view.findViewById(R.id.zaglavlje_napredak);
         dugmeSveKupljeno = view.findViewById(R.id.dugme_sve_kupljeno);
+        dugmeArhiviraj = view.findViewById(R.id.dugme_arhiviraj);
+        dugmadArhive = view.findViewById(R.id.dugmad_arhive);
         dugmeDodaj = view.findViewById(R.id.dugme_dodaj_stavku);
         adapter = new StavkeKupovineAdapter(this);
 
@@ -69,7 +79,14 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
         viewModel.getNamirnice().observe(getViewLifecycleOwner(),
                 namirnice -> adapter.notifyDataSetChanged());
 
-        dugmeSveKupljeno.setOnClickListener(v -> viewModel.oznaciSveKaoKupljeno());
+        dugmeSveKupljeno.setOnClickListener(v ->
+                javiAkoJeArhivirana(viewModel.oznaciSveKaoKupljeno()));
+        dugmeArhiviraj.setOnClickListener(v -> {
+            viewModel.arhiviraj();
+            javiAkoJeArhivirana(true);
+        });
+        view.findViewById(R.id.dugme_aktiviraj).setOnClickListener(v -> viewModel.aktivirajPonovo());
+        view.findViewById(R.id.dugme_nova_od_stare).setOnClickListener(v -> napraviNovu());
         dugmeDodaj.setOnClickListener(v -> IzborNamirniceDialog.prikazi(getChildFragmentManager()));
         IzborNamirniceDialog.slusajIzbor(getChildFragmentManager(), getViewLifecycleOwner(),
                 this::dodaj);
@@ -77,9 +94,10 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
 
     private void prikazi(@Nullable ListaKupovine lista) {
         zaglavlje.setVisibility(lista == null ? View.GONE : View.VISIBLE);
-        dugmeDodaj.setVisibility(lista == null ? View.GONE : View.VISIBLE);
+        boolean moguIzmene = lista != null && !lista.isArhivirana();
+        dugmeDodaj.setVisibility(moguIzmene ? View.VISIBLE : View.GONE);
         if (lista == null) {
-            adapter.postaviStavke(Collections.emptyList());
+            adapter.postaviStavke(Collections.emptyList(), true);
             stanje.prazno(getString(R.string.stavke_nedostupno));
             return;
         }
@@ -90,11 +108,16 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
         napredak.setText(getString(R.string.kupovina_napredak, kupljeno, ukupno));
         napredak.setVisibility(ukupno == 0 ? View.GONE : View.VISIBLE);
         // Dugme ima smisla samo dok ima necega sto nije kupljeno
-        dugmeSveKupljeno.setVisibility(kupljeno == ukupno ? View.GONE : View.VISIBLE);
+        dugmeSveKupljeno.setVisibility(
+                moguIzmene && kupljeno < ukupno ? View.VISIBLE : View.GONE);
+        dugmeArhiviraj.setVisibility(moguIzmene ? View.VISIBLE : View.GONE);
+        dugmadArhive.setVisibility(moguIzmene ? View.GONE : View.VISIBLE);
 
-        adapter.postaviStavke(lista.getStavke());
+        adapter.postaviStavke(lista.getStavke(), !moguIzmene);
         if (ukupno == 0) {
-            stanje.prazno(getString(R.string.stavke_prazno));
+            stanje.prazno(getString(moguIzmene
+                    ? R.string.stavke_prazno
+                    : R.string.kupovina_bez_namirnica));
         } else {
             stanje.sakrij();
         }
@@ -110,8 +133,7 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
 
     @Override
     public void oznaci(StavkaKupovine stavka, boolean kupljeno) {
-        stavka.setKupljeno(kupljeno);
-        viewModel.sacuvaj(stavka);
+        javiAkoJeArhivirana(viewModel.oznaci(stavka, kupljeno));
     }
 
     @Override
@@ -125,7 +147,28 @@ public class ListaKupovineFragment extends Fragment implements StavkeKupovineAda
                 getString(R.string.evidencija_obrisi_naslov),
                 getString(R.string.stavke_obrisi_poruka, stavka.getNaziv()),
                 R.string.obrisi,
-                () -> viewModel.obrisi(stavka));
+                () -> javiAkoJeArhivirana(viewModel.obrisi(stavka)));
+    }
+
+    private void javiAkoJeArhivirana(boolean arhivirana) {
+        if (arhivirana) {
+            Snackbar.make(requireView(), R.string.arhiva_arhivirana, TRAJANJE_PORUKE_MS)
+                    .setAnchorView(requireActivity().findViewById(R.id.donja_navigacija))
+                    .setAction(R.string.arhiva_ponisti, v -> viewModel.ponistiArhiviranje())
+                    .show();
+        }
+    }
+
+    private void napraviNovu() {
+        String novaId = viewModel.napraviNovuOdOve();
+        if (novaId == null) {
+            return;
+        }
+        Toast.makeText(requireContext(), R.string.arhiva_nova_napravljena, Toast.LENGTH_SHORT).show();
+        // Stara lista se sklanja, da strelica nazad vodi na pregled lista
+        NavHostFragment.findNavController(this).navigate(R.id.listaKupovineFragment,
+                argumenti(novaId),
+                new NavOptions.Builder().setPopUpTo(R.id.kupovinaFragment, false).build());
     }
 
     private void otvoriFormu(StavkaKupovine stavka) {

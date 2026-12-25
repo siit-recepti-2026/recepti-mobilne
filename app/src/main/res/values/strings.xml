@@ -139,4 +139,13 @@
     <string name="podsetnik_dozvola_naslov">Podsetnik u tačno vreme</string>
     <string name="podsetnik_dozvola_poruka">Da bi podsetnik stigao u minut, uključi dozvolu za alarme i podsetnike. Bez nje može malo da kasni.</string>
     <string name="podsetnik_dozvola_otvori">Otvori podešavanja</string>
+    <string name="kupovina_aktivne">Aktivne</string>
+    <string name="arhiva">Arhiva</string>
+    <string name="arhiva_prazna">Arhiva je prazna.</string>
+    <string name="arhiva_arhiviraj">Arhiviraj</string>
+    <string name="arhiva_arhivirana">Lista je arhivirana.</string>
+    <string name="arhiva_ponisti">Poništi</string>
+    <string name="arhiva_aktiviraj">Aktiviraj ponovo</string>
+    <string name="arhiva_nova_lista">Nova lista od ove</string>
+    <string name="arhiva_nova_napravljena">Napravljena je nova lista.</string>
 </resources>

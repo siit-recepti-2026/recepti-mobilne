@@ -40,19 +40,31 @@ public class ListaKupovineRepository {
 
     // Liste koje nisu arhivirane, najnovija prva. Vrednost je null ako citanje ne uspe.
     public LiveData<List<ListaKupovine>> getAktivne(String korisnikId) {
+        return getListe(korisnikId, false);
+    }
+
+    public LiveData<List<ListaKupovine>> getArhivirane(String korisnikId) {
+        return getListe(korisnikId, true);
+    }
+
+    private LiveData<List<ListaKupovine>> getListe(String korisnikId, boolean arhivirane) {
         return new PraceneListe(kolekcija(korisnikId)
                 .whereEqualTo("obrisan", false)
-                .whereEqualTo("arhivirana", false));
+                .whereEqualTo("arhivirana", arhivirane));
     }
 
     // Jedna lista. Vrednost je null ako je obrisana ili ako citanje ne uspe.
     public LiveData<ListaKupovine> getLista(String korisnikId, String listaId) {
         return new PracenaLista(kolekcija(korisnikId).document(listaId));
     }
-    public void kreiraj(String korisnikId, ListaKupovine lista) {
+
+    // Vraca id nove liste.
+    public String kreiraj(String korisnikId, ListaKupovine lista) {
         lista.setDatumKreiranja(new Date());
-        kolekcija(korisnikId).document().set(lista)
+        DocumentReference dokument = kolekcija(korisnikId).document();
+        dokument.set(lista)
                 .addOnFailureListener(e -> Log.e(OZNAKA, "Lista nije sacuvana", e));
+        return dokument.getId();
     }
 
     // Menja samo podatke o listi. Namirnice na listi ostaju iste.
@@ -65,8 +77,11 @@ public class ListaKupovineRepository {
     }
 
     // Upisuje sve namirnice liste odjednom, jer su one deo njenog dokumenta.
-    public void sacuvajStavke(String korisnikId, String listaId, List<StavkaKupovine> stavke) {
-        kolekcija(korisnikId).document(listaId).update("stavke", stavke)
+    // Oznaka arhivirana ide u istom upisu, da lista ne bi ostala izmenjena samo napola.
+    public void sacuvajStavke(String korisnikId, String listaId, List<StavkaKupovine> stavke,
+                              boolean arhivirana) {
+        kolekcija(korisnikId).document(listaId)
+                .update("stavke", stavke, "arhivirana", arhivirana)
                 .addOnFailureListener(e -> Log.e(OZNAKA, "Namirnice nisu sacuvane", e));
     }
     public void obrisi(String korisnikId, String listaId) {

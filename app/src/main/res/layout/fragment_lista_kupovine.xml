@@ -38,6 +38,37 @@
             android:layout_marginTop="8dp"
             android:text="@string/stavke_sve_kupljeno" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dugme_arhiviraj"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/arhiva_arhiviraj" />
+
+        <LinearLayout
+            android:id="@+id/dugmad_arhive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dugme_aktiviraj"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/arhiva_aktiviraj" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dugme_nova_od_stare"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/arhiva_nova_lista" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
     <FrameLayout
