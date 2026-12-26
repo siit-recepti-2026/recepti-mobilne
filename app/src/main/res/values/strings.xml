@@ -208,4 +208,25 @@
     <string name="barkod_pomoc">Broj ispod crtica na pakovanju</string>
     <string name="barkod_pronadji">Pronađi</string>
     <string name="barkod_greska">Bar-kod nije ispravan. Proveri cifre.</string>
+    <string name="pretraga_naziv">Naziv recepta</string>
+    <string name="pretraga_broj">Pronađeno: %1$d</string>
+    <string name="pretraga_nema_rezultata">Nema recepata koji odgovaraju pretrazi.</string>
+    <string name="pretraga_nedostupno">Recepti nisu učitani. Proveri internet vezu.</string>
+    <string name="filteri">Filteri</string>
+    <string name="filteri_broj">Filteri (%1$d)</string>
+    <string name="filteri_primeni">Primeni</string>
+    <string name="filteri_vreme">Vreme pripreme</string>
+    <string name="filteri_vreme_od">Od</string>
+    <string name="filteri_vreme_do">Do</string>
+    <string name="filteri_vreme_greska">Ne može biti manje od početnog vremena.</string>
+    <string name="filteri_jedinica">Jedinica vremena</string>
+    <string-array name="jedinice_vremena">
+        <item>min</item>
+        <item>h</item>
+    </string-array>
+    <string name="filteri_tip_jela">Tip jela</string>
+    <string name="filteri_tip_obroka">Tip obroka</string>
+    <string name="filteri_tip_ishrane">Tip ishrane</string>
+    <string name="filteri_tip_pripreme">Tip pripreme</string>
+    <string name="filteri_bez_alergena">Ne sme da sadrži alergene</string>
 </resources>
