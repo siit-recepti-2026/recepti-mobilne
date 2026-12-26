@@ -229,4 +229,6 @@
     <string name="filteri_tip_ishrane">Tip ishrane</string>
     <string name="filteri_tip_pripreme">Tip pripreme</string>
     <string name="filteri_bez_alergena">Ne sme da sadrži alergene</string>
+    <string name="kartica_imas_sve">Imaš sve namirnice</string>
+    <string name="kartica_nedostaje">Nedostaje %1$d: %2$s</string>
 </resources>

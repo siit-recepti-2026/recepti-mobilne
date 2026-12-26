@@ -34,6 +34,7 @@ public final class KarticaReceptaAdapter extends RecyclerView.Adapter<KarticaRec
     private final Map<String, Namirnica> namirnice = new HashMap<>();
     private final NaIzbor naIzbor;
     private List<KarticaRecepta> recepti = Collections.emptyList();
+    private Map<String, List<String>> nedostaje = Collections.emptyMap();
 
     public KarticaReceptaAdapter(LifecycleOwner vlasnik, NaIzbor naIzbor) {
         this.naIzbor = naIzbor;
@@ -50,6 +51,12 @@ public final class KarticaReceptaAdapter extends RecyclerView.Adapter<KarticaRec
     }
 
     public void postaviRecepte(List<KarticaRecepta> lista) {
+        postaviRecepte(lista, Collections.emptyMap());
+    }
+
+    // nedostaje: id recepta -> nazivi namirnica koje korisnik nema; za recept bez podatka se nista ne pise
+    public void postaviRecepte(List<KarticaRecepta> lista, Map<String, List<String>> nedostaje) {
+        this.nedostaje = nedostaje;
         recepti = lista == null ? Collections.emptyList() : new ArrayList<>(lista);
         notifyDataSetChanged();
     }
@@ -70,9 +77,18 @@ public final class KarticaReceptaAdapter extends RecyclerView.Adapter<KarticaRec
         drzac.porcije.setText(c.getString(R.string.kartica_porcije_vreme, r.getBrojPorcija(), r.getUkupnoVremeMin()));
         drzac.ocena.setText(r.getBrojOcena() == 0 ? c.getString(R.string.kartica_nema_ocena) :
                 c.getString(R.string.kartica_ocena, r.getProsecnaOcena(), r.getBrojOcena()));
+        prikaziNedostaje(c, drzac.nedostaje, nedostaje.get(r.getId()));
         drzac.slika.setContentDescription(r.getNaziv());
         PrikazSlike.prikazi(drzac.slika, r.getGlavnaSlikaId(), true);
         drzac.itemView.setOnClickListener(v -> naIzbor.izabran(r));
+    }
+
+    private void prikaziNedostaje(Context c, TextView tekst, List<String> namirnice) {
+        tekst.setVisibility(namirnice == null ? View.GONE : View.VISIBLE);
+        if (namirnice != null) {
+            tekst.setText(namirnice.isEmpty() ? c.getString(R.string.kartica_imas_sve)
+                    : c.getString(R.string.kartica_nedostaje, namirnice.size(), String.join(", ", namirnice)));
+        }
     }
 
     private String naziv(Context c, VrstaSifarnika vrsta, String id) {
@@ -103,7 +119,7 @@ public final class KarticaReceptaAdapter extends RecyclerView.Adapter<KarticaRec
 
     public static final class Drzac extends RecyclerView.ViewHolder {
         final ImageView slika;
-        final TextView naziv, autor, jelo, obroci, ishrana, alergeni, porcije, ocena;
+        final TextView naziv, autor, jelo, obroci, ishrana, alergeni, porcije, ocena, nedostaje;
         Drzac(View v) {
             super(v);
             slika = v.findViewById(R.id.kartica_slika);
@@ -115,6 +131,7 @@ public final class KarticaReceptaAdapter extends RecyclerView.Adapter<KarticaRec
             alergeni = v.findViewById(R.id.kartica_alergeni);
             porcije = v.findViewById(R.id.kartica_porcije);
             ocena = v.findViewById(R.id.kartica_ocena);
+            nedostaje = v.findViewById(R.id.kartica_nedostaje);
         }
     }
 }
