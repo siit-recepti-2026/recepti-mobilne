@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
+import java.util.Set;
 
 import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.KarticaRecepta;
@@ -34,6 +35,7 @@ public class PretragaFragment extends Fragment {
     private KarticaReceptaAdapter adapter;
     private PrikazStanja stanje;
     private MaterialButton dugmeFilteri;
+    private MaterialButton dugmeDostupne;
     private View dugmePonisti;
     private TextView brojRezultata;
 
@@ -47,17 +49,19 @@ public class PretragaFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(PretragaViewModel.class);
         stanje = view.findViewById(R.id.stanje_pretrage);
         dugmeFilteri = view.findViewById(R.id.dugme_filteri);
+        dugmeDostupne = view.findViewById(R.id.dugme_dostupne);
         dugmePonisti = view.findViewById(R.id.dugme_ponisti_filtere);
         brojRezultata = view.findViewById(R.id.broj_rezultata);
 
         pripremiListu(view.findViewById(R.id.lista_rezultata));
         pripremiUnos(view.findViewById(R.id.unos_pretraga));
         dugmeFilteri.setOnClickListener(v -> FilterDialog.prikazi(getChildFragmentManager()));
-        dugmePonisti.setOnClickListener(v -> viewModel.primeni(new FilterRecepata()));
+        dugmeDostupne.setOnClickListener(v -> DostupneNamirniceDialog.prikazi(getChildFragmentManager()));
+        dugmePonisti.setOnClickListener(v -> viewModel.ponisti());
 
         stanje.ucitavanje();
         viewModel.getRezultati().observe(getViewLifecycleOwner(), this::prikazi);
-        viewModel.getFilter().observe(getViewLifecycleOwner(), this::prikaziFilter);
+
     }
 
     @Override
@@ -92,7 +96,8 @@ public class PretragaFragment extends Fragment {
     }
 
     private void prikazi(List<KarticaRecepta> recepti) {
-        adapter.postaviRecepte(recepti);
+        adapter.postaviRecepte(recepti, viewModel.getNedostaje());
+        prikaziDugmad();
         brojRezultata.setText(getString(R.string.pretraga_broj, recepti.size()));
         if (!viewModel.imaRecepata()) {
             stanje.greska(getString(R.string.pretraga_nedostupno), () -> {
@@ -106,11 +111,14 @@ public class PretragaFragment extends Fragment {
         }
     }
 
-    private void prikaziFilter(FilterRecepata filter) {
-        int broj = filter.brojIzabranih();
-        dugmeFilteri.setText(broj == 0 ? getString(R.string.filteri)
-                : getString(R.string.filteri_broj, broj));
-        dugmePonisti.setVisibility(broj == 0 ? View.GONE : View.VISIBLE);
+    private void prikaziDugmad() {
+        int filtera = viewModel.getFilter().getValue().brojIzabranih();
+        Set<String> dostupne = viewModel.getDostupne();
+        dugmeFilteri.setText(filtera == 0 ? getString(R.string.filteri)
+                : getString(R.string.filteri_broj, filtera));
+        dugmeDostupne.setText(dostupne == null ? getString(R.string.dostupne)
+                : getString(R.string.dostupne_broj, dostupne.size()));
+        dugmePonisti.setVisibility(filtera == 0 && dostupne == null ? View.GONE : View.VISIBLE);
     }
 
     private void otvoriRecept(KarticaRecepta recept) {
