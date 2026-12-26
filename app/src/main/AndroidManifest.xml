@@ -25,6 +25,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.namirnice.SkenerActivity"
+            android:exported="false"
+            android:screenOrientation="fullSensor"
+            android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme" />
         <!-- Podsetnici za kupovinu: prima alarme i vraca ih posle ponovnog pokretanja telefona -->
         <receiver
             android:name=".data.sync.PodsetnikReceiver"

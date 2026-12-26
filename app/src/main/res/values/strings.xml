@@ -148,4 +148,21 @@
     <string name="arhiva_aktiviraj">Aktiviraj ponovo</string>
     <string name="arhiva_nova_lista">Nova lista od ove</string>
     <string name="arhiva_nova_napravljena">Napravljena je nova lista.</string>
+    <string name="skeniranje_dugme">Skeniraj bar-kod</string>
+    <string name="skeniranje_uputstvo">Usmeri kameru na bar-kod. Za ručni unos se vrati nazad.</string>
+    <string name="skeniranje_bez_dozvole">Kamera nije dozvoljena. Možeš da je uključiš u podešavanjima telefona.</string>
+    <string name="skeniranje_pronadjen">Skenirano: %1$s. Izaberi koja je to namirnica.</string>
+    <string name="skeniranje_nije_pronadjen">Proizvod %1$s nije pronađen. Izaberi namirnicu i unesi podatke.</string>
+    <string name="skeniranje_greska">Podaci o proizvodu nisu dostupni. Izaberi namirnicu i unesi podatke.</string>
+    <string name="skeniranje_pakovanje">Količina jednog pakovanja</string>
+    <string name="skeniranje_vec_imas">Količina jednog pakovanja. Dodaje se na %1$s %2$s koje već imaš.</string>
+    <string name="skeniranje_komada">Broj komada</string>
+    <string name="skeniranje_komada_greska">Unesi broj komada, najmanje 1.</string>
+    <string name="skeniranje_jedinica_greska">Već imaš ovaj proizvod u jedinici %1$s. Unesi količinu koja može da se sabere sa njom.</string>
+    <string name="skeniranje_rok_pomoc">Od dva roka pamti se raniji.</string>
+    <string name="barkod_naslov">Unesi bar-kod</string>
+    <string name="barkod_unos">Bar-kod</string>
+    <string name="barkod_pomoc">Broj ispod crtica na pakovanju</string>
+    <string name="barkod_pronadji">Pronađi</string>
+    <string name="barkod_greska">Bar-kod nije ispravan. Proveri cifre.</string>
 </resources>

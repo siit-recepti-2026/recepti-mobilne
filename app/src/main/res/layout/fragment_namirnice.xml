@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingBottom="88dp"
+        android:paddingBottom="152dp"
         tools:listitem="@layout/item_evidencija" />
 
     <rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazStanja
@@ -21,13 +21,37 @@
         android:layout_gravity="center"
         android:padding="24dp" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/dugme_dodaj"
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/napredak_skeniranja"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:contentDescription="@string/evidencija_dodaj"
-        app:srcCompat="@drawable/ic_dodaj" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/dugme_skeniraj"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="@string/skeniranje_dugme"
+            app:fabSize="mini"
+            app:srcCompat="@drawable/ic_barkod" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/dugme_dodaj"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/evidencija_dodaj"
+            app:srcCompat="@drawable/ic_dodaj" />
+
+    </LinearLayout>
 
 </FrameLayout>

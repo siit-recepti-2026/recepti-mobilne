@@ -29,13 +29,17 @@ public class StavkaEvidencijeDialog extends DialogFragment {
 
     private static final String STAVKA = "stavka";
     private static final String ROK = "rok";
+    private static final String SKENIRANO = "skenirano";
 
     private StavkaEvidencije stavka;
     private EditText unosBrend;
     private EditText unosKolicina;
     private EditText unosRok;
+    private EditText unosKomada;
     private Spinner izborJedinica;
     private TextInputLayout poljeKolicina;
+    private TextInputLayout poljeKomada;
+    private TextInputLayout poljeRok;
     private String rok;
 
     public static StavkaEvidencijeDialog napravi(StavkaEvidencije stavka) {
@@ -43,6 +47,13 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         argumenti.putSerializable(STAVKA, stavka);
         StavkaEvidencijeDialog dialog = new StavkaEvidencijeDialog();
         dialog.setArguments(argumenti);
+        return dialog;
+    }
+
+    // Za skeniran proizvod: unosi se kolicina jednog pakovanja i broj kupljenih komada.
+    public static StavkaEvidencijeDialog napraviSkenirano(StavkaEvidencije stavka) {
+        StavkaEvidencijeDialog dialog = napravi(stavka);
+        dialog.requireArguments().putBoolean(SKENIRANO, true);
         return dialog;
     }
 
@@ -57,7 +68,9 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         unosRok = forma.findViewById(R.id.unos_rok);
         izborJedinica = forma.findViewById(R.id.izbor_jedinica);
         poljeKolicina = forma.findViewById(R.id.polje_kolicina);
-        TextInputLayout poljeRok = forma.findViewById(R.id.polje_rok);
+        unosKomada = forma.findViewById(R.id.unos_komada);
+        poljeKomada = forma.findViewById(R.id.polje_komada);
+        poljeRok = forma.findViewById(R.id.polje_rok);
 
         IzborJedinice.pripremi(izborJedinica, stavka.getMernaJedinica());
         unosBrend.setText(stavka.getBrend());
@@ -69,6 +82,9 @@ public class StavkaEvidencijeDialog extends DialogFragment {
 
         unosRok.setOnClickListener(v -> otvoriKalendar());
         poljeRok.setEndIconOnClickListener(v -> postaviRok(null));
+        if (jeSkenirano()) {
+            pripremiZaSkenirano(forma.findViewById(R.id.polje_brend));
+        }
 
         return new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(stavka.getNaziv())
@@ -92,6 +108,33 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         outState.putString(ROK, rok);
     }
 
+    private boolean jeSkenirano() {
+        return requireArguments().getBoolean(SKENIRANO);
+    }
+
+    private EvidencijaViewModel evidencija() {
+        return new ViewModelProvider(requireParentFragment()).get(EvidencijaViewModel.class);
+    }
+
+    private void pripremiZaSkenirano(View poljeBrend) {
+        poljeKomada.setVisibility(View.VISIBLE);
+        poljeKolicina.setHelperText(getString(R.string.skeniranje_pakovanje));
+        StavkaEvidencije postojeca = evidencija().pronadjiPoBarkodu(stavka.getBarkod());
+        if (postojeca != null) {
+            // Dodaje se na stavku koja vec ima brend
+            poljeBrend.setVisibility(View.GONE);
+            poljeRok.setHelperText(getString(R.string.skeniranje_rok_pomoc));
+            if (postojeca.getKolicina() != null) {
+                poljeKolicina.setHelperText(getString(R.string.skeniranje_vec_imas,
+                        Kolicina.prikazi(postojeca.getKolicina()), oznaka(postojeca)));
+            }
+        }
+    }
+
+    private String oznaka(StavkaEvidencije postojeca) {
+        return getString(postojeca.getMernaJedinica().getOznakaResId());
+    }
+
     private void postaviRok(String noviRok) {
         rok = noviRok;
         unosRok.setText(Datumi.prikazi(rok));
@@ -108,6 +151,8 @@ public class StavkaEvidencijeDialog extends DialogFragment {
     }
 
     private void sacuvaj() {
+        poljeKolicina.setError(null);
+        poljeKomada.setError(null);
         Double kolicina;
         try {
             kolicina = Kolicina.procitaj(unosKolicina.getText().toString());
@@ -122,7 +167,26 @@ public class StavkaEvidencijeDialog extends DialogFragment {
         stavka.setMernaJedinica(IzborJedinice.procitaj(izborJedinica));
         stavka.setRokTrajanja(rok);
 
-        new ViewModelProvider(requireParentFragment()).get(EvidencijaViewModel.class).sacuvaj(stavka);
-        dismiss();
+        if (!jeSkenirano()) {
+            evidencija().sacuvaj(stavka);
+            dismiss();
+        } else if (dodajSkenirano()) {
+            dismiss();
+        }
+    }
+
+    // Vraca false ako unos nije ispravan, pa forma ostaje otvorena.
+    private boolean dodajSkenirano() {
+        String komada = unosKomada.getText().toString();
+        if (komada.isEmpty() || Integer.parseInt(komada) == 0) {
+            poljeKomada.setError(getString(R.string.skeniranje_komada_greska));
+            return false;
+        }
+        if (!evidencija().dodajSkenirano(stavka, Integer.parseInt(komada))) {
+            poljeKolicina.setError(getString(R.string.skeniranje_jedinica_greska,
+                    oznaka(evidencija().pronadjiPoBarkodu(stavka.getBarkod()))));
+            return false;
+        }
+        return true;
     }
 }

@@ -32,10 +32,20 @@ public class IzborNamirniceDialog extends DialogFragment {
     private static final String OZNAKA = "izbor_namirnice";
     private static final String KLJUC_REZULTATA = "izbor_namirnice_rezultat";
     private static final String ID_NAMIRNICE = "id_namirnice";
+    private static final String PORUKA = "poruka";
 
     public static void prikazi(FragmentManager manager) {
+        prikazi(manager, null);
+    }
+
+    // poruka se ispisuje iznad liste; null ako nije potrebna
+    public static void prikazi(FragmentManager manager, @Nullable String poruka) {
         if (manager.findFragmentByTag(OZNAKA) == null) {
-            new IzborNamirniceDialog().show(manager, OZNAKA);
+            Bundle argumenti = new Bundle();
+            argumenti.putString(PORUKA, poruka);
+            IzborNamirniceDialog dialog = new IzborNamirniceDialog();
+            dialog.setArguments(argumenti);
+            dialog.show(manager, OZNAKA);
         }
     }
 
@@ -87,6 +97,7 @@ public class IzborNamirniceDialog extends DialogFragment {
 
         return new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.izbor_namirnice_naslov)
+                .setMessage(requireArguments().getString(PORUKA))
                 .setView(sadrzaj)
                 .setNegativeButton(R.string.otkazi, null)
                 .create();
