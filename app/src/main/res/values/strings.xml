@@ -231,4 +231,13 @@
     <string name="filteri_bez_alergena">Ne sme da sadrži alergene</string>
     <string name="kartica_imas_sve">Imaš sve namirnice</string>
     <string name="kartica_nedostaje">Nedostaje %1$d: %2$s</string>
+    <string name="dostupne">Šta imam</string>
+    <string name="dostupne_broj">Šta imam (%1$d)</string>
+    <string name="dostupne_naslov">Namirnice koje imam</string>
+    <string name="dostupne_evidencija">Iz evidencije</string>
+    <string name="dostupne_rucno">Ručno</string>
+    <string name="dostupne_najvise">Sme da nedostaje najviše: %1$d</string>
+    <string name="dostupne_najvise_opis">Koliko namirnica sme da nedostaje</string>
+    <string name="dostupne_izabrano">Izabrano: %1$d</string>
+    <string name="dostupne_istekle">Namirnice kojima je istekao rok se ne računaju. Klikni na namirnicu da je izmeniš.</string>
 </resources>
