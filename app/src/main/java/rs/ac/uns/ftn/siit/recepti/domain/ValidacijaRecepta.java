@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import androidx.annotation.Nullable;
+
 import rs.ac.uns.ftn.siit.recepti.data.model.KorakPripreme;
+import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
 import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
 import rs.ac.uns.ftn.siit.recepti.data.model.StavkaRecepta;
 import rs.ac.uns.ftn.siit.recepti.domain.GreskaRecepta.Vrsta;
@@ -37,6 +40,11 @@ public final class ValidacijaRecepta {
 
     // Vraca sve pronadjene greske; prazna lista znaci da je recept ispravan.
     public static List<GreskaRecepta> proveri(Recept recept) {
+        return proveri(recept, null);
+    }
+
+    // Sa izvorom namirnica proverava se i da li namirnica sme bez kolicine ("so po ukusu").
+    public static List<GreskaRecepta> proveri(Recept recept, @Nullable AlergeniRecepta.Namirnice namirnice) {
         List<GreskaRecepta> greske = new ArrayList<>();
 
         if (prazno(recept.getNaziv())) {
@@ -80,12 +88,13 @@ public final class ValidacijaRecepta {
             greske.add(new GreskaRecepta(Vrsta.OPIS_IZMENA_PREDUGACAK));
         }
 
-        proveriSastojke(recept.getSastojci(), greske);
+        proveriSastojke(recept.getSastojci(), namirnice, greske);
         proveriKorake(recept.getKoraci(), greske);
         return greske;
     }
 
-    private static void proveriSastojke(List<StavkaRecepta> sastojci, List<GreskaRecepta> greske) {
+    private static void proveriSastojke(List<StavkaRecepta> sastojci, @Nullable AlergeniRecepta.Namirnice namirnice,
+                                        List<GreskaRecepta> greske) {
         if (praznaLista(sastojci)) {
             greske.add(new GreskaRecepta(Vrsta.SASTOJAK_OBAVEZAN));
             return;
@@ -99,8 +108,14 @@ public final class ValidacijaRecepta {
                 greske.add(new GreskaRecepta(Vrsta.NAMIRNICA_OBAVEZNA, i));
                 continue;
             }
-            // Kolicina moze da izostane ("so po ukusu"), ali ako je navedena mora biti pozitivna i imati jedinicu
-            if (stavka.getKolicina() != null) {
+            // Kolicina moze da izostane samo kod namirnica oznacenih za to ("so po ukusu");
+            // ako je navedena, mora biti pozitivna i imati jedinicu
+            if (stavka.getKolicina() == null) {
+                Namirnica namirnica = namirnice == null ? null : namirnice.pronadji(stavka.getNamirnicaId());
+                if (namirnica != null && !namirnica.isDozvoljenaBezKolicine()) {
+                    greske.add(new GreskaRecepta(Vrsta.KOLICINA_OBAVEZNA, i));
+                }
+            } else {
                 if (stavka.getKolicina() <= 0) {
                     greske.add(new GreskaRecepta(Vrsta.KOLICINA_NEISPRAVNA, i));
                 }
