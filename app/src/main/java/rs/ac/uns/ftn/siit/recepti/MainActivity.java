@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(donjaNavigacija, navigacija);
 
         donjaNavigacija.setOnItemSelectedListener(this::izaberiDonjuStavku);
-        donjaNavigacija.setOnItemReselectedListener(this::izaberiDonjuStavku);
+        donjaNavigacija.setOnItemReselectedListener(this::ponovoIzabranaStavka);
         toolbar.setOnMenuItemClickListener(stavka -> {
             if (stavka.getItemId() == R.id.meni_odjava) {
                 sesija.odjavi();
@@ -175,6 +175,22 @@ public class MainActivity extends AppCompatActivity {
             getPreferences(MODE_PRIVATE).edit().putBoolean("trazena_dozvola_notifikacija", true).apply();
             dozvolaNotifikacija.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
+    }
+
+    // Ponovni klik na karticu u kojoj si vraca na njen prvi ekran (npr. sa detalja recepta na profil),
+    // umesto da vrati sacuvano stanje kartice, sto bi ostavilo isti ekran
+    private void ponovoIzabranaStavka(MenuItem stavka) {
+        int id = stavka.getItemId();
+        if (!proveriPristup(id)) {
+            return;
+        }
+        if (id == R.id.pocetnaFragment) {
+            otvoriPocetnu();
+            return;
+        }
+        navigacija.navigate(id, null, new NavOptions.Builder()
+                .setPopUpTo(R.id.pocetnaFragment, false)
+                .setLaunchSingleTop(true).build());
     }
 
     private boolean izaberiDonjuStavku(MenuItem stavka) {
