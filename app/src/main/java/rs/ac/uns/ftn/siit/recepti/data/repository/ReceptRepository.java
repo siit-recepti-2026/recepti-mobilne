@@ -165,7 +165,7 @@ public class ReceptRepository {
             callback.greska(new IllegalStateException("Korisnik nije prijavljen"));
             return;
         }
-        List<GreskaRecepta> greske = ValidacijaRecepta.proveri(recept);
+        List<GreskaRecepta> greske = ValidacijaRecepta.proveri(recept, NamirnicaRepository.getInstance()::pronadjiPoId);
         if (!greske.isEmpty()) {
             callback.greska(new NeispravanReceptException(greske));
             return;
@@ -208,7 +208,7 @@ public class ReceptRepository {
     // Izmena postojeceg recepta. Menjaju se samo polja iz POLJA_ZA_IZMENU;
     // autor, datum, ocena i veza ka originalu ostaju isti.
     public void izmeni(Recept recept, Callback<Void> callback) {
-        List<GreskaRecepta> greske = ValidacijaRecepta.proveri(recept);
+        List<GreskaRecepta> greske = ValidacijaRecepta.proveri(recept, NamirnicaRepository.getInstance()::pronadjiPoId);
         if (!greske.isEmpty()) {
             callback.greska(new NeispravanReceptException(greske));
             return;

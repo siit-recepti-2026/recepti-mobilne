@@ -22,6 +22,7 @@ public class GreskaRecepta {
         PREVISE_SASTOJAKA,
         NAMIRNICA_OBAVEZNA,
         KOLICINA_NEISPRAVNA,
+        KOLICINA_OBAVEZNA,
         MERNA_JEDINICA_OBAVEZNA,
         KORAK_OBAVEZAN,
         PREVISE_KORAKA,
