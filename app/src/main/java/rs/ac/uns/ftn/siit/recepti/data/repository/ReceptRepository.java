@@ -243,6 +243,33 @@ public class ReceptRepository {
                 });
     }
 
+    // Administrator uklanja tudji recept kod prijava (sekcija 9.1, Ilija).
+    // Broj recepata autora se smanjuje u istom upisu; pravila to traze.
+    public void obrisiKaoAdministrator(String receptId, Callback<Void> callback) {
+        DocumentReference receptRef = db.collection(RECEPTI).document(receptId);
+        receptRef.get()
+                .addOnSuccessListener(dokument -> {
+                    String autorId = dokument.getString("autorId");
+                    if (!dokument.exists() || autorId == null || Boolean.TRUE.equals(dokument.getBoolean("obrisan"))) {
+                        callback.greska(new IllegalStateException("Recept " + receptId + " ne postoji ili je vec obrisan"));
+                        return;
+                    }
+                    WriteBatch upis = db.batch();
+                    upis.update(receptRef, "obrisan", true);
+                    upis.update(db.collection(KORISNICI).document(autorId), "brojRecepata", FieldValue.increment(-1));
+                    upis.commit()
+                            .addOnSuccessListener(v -> callback.uspeh(null))
+                            .addOnFailureListener(e -> {
+                                Log.e(TAG, "Administrator nije obrisao recept " + receptId, e);
+                                callback.greska(e);
+                            });
+                })
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Citanje recepta " + receptId + " nije uspelo", e);
+                    callback.greska(e);
+                });
+    }
+
     // Pomocne metode
 
     // Upit nad receptima koji nisu obrisani; pravila pristupa traze ovaj uslov u svakom upitu.

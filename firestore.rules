@@ -97,7 +97,12 @@ service cloud.firestore {
             || request.resource.data.brojRecepata == resource.data.brojRecepata - 1))
         || (jeAdmin()
           && menjaSamo(['uloga'])
-          && request.resource.data.uloga == 'ADMINISTRATOR');
+          && request.resource.data.uloga == 'ADMINISTRATOR')
+        // Administrator smanjuje broj recepata autora kad ukloni njegov recept (sekcija 9.1)
+        || (jeAdmin()
+          && menjaSamo(['brojRecepata'])
+          && request.resource.data.brojRecepata == resource.data.brojRecepata - 1
+          && request.resource.data.brojRecepata >= 0);
 
       // Brisanje je logicko, poljem obrisan.
       allow delete: if false;
@@ -250,15 +255,23 @@ service cloud.firestore {
 
       // Autor menja sadrzaj recepta (ista polja kao u ReceptRepository) ili ga logicki brise.
       // Autor, datum, ocena i veza ka originalu se ne menjaju.
-      // Izmena ocene (sekcija 8) i brisanje od strane administratora (sekcija 9) dodaju se kasnije.
-      allow update: if jaSam(resource.data.autorId)
+      // Administrator logicki brise tudji recept (sekcija 9.1), i to samo zajedno sa
+      // smanjenjem broja recepata autora u istom upisu.
+      // Izmena ocene (sekcija 8) dodaje se kasnije.
+      allow update: if (jaSam(resource.data.autorId)
         && resource.data.obrisan == false
         && ((menjaSamo([
                'naziv', 'tipJelaId', 'tipoviObrokaIds', 'tipoviIshraneIds', 'brojPorcija',
                'ukupnoVremeMin', 'glavnaSlikaId', 'dodatneSlikeIds', 'video', 'poreklo', 'prica',
                'sastojci', 'namirnicaIds', 'koraci', 'opisIzmena'])
              && ispravanRecept(request.resource.data))
-          || (menjaSamo(['obrisan']) && request.resource.data.obrisan == true));
+          || (menjaSamo(['obrisan']) && request.resource.data.obrisan == true)))
+        || (jeAdmin()
+          && resource.data.obrisan == false
+          && menjaSamo(['obrisan'])
+          && request.resource.data.obrisan == true
+          && getAfter(/databases/$(database)/documents/korisnici/$(resource.data.autorId)).data.brojRecepata
+             == get(/databases/$(database)/documents/korisnici/$(resource.data.autorId)).data.brojRecepata - 1);
 
       allow delete: if false;
     }
