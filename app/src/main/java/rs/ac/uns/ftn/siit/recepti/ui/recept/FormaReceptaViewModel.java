@@ -7,13 +7,17 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModel;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.KorakPripreme;
@@ -31,8 +35,9 @@ import rs.ac.uns.ftn.siit.recepti.domain.NeispravanReceptException;
 import rs.ac.uns.ftn.siit.recepti.domain.ValidacijaRecepta;
 import rs.ac.uns.ftn.siit.recepti.util.Callback;
 
-// Nacrt recepta dok korisnik popunjava formu. Brojevi se cuvaju kao uneti tekst,
-// a u brojeve se pretvaraju tek pri objavi, da kucanje ("1,") ne bi pravilo greske.
+// Nacrt recepta dok korisnik popunjava formu, za novi recept i za izmenu (#17).
+// Brojevi se cuvaju kao uneti tekst, a u brojeve se pretvaraju tek pri cuvanju,
+// da kucanje ("1,") ne bi pravilo greske.
 public class FormaReceptaViewModel extends ViewModel {
 
     private static final String TAG = "FormaRecepta";
@@ -58,7 +63,9 @@ public class FormaReceptaViewModel extends ViewModel {
 
     public enum CiljSlike { GLAVNA, DODATNA, KORAK }
 
-    public enum Ishod { OBJAVLJEN, GRESKA_PROVERE, GRESKA_CUVANJA, GRESKA_SLIKE }
+    public enum Ishod { OBJAVLJEN, IZMENJEN, GRESKA_PROVERE, GRESKA_CUVANJA, GRESKA_SLIKE }
+
+    public enum Ucitavanje { UCITAVA, UCITAN, NEDOSTUPAN }
 
     private final SlikaRepository slike = SlikaRepository.getInstance();
 
@@ -76,8 +83,17 @@ public class FormaReceptaViewModel extends ViewModel {
     private final List<UnosSastojka> sastojci = new ArrayList<>();
     private final List<UnosKoraka> koraci = new ArrayList<>();
 
-    // Slike koje je ova forma upisala; brisu se ako recept ne bude objavljen
+    // Slike koje je ova forma upisala; brisu se ako recept ne bude sacuvan
     private final Set<String> otpremljene = new HashSet<>();
+    // Kod izmene: slike recepta iz baze. Ako ih korisnik ukloni, brisu se tek posle uspesnog cuvanja,
+    // da recept nikad ne pokazuje na sliku koje vise nema.
+    private final Set<String> originalneSlike = new HashSet<>();
+    private final List<String> zaBrisanjePosleCuvanja = new ArrayList<>();
+    private String receptId;
+    private boolean izmenjeno;
+    private final MutableLiveData<Ucitavanje> ucitavanje = new MutableLiveData<>(Ucitavanje.UCITAN);
+    private Observer<?> cekanje;
+    private LiveData<?> cekaniIzvor;
     private CiljSlike cilj = CiljSlike.GLAVNA;
     private int ciljKorak = -1;
 
@@ -94,24 +110,130 @@ public class FormaReceptaViewModel extends ViewModel {
         koraci.add(new UnosKoraka());
     }
 
-    // Tekstualna polja
+    // Izmena postojeceg recepta
+
+    public boolean jeIzmena() { return receptId != null; }
+    public LiveData<Ucitavanje> getUcitavanje() { return ucitavanje; }
+
+    public void ucitaj(String id) {
+        if (receptId != null) {
+            return;
+        }
+        receptId = id;
+        koraci.clear();
+        ucitavanje.setValue(Ucitavanje.UCITAVA);
+        LiveData<Recept> izvor = ReceptRepository.getInstance().getRecept(id);
+        cekaj(izvor, recept -> {
+            if (recept == null) {
+                ucitavanje.setValue(Ucitavanje.NEDOSTUPAN);
+                return;
+            }
+            // Sastojci se prikazuju sa podacima namirnice (boja brenda, "po ukusu"), pa se ceka i spisak namirnica
+            cekaj(NamirnicaRepository.getInstance().getSveNamirnice(), namirnice -> popuni(recept));
+        });
+    }
+
+    // Recept i spisak namirnica dobijaju vrednost tek kad podaci stignu, pa je dovoljna prva vrednost
+    private <T> void cekaj(LiveData<T> izvor, Observer<T> posle) {
+        Observer<T> jednom = new Observer<T>() {
+            @Override
+            public void onChanged(T vrednost) {
+                izvor.removeObserver(this);
+                cekanje = null;
+                cekaniIzvor = null;
+                posle.onChanged(vrednost);
+            }
+        };
+        cekanje = jednom;
+        cekaniIzvor = izvor;
+        izvor.observeForever(jednom);
+    }
+
+    private void popuni(Recept r) {
+        naziv = tekst(r.getNaziv());
+        tipJelaId = r.getTipJelaId();
+        if (r.getTipoviObrokaIds() != null) tipoviObroka.addAll(r.getTipoviObrokaIds());
+        if (r.getTipoviIshraneIds() != null) tipoviIshrane.addAll(r.getTipoviIshraneIds());
+        porcije = r.getBrojPorcija() > 0 ? String.valueOf(r.getBrojPorcija()) : "";
+        vreme = r.getUkupnoVremeMin() > 0 ? String.valueOf(r.getUkupnoVremeMin()) : "";
+        video = tekst(r.getVideo());
+        prica = tekst(r.getPrica());
+        poreklo = r.getPoreklo();
+        glavnaSlika = r.getGlavnaSlikaId();
+        if (glavnaSlika != null) originalneSlike.add(glavnaSlika);
+        if (r.getDodatneSlikeIds() != null) {
+            dodatneSlike.addAll(r.getDodatneSlikeIds());
+            originalneSlike.addAll(r.getDodatneSlikeIds());
+        }
+
+        DecimalFormat format = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
+        if (r.getSastojci() != null) {
+            for (StavkaRecepta stavka : r.getSastojci()) {
+                Namirnica n = NamirnicaRepository.getInstance().pronadjiPoId(stavka.getNamirnicaId());
+                if (n == null) {
+                    // Namirnica vise ne postoji u bazi: ostaje sa podacima iz recepta
+                    n = new Namirnica();
+                    n.setId(stavka.getNamirnicaId());
+                    n.setNaziv(stavka.getNaziv());
+                    n.setMernaJedinica(stavka.getMernaJedinica());
+                    n.setDozvoljenaBezKolicine(true);
+                }
+                UnosSastojka unos = new UnosSastojka(n);
+                unos.kolicina = stavka.getKolicina() == null ? "" : format.format(stavka.getKolicina());
+                if (stavka.getMernaJedinica() != null) unos.jedinica = stavka.getMernaJedinica();
+                sastojci.add(unos);
+            }
+        }
+        if (r.getKoraci() != null) {
+            for (KorakPripreme k : r.getKoraci()) {
+                UnosKoraka unos = new UnosKoraka();
+                unos.naslov = tekst(k.getNaslov());
+                unos.opis = tekst(k.getOpis());
+                unos.tip = k.getTipPripreme();
+                unos.trajanje = k.getTrajanjeMin() == null ? "" : String.valueOf(k.getTrajanjeMin());
+                if (k.getSlikeIds() != null) {
+                    unos.slike.addAll(k.getSlikeIds());
+                    originalneSlike.addAll(k.getSlikeIds());
+                }
+                koraci.add(unos);
+            }
+        }
+        if (koraci.isEmpty()) {
+            koraci.add(new UnosKoraka());
+        }
+        izmenjeno = false;
+        ucitavanje.setValue(Ucitavanje.UCITAN);
+        obavesti(promenaSlika);
+        obavesti(promenaSastojaka);
+        obavesti(promenaKoraka);
+    }
+
+    private static String tekst(@Nullable String vrednost) {
+        return vrednost == null ? "" : vrednost;
+    }
+
+    public void oznaciIzmenu() {
+        izmenjeno = true;
+    }
+
+    // Tekstualna polja; izmena se pamti samo kad se vrednost stvarno promeni (ne pri vracanju stanja ekrana)
 
     public String getNaziv() { return naziv; }
-    public void setNaziv(String naziv) { this.naziv = naziv; }
+    public void setNaziv(String naziv) { if (!naziv.equals(this.naziv)) { this.naziv = naziv; izmenjeno = true; } }
     public String getTipJelaId() { return tipJelaId; }
-    public void setTipJelaId(String tipJelaId) { this.tipJelaId = tipJelaId; }
+    public void setTipJelaId(String tipJelaId) { this.tipJelaId = tipJelaId; izmenjeno = true; }
     public Set<String> getTipoviObroka() { return tipoviObroka; }
     public Set<String> getTipoviIshrane() { return tipoviIshrane; }
     public String getPorcije() { return porcije; }
-    public void setPorcije(String porcije) { this.porcije = porcije; }
+    public void setPorcije(String porcije) { if (!porcije.equals(this.porcije)) { this.porcije = porcije; izmenjeno = true; } }
     public String getVreme() { return vreme; }
-    public void setVreme(String vreme) { this.vreme = vreme; }
+    public void setVreme(String vreme) { if (!vreme.equals(this.vreme)) { this.vreme = vreme; izmenjeno = true; } }
     public String getVideo() { return video; }
-    public void setVideo(String video) { this.video = video; }
+    public void setVideo(String video) { if (!video.equals(this.video)) { this.video = video; izmenjeno = true; } }
     public String getPrica() { return prica; }
-    public void setPrica(String prica) { this.prica = prica; }
+    public void setPrica(String prica) { if (!prica.equals(this.prica)) { this.prica = prica; izmenjeno = true; } }
     @Nullable public Lokacija getPoreklo() { return poreklo; }
-    public void setPoreklo(@Nullable Lokacija poreklo) { this.poreklo = poreklo; }
+    public void setPoreklo(@Nullable Lokacija poreklo) { this.poreklo = poreklo; izmenjeno = true; }
 
     // Slike
 
@@ -144,9 +266,10 @@ public class FormaReceptaViewModel extends ViewModel {
             public void uspeh(String slikaId) {
                 otpremanje.setValue(otpremanje.getValue() - 1);
                 otpremljene.add(slikaId);
+                izmenjeno = true;
                 if (zaCilj == CiljSlike.GLAVNA) {
                     if (glavnaSlika != null) {
-                        obrisiSliku(glavnaSlika);
+                        ukloniIzForme(glavnaSlika);
                     }
                     glavnaSlika = slikaId;
                 } else if (zaCilj == CiljSlike.DODATNA) {
@@ -170,7 +293,7 @@ public class FormaReceptaViewModel extends ViewModel {
 
     public void ukloniGlavnuSliku() {
         if (glavnaSlika != null) {
-            obrisiSliku(glavnaSlika);
+            ukloniIzForme(glavnaSlika);
             glavnaSlika = null;
             obavesti(promenaSlika);
         }
@@ -178,14 +301,14 @@ public class FormaReceptaViewModel extends ViewModel {
 
     public void ukloniDodatnuSliku(String slikaId) {
         if (dodatneSlike.remove(slikaId)) {
-            obrisiSliku(slikaId);
+            ukloniIzForme(slikaId);
             obavesti(promenaSlika);
         }
     }
 
     public void ukloniSlikuKoraka(int korak, String slikaId) {
         if (koraci.get(korak).slike.remove(slikaId)) {
-            obrisiSliku(slikaId);
+            ukloniIzForme(slikaId);
             obavesti(promenaKoraka);
         }
     }
@@ -203,12 +326,14 @@ public class FormaReceptaViewModel extends ViewModel {
             }
         }
         sastojci.add(new UnosSastojka(namirnica));
+        izmenjeno = true;
         obavesti(promenaSastojaka);
         return true;
     }
 
     public void ukloniSastojak(int indeks) {
         sastojci.remove(indeks);
+        izmenjeno = true;
         obavesti(promenaSastojaka);
     }
 
@@ -219,13 +344,15 @@ public class FormaReceptaViewModel extends ViewModel {
 
     public void dodajKorak() {
         koraci.add(new UnosKoraka());
+        izmenjeno = true;
         obavesti(promenaKoraka);
     }
 
     public void ukloniKorak(int indeks) {
         for (String slikaId : koraci.remove(indeks).slike) {
-            obrisiSliku(slikaId);
+            ukloniIzForme(slikaId);
         }
+        izmenjeno = true;
         obavesti(promenaKoraka);
     }
 
@@ -236,6 +363,7 @@ public class FormaReceptaViewModel extends ViewModel {
             return;
         }
         Collections.swap(koraci, indeks, novi);
+        izmenjeno = true;
         obavesti(promenaKoraka);
     }
 
@@ -250,13 +378,17 @@ public class FormaReceptaViewModel extends ViewModel {
         ishod.setValue(null);
     }
 
+    // Za izmenu: da li je nesto promenjeno; za novi recept: da li je nesto uneto
     public boolean imaSadrzaja() {
+        if (jeIzmena()) {
+            return izmenjeno;
+        }
         return !naziv.trim().isEmpty() || glavnaSlika != null || !dodatneSlike.isEmpty()
                 || !sastojci.isEmpty() || koraci.size() > 1 || !koraci.get(0).opis.trim().isEmpty()
                 || !prica.trim().isEmpty();
     }
 
-    public void objavi() {
+    public void sacuvaj() {
         if (Boolean.TRUE.equals(cuvanje.getValue()) || otpremanje.getValue() > 0) {
             return;
         }
@@ -268,6 +400,29 @@ public class FormaReceptaViewModel extends ViewModel {
             return;
         }
         cuvanje.setValue(true);
+        if (jeIzmena()) {
+            recept.setId(receptId);
+            ReceptRepository.getInstance().izmeni(recept, new Callback<Void>() {
+                @Override
+                public void uspeh(Void v) {
+                    cuvanje.setValue(false);
+                    objavljenId = receptId;
+                    otpremljene.clear();
+                    for (String slikaId : zaBrisanjePosleCuvanja) {
+                        obrisiSliku(slikaId);
+                    }
+                    zaBrisanjePosleCuvanja.clear();
+                    izmenjeno = false;
+                    ishod.setValue(Ishod.IZMENJEN);
+                }
+
+                @Override
+                public void greska(Exception e) {
+                    neuspehCuvanja(e);
+                }
+            });
+            return;
+        }
         ReceptRepository.getInstance().kreiraj(recept, new Callback<String>() {
             @Override
             public void uspeh(String receptId) {
@@ -279,15 +434,19 @@ public class FormaReceptaViewModel extends ViewModel {
 
             @Override
             public void greska(Exception e) {
-                cuvanje.setValue(false);
-                if (e instanceof NeispravanReceptException) {
-                    greske.setValue(((NeispravanReceptException) e).getGreske());
-                    ishod.setValue(Ishod.GRESKA_PROVERE);
-                } else {
-                    ishod.setValue(Ishod.GRESKA_CUVANJA);
-                }
+                neuspehCuvanja(e);
             }
         });
+    }
+
+    private void neuspehCuvanja(Exception e) {
+        cuvanje.setValue(false);
+        if (e instanceof NeispravanReceptException) {
+            greske.setValue(((NeispravanReceptException) e).getGreske());
+            ishod.setValue(Ishod.GRESKA_PROVERE);
+        } else {
+            ishod.setValue(Ishod.GRESKA_CUVANJA);
+        }
     }
 
     Recept napraviRecept() {
@@ -347,6 +506,15 @@ public class FormaReceptaViewModel extends ViewModel {
         }
     }
 
+    // Slika iz baze se brise tek posle cuvanja; nova slika iz ove forme odmah
+    private void ukloniIzForme(String slikaId) {
+        if (originalneSlike.contains(slikaId)) {
+            zaBrisanjePosleCuvanja.add(slikaId);
+        } else {
+            obrisiSliku(slikaId);
+        }
+    }
+
     private void obrisiSliku(String slikaId) {
         otpremljene.remove(slikaId);
         slike.obrisi(slikaId, new Callback<Void>() {
@@ -365,9 +533,13 @@ public class FormaReceptaViewModel extends ViewModel {
         promena.setValue(promena.getValue() + 1);
     }
 
-    // Forma je napustena bez objave: slike koje niko ne koristi se brisu
+    // Forma je napustena bez cuvanja: nove slike koje niko ne koristi se brisu, a slike recepta ostaju
+    @SuppressWarnings("unchecked")
     @Override
     protected void onCleared() {
+        if (cekaniIzvor != null && cekanje != null) {
+            ((LiveData<Object>) cekaniIzvor).removeObserver((Observer<Object>) cekanje);
+        }
         for (String slikaId : new ArrayList<>(otpremljene)) {
             obrisiSliku(slikaId);
         }

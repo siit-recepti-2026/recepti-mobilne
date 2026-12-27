@@ -94,6 +94,11 @@ public class DetaljiReceptaFragment extends Fragment {
         }
         viewModel.getNamirnice().observe(getViewLifecycleOwner(), n -> osvezi());
 
+        view.findViewById(R.id.dugme_izmeni).setOnClickListener(v -> {
+            Bundle argumenti = new Bundle();
+            argumenti.putString(FormaReceptaFragment.ARG_RECEPT_ID, receptId);
+            NavHostFragment.findNavController(this).navigate(R.id.formaReceptaFragment, argumenti);
+        });
         view.findViewById(R.id.dugme_obrisi).setOnClickListener(v -> DijalogPotvrde.prikazi(requireContext(),
                 getString(R.string.recept_obrisi_naslov), getString(R.string.recept_obrisi_poruka),
                 R.string.recept_obrisi, viewModel::obrisi));
@@ -106,13 +111,24 @@ public class DetaljiReceptaFragment extends Fragment {
         }
     }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        // Posle izmene recepta (#17) prikaz mora da pokaze nove podatke
+        if (viewModel != null && viewModel.trebaOsveziti()) {
+            viewModel.osvezi();
+        }
+    }
+
     private void prikazi(@Nullable Recept recept) {
         if (recept == null) {
             sadrzaj.setVisibility(View.GONE);
             stanje.prazno(getString(R.string.recept_nedostupan));
             return;
         }
-        boolean prviPut = prikazan == null;
+        // Ceo prikaz se osvezava kad stigne nov recept (prvi put ili posle izmene),
+        // a kad stignu samo sifarnici ili namirnice, osvezavaju se delovi koji od njih zavise
+        boolean prviPut = recept != prikazan;
         prikazan = recept;
         View v = requireView();
         stanje.sakrij();
@@ -192,7 +208,12 @@ public class DetaljiReceptaFragment extends Fragment {
     }
 
     private void prikaziAlergene(TextView tekst, List<StavkaRecepta> sastojci) {
-        Set<String> alergeni = AlergeniRecepta.izracunaj(sastojci, namirnice::pronadjiPoId);
+        boolean sveUcitane = namirnice.getSveNamirnice().getValue() != null;
+        // Kad je spisak ucitan, namirnica koje nema u bazi nema ni alergene, pa se ne ceka na nju
+        Set<String> alergeni = AlergeniRecepta.izracunaj(sastojci, id -> {
+            Namirnica n = namirnice.pronadjiPoId(id);
+            return n == null && sveUcitane ? new Namirnica() : n;
+        });
         if (alergeni == null) {
             tekst.setText(getString(R.string.kartica_alergeni, getString(R.string.ucitavanje)));
         } else if (alergeni.isEmpty()) {

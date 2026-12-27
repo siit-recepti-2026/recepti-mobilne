@@ -21,6 +21,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -31,11 +33,14 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
 import rs.ac.uns.ftn.siit.recepti.R;
+import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
 import rs.ac.uns.ftn.siit.recepti.data.model.SifarnikStavka;
 import rs.ac.uns.ftn.siit.recepti.data.model.StavkaRecepta;
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
@@ -55,9 +60,12 @@ import rs.ac.uns.ftn.siit.recepti.ui.recept.FormaReceptaViewModel.UnosSastojka;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.IzborSlike;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.PrikazSlike;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazBrenda;
+import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazStanja;
 
-// Forma za novi recept (sekcije 3 i 3.1).
+// Forma za novi recept i za izmenu postojeceg (sekcije 3 i 3.1). Za izmenu se prosledi ARG_RECEPT_ID.
 public class FormaReceptaFragment extends Fragment {
+
+    public static final String ARG_RECEPT_ID = "receptId";
 
     private final SifarnikRepository sifarnici = SifarnikRepository.getInstance();
     private FormaReceptaViewModel vm;
@@ -74,6 +82,7 @@ public class FormaReceptaFragment extends Fragment {
     private TextView poreklo, alergeni;
     private List<SifarnikStavka> tipoviJela = new ArrayList<>();
     private String prikazanaGlavna;
+    private boolean povezano;
 
     public FormaReceptaFragment() {
         super(R.layout.fragment_forma_recepta);
@@ -87,8 +96,62 @@ public class FormaReceptaFragment extends Fragment {
             return;
         }
         prikazanaGlavna = null;
+        povezano = false;
         nadjiPoglede(view);
+        PrikazStanja stanje = view.findViewById(R.id.stanje);
 
+        String receptId = getArguments() == null ? null : getArguments().getString(ARG_RECEPT_ID);
+        if (receptId != null) {
+            vm.ucitaj(receptId);
+            ((MaterialButton) dugmeObjavi).setText(R.string.forma_sacuvaj_izmene);
+            // Naslov u gornjoj traci dolazi iz navigacije ("Novi recept"), pa se za izmenu menja ovde
+            MaterialToolbar traka = requireActivity().findViewById(R.id.toolbar);
+            if (traka != null) {
+                traka.setTitle(R.string.forma_izmena_naslov);
+            }
+        }
+        vm.getUcitavanje().observe(getViewLifecycleOwner(), u -> {
+            if (u == FormaReceptaViewModel.Ucitavanje.UCITAVA) {
+                skrol.setVisibility(View.GONE);
+                stanje.ucitavanje();
+            } else if (u == FormaReceptaViewModel.Ucitavanje.NEDOSTUPAN) {
+                skrol.setVisibility(View.GONE);
+                stanje.prazno(getString(R.string.recept_nedostupan));
+            } else {
+                stanje.sakrij();
+                skrol.setVisibility(View.VISIBLE);
+                if (!povezano) {
+                    povezano = true;
+                    poveziFormu(view);
+                }
+            }
+        });
+
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+                        if (!vm.imaSadrzaja()) {
+                            setEnabled(false);
+                            NavHostFragment.findNavController(FormaReceptaFragment.this).navigateUp();
+                            return;
+                        }
+                        boolean izmena = vm.jeIzmena();
+                        new MaterialAlertDialogBuilder(requireContext())
+                                .setTitle(izmena ? R.string.forma_odbaci_izmene_naslov : R.string.forma_odbaci_naslov)
+                                .setMessage(izmena ? R.string.forma_odbaci_izmene_poruka : R.string.forma_odbaci_poruka)
+                                .setNegativeButton(R.string.otkazi, null)
+                                .setPositiveButton(R.string.forma_odbaci, (d, w) -> {
+                                    setEnabled(false);
+                                    NavHostFragment.findNavController(FormaReceptaFragment.this).navigateUp();
+                                })
+                                .show();
+                    }
+                });
+    }
+
+    // Polja se povezuju tek kad su podaci tu (kod izmene posle ucitavanja recepta)
+    private void poveziFormu(View view) {
         povezi(view.findViewById(R.id.naziv), poljeNaziv, vm.getNaziv(), vm::setNaziv);
         povezi(view.findViewById(R.id.porcije), poljePorcije, vm.getPorcije(), vm::setPorcije);
         povezi(view.findViewById(R.id.vreme), poljeVreme, vm.getVreme(), vm::setVreme);
@@ -135,32 +198,22 @@ public class FormaReceptaFragment extends Fragment {
         view.findViewById(R.id.dugme_dodaj_korak).setOnClickListener(v -> vm.dodajKorak());
         vm.getPromenaKoraka().observe(getViewLifecycleOwner(), p -> prikaziKorake());
 
-        dugmeObjavi.setOnClickListener(v -> vm.objavi());
+        dugmeObjavi.setOnClickListener(v -> {
+            if (!vm.jeIzmena()) {
+                vm.sacuvaj();
+                return;
+            }
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.forma_sacuvaj_naslov)
+                    .setMessage(R.string.forma_sacuvaj_poruka)
+                    .setNegativeButton(R.string.otkazi, null)
+                    .setPositiveButton(R.string.forma_sacuvaj_izmene, (d, w) -> vm.sacuvaj())
+                    .show();
+        });
         vm.getOtpremanje().observe(getViewLifecycleOwner(), broj -> osveziDugme());
         vm.getCuvanje().observe(getViewLifecycleOwner(), cuva -> osveziDugme());
         vm.getGreske().observe(getViewLifecycleOwner(), this::prikaziGreske);
         vm.getIshod().observe(getViewLifecycleOwner(), this::obradiIshod);
-
-        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
-                new OnBackPressedCallback(true) {
-                    @Override
-                    public void handleOnBackPressed() {
-                        if (!vm.imaSadrzaja()) {
-                            setEnabled(false);
-                            NavHostFragment.findNavController(FormaReceptaFragment.this).navigateUp();
-                            return;
-                        }
-                        new MaterialAlertDialogBuilder(requireContext())
-                                .setTitle(R.string.forma_odbaci_naslov)
-                                .setMessage(R.string.forma_odbaci_poruka)
-                                .setNegativeButton(R.string.otkazi, null)
-                                .setPositiveButton(R.string.forma_odbaci, (d, w) -> {
-                                    setEnabled(false);
-                                    NavHostFragment.findNavController(FormaReceptaFragment.this).navigateUp();
-                                })
-                                .show();
-                    }
-                });
     }
 
     private void nadjiPoglede(View v) {
@@ -224,6 +277,7 @@ public class FormaReceptaFragment extends Fragment {
                 } else {
                     izabrani.remove(s.getId());
                 }
+                vm.oznaciIzmenu();
                 greska.setVisibility(View.GONE);
             });
             grupa.addView(cip);
@@ -288,7 +342,10 @@ public class FormaReceptaFragment extends Fragment {
             if (unos.namirnica.isDozvoljenaBezKolicine()) {
                 poljeKolicina.setPlaceholderText(getString(R.string.forma_po_ukusu));
             }
-            povezi(red.findViewById(R.id.kolicina), poljeKolicina, unos.kolicina, t -> unos.kolicina = t);
+            povezi(red.findViewById(R.id.kolicina), poljeKolicina, unos.kolicina, t -> {
+                unos.kolicina = t;
+                vm.oznaciIzmenu();
+            });
 
             TextInputLayout poljeJedinica = red.findViewById(R.id.polje_jedinica);
             MaterialAutoCompleteTextView jedinica = red.findViewById(R.id.jedinica);
@@ -298,6 +355,7 @@ public class FormaReceptaFragment extends Fragment {
             }
             jedinica.setOnItemClickListener((r, v, pozicija, id) -> {
                 unos.jedinica = MernaJedinica.values()[pozicija];
+                vm.oznaciIzmenu();
                 poljeJedinica.setError(null);
             });
             red.findViewById(R.id.ukloni).setOnClickListener(v -> vm.ukloniSastojak(indeks));
@@ -323,12 +381,15 @@ public class FormaReceptaFragment extends Fragment {
             return;
         }
         List<StavkaRecepta> stavke = new ArrayList<>();
+        Map<String, Namirnica> izForme = new HashMap<>();
         for (UnosSastojka u : vm.getSastojci()) {
             StavkaRecepta s = new StavkaRecepta();
             s.setNamirnicaId(u.namirnica.getId());
             stavke.add(s);
+            izForme.put(u.namirnica.getId(), u.namirnica);
         }
-        Set<String> ids = AlergeniRecepta.izracunaj(stavke, NamirnicaRepository.getInstance()::pronadjiPoId);
+        // Forma vec ima namirnice sastojaka, i kad namirnice vise nema u bazi
+        Set<String> ids = AlergeniRecepta.izracunaj(stavke, izForme::get);
         alergeni.setVisibility(View.VISIBLE);
         if (ids == null) {
             alergeni.setText(getString(R.string.kartica_alergeni, getString(R.string.ucitavanje)));
@@ -367,10 +428,19 @@ public class FormaReceptaFragment extends Fragment {
             dole.setOnClickListener(v -> vm.pomeriKorak(indeks, 1));
             ukloni.setOnClickListener(v -> vm.ukloniKorak(indeks));
 
-            povezi(red.findViewById(R.id.naslov), red.findViewById(R.id.polje_naslov), unos.naslov, t -> unos.naslov = t);
-            povezi(red.findViewById(R.id.opis), red.findViewById(R.id.polje_opis), unos.opis, t -> unos.opis = t);
+            povezi(red.findViewById(R.id.naslov), red.findViewById(R.id.polje_naslov), unos.naslov, t -> {
+                unos.naslov = t;
+                vm.oznaciIzmenu();
+            });
+            povezi(red.findViewById(R.id.opis), red.findViewById(R.id.polje_opis), unos.opis, t -> {
+                unos.opis = t;
+                vm.oznaciIzmenu();
+            });
             TextInputLayout poljeTrajanje = red.findViewById(R.id.polje_trajanje);
-            povezi(red.findViewById(R.id.trajanje), poljeTrajanje, unos.trajanje, t -> unos.trajanje = t);
+            povezi(red.findViewById(R.id.trajanje), poljeTrajanje, unos.trajanje, t -> {
+                unos.trajanje = t;
+                vm.oznaciIzmenu();
+            });
             oznaciTrajanje(poljeTrajanje, unos.tip);
 
             TextInputLayout poljeTip = red.findViewById(R.id.polje_tip);
@@ -381,6 +451,7 @@ public class FormaReceptaFragment extends Fragment {
             }
             tip.setOnItemClickListener((r, v, pozicija, id) -> {
                 unos.tip = TipPripreme.values()[pozicija];
+                vm.oznaciIzmenu();
                 poljeTip.setError(null);
                 oznaciTrajanje(poljeTrajanje, unos.tip);
             });
@@ -506,6 +577,10 @@ public class FormaReceptaFragment extends Fragment {
                 argumenti.putString(DetaljiReceptaFragment.ARG_RECEPT_ID, vm.getObjavljenId());
                 NavHostFragment.findNavController(this).navigate(R.id.detaljiReceptaFragment, argumenti,
                         new NavOptions.Builder().setPopUpTo(R.id.formaReceptaFragment, true).build());
+                break;
+            case IZMENJEN:
+                Toast.makeText(requireContext(), R.string.forma_izmenjen, Toast.LENGTH_SHORT).show();
+                NavHostFragment.findNavController(this).navigateUp();
                 break;
             case GRESKA_PROVERE:
                 Snackbar.make(requireView(), R.string.forma_proveri_polja, Snackbar.LENGTH_LONG).show();
