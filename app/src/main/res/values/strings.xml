@@ -135,6 +135,14 @@
     <string name="forma_odbaci_naslov">Odbaciti recept?</string>
     <string name="forma_odbaci_poruka">Uneti podaci i fotografije neće biti sačuvani.</string>
     <string name="forma_odbaci">Odbaci</string>
+    <string name="forma_izmena_naslov">Izmena recepta</string>
+    <string name="forma_sacuvaj_izmene">Sačuvaj izmene</string>
+    <string name="forma_sacuvaj_naslov">Sačuvati izmene?</string>
+    <string name="forma_sacuvaj_poruka">Recept će biti izmenjen za sve koji ga gledaju.</string>
+    <string name="forma_izmenjen">Izmene su sačuvane.</string>
+    <string name="forma_odbaci_izmene_naslov">Odbaciti izmene?</string>
+    <string name="forma_odbaci_izmene_poruka">Promene koje si napravio neće biti sačuvane.</string>
+    <string name="recept_izmeni">Izmeni recept</string>
     <string name="forma_greska_obavezno">Ovo polje je obavezno.</string>
     <string name="forma_greska_predugacko">Tekst je predugačak.</string>
     <string name="forma_greska_izaberi">Izaberi jednu vrednost.</string>

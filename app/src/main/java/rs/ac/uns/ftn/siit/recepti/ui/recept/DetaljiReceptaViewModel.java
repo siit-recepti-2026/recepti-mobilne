@@ -1,6 +1,7 @@
 package rs.ac.uns.ftn.siit.recepti.ui.recept;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
@@ -18,13 +19,34 @@ public class DetaljiReceptaViewModel extends ViewModel {
 
     private final MutableLiveData<Brisanje> brisanje = new MutableLiveData<>();
     private String receptId;
-    private LiveData<Recept> recept;
+    private final MediatorLiveData<Recept> recept = new MediatorLiveData<>();
+
+    private boolean tekUcitan;
 
     public void postavi(String receptId) {
         if (this.receptId == null) {
             this.receptId = receptId;
-            recept = ReceptRepository.getInstance().getRecept(receptId);
+            tekUcitan = true;
+            osvezi();
         }
+    }
+
+    // Pri svakom povratku na ekran (npr. sa izmene recepta) recept se cita ponovo; prvi put ne, jer je tek ucitan
+    public boolean trebaOsveziti() {
+        if (tekUcitan) {
+            tekUcitan = false;
+            return false;
+        }
+        return receptId != null;
+    }
+
+    // Ponovo cita recept, npr. kad se autor vrati sa izmene
+    public void osvezi() {
+        LiveData<Recept> izvor = ReceptRepository.getInstance().getRecept(receptId);
+        recept.addSource(izvor, r -> {
+            recept.removeSource(izvor);
+            recept.setValue(r);
+        });
     }
 
     public LiveData<Recept> getRecept() { return recept; }
