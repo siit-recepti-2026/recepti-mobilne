@@ -91,6 +91,10 @@ public class ProfilFragment extends Fragment {
                 IzborLokacijeDialog.prikazi(getChildFragmentManager(), k != null && k.getRegion() != null);
             });
             dugmeBiografija.setOnClickListener(v -> izmeniBiografiju());
+            View dugmeDodajRecept = view.findViewById(R.id.dugme_dodaj_recept);
+            dugmeDodajRecept.setVisibility(View.VISIBLE);
+            dugmeDodajRecept.setOnClickListener(v ->
+                    NavHostFragment.findNavController(this).navigate(R.id.formaReceptaFragment));
             IzborLokacijeDialog.slusajIzbor(getChildFragmentManager(), getViewLifecycleOwner(),
                     lokacija -> viewModel.izmeniRegion(lokacija));
         }
