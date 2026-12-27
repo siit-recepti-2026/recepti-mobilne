@@ -41,6 +41,7 @@ import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SifarnikRepository;
 import rs.ac.uns.ftn.siit.recepti.domain.AlergeniRecepta;
+import rs.ac.uns.ftn.siit.recepti.domain.SkaliranjeRecepta;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.PrikazLokacije;
 import rs.ac.uns.ftn.siit.recepti.ui.profil.ProfilFragment;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.PrikazSlike;
@@ -94,6 +95,10 @@ public class DetaljiReceptaFragment extends Fragment {
         }
         viewModel.getNamirnice().observe(getViewLifecycleOwner(), n -> osvezi());
 
+        view.findViewById(R.id.manje_osoba).setOnClickListener(v -> viewModel.promeniBrojOsoba(-1));
+        view.findViewById(R.id.vise_osoba).setOnClickListener(v -> viewModel.promeniBrojOsoba(1));
+        viewModel.getBrojOsoba().observe(getViewLifecycleOwner(), broj -> osvezi());
+
         view.findViewById(R.id.dugme_izmeni).setOnClickListener(v -> {
             Bundle argumenti = new Bundle();
             argumenti.putString(FormaReceptaFragment.ARG_RECEPT_ID, receptId);
@@ -146,7 +151,17 @@ public class DetaljiReceptaFragment extends Fragment {
                     recept.getAutorId() != null && recept.getAutorId().equals(mojId) ? View.VISIBLE : View.GONE);
         }
         ((TextView) v.findViewById(R.id.osnovno)).setText(osnovniPodaci(recept));
-        prikaziSastojke(v.findViewById(R.id.sastojci), recept.getSastojci());
+        viewModel.postaviOriginalnoOsoba(recept.getBrojPorcija());
+        Integer osoba = viewModel.getBrojOsoba().getValue();
+        int brojOsoba = osoba == null ? recept.getBrojPorcija() : osoba;
+        ((TextView) v.findViewById(R.id.broj_osoba)).setText(String.valueOf(brojOsoba));
+        v.findViewById(R.id.manje_osoba).setEnabled(brojOsoba > SkaliranjeRecepta.MIN_OSOBA);
+        v.findViewById(R.id.vise_osoba).setEnabled(brojOsoba < SkaliranjeRecepta.MAX_OSOBA);
+        TextView original = v.findViewById(R.id.original_osoba);
+        original.setVisibility(brojOsoba == recept.getBrojPorcija() ? View.GONE : View.VISIBLE);
+        original.setText(getString(R.string.recept_original_osoba, recept.getBrojPorcija()));
+        prikaziSastojke(v.findViewById(R.id.sastojci),
+                SkaliranjeRecepta.skaliraj(recept.getSastojci(), recept.getBrojPorcija(), brojOsoba));
         prikaziAlergene(v.findViewById(R.id.alergeni), recept.getSastojci());
         prikaziKorake(v.findViewById(R.id.koraci), recept.getKoraci());
     }

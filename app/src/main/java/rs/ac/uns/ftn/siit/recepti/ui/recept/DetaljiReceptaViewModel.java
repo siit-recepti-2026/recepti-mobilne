@@ -11,6 +11,7 @@ import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
 import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
 import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.ReceptRepository;
+import rs.ac.uns.ftn.siit.recepti.domain.SkaliranjeRecepta;
 import rs.ac.uns.ftn.siit.recepti.util.Callback;
 
 public class DetaljiReceptaViewModel extends ViewModel {
@@ -22,6 +23,8 @@ public class DetaljiReceptaViewModel extends ViewModel {
     private final MediatorLiveData<Recept> recept = new MediatorLiveData<>();
 
     private boolean tekUcitan;
+    private final MutableLiveData<Integer> brojOsoba = new MutableLiveData<>();
+    private int originalnoOsoba;
 
     public void postavi(String receptId) {
         if (this.receptId == null) {
@@ -50,6 +53,28 @@ public class DetaljiReceptaViewModel extends ViewModel {
     }
 
     public LiveData<Recept> getRecept() { return recept; }
+
+    // Izabran broj osoba (sekcija 4); cita ga i rezim kuvanja i dodavanje na listu za kupovinu
+    public LiveData<Integer> getBrojOsoba() { return brojOsoba; }
+
+    // Pri prvom ucitavanju, i ako je autor izmenio broj porcija, krece se od broja iz recepta
+    public void postaviOriginalnoOsoba(int osoba) {
+        if (brojOsoba.getValue() == null || osoba != originalnoOsoba) {
+            originalnoOsoba = osoba;
+            brojOsoba.setValue(Math.max(osoba, SkaliranjeRecepta.MIN_OSOBA));
+        }
+    }
+
+    public void promeniBrojOsoba(int za) {
+        Integer trenutno = brojOsoba.getValue();
+        if (trenutno == null) {
+            return;
+        }
+        int novo = Math.max(SkaliranjeRecepta.MIN_OSOBA, Math.min(SkaliranjeRecepta.MAX_OSOBA, trenutno + za));
+        if (novo != trenutno) {
+            brojOsoba.setValue(novo);
+        }
+    }
     public LiveData<Brisanje> getBrisanje() { return brisanje; }
 
     public LiveData<List<Namirnica>> getNamirnice() {
