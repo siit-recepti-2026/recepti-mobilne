@@ -1,6 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Razdvaja glavne komentare -->
+    <View
+        android:id="@+id/komentar_razdelnik"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="8dp"
+        android:background="?attr/colorSecondaryContainer" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Povezuje odgovore sa glavnim komentarom iznad njih -->
+        <View
+            android:id="@+id/komentar_linija"
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="?attr/colorSecondaryContainer" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingTop="4dp">
+
+            <TextView
+                android:id="@+id/komentar_autor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingVertical="4dp"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"
+                tools:text="ilija ▸ stefan" />
+
+            <TextView
+                android:id="@+id/komentar_datum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="28.12.2026. 20:12 (izmenjeno)" />
+
+            <TextView
+                android:id="@+id/komentar_tekst"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                tools:text="Odlične palačinke!" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/komentar_odgovori"
+                    style="@style/DugmeKomentara"
+                    android:text="@string/komentar_odgovori" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/komentar_izmeni"
+                    style="@style/DugmeKomentara"
+                    android:text="@string/komentar_izmeni" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/komentar_obrisi"
+                    style="@style/DugmeKomentara"
+                    android:text="@string/obrisi" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/komentar_prikazi_odgovore"
+                style="@style/DugmeKomentara"
+                tools:text="Prikaži odgovore (3)" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

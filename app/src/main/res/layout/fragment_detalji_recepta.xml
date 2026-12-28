@@ -235,10 +235,16 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
-                <!-- Ocena (sekcija 8, Ilija); komentari dolaze ispod nje -->
+                <!-- Ocena i diskusija (sekcija 8, Ilija) -->
                 <androidx.fragment.app.FragmentContainerView
                     android:id="@+id/ocena_recepta"
                     android:name="rs.ac.uns.ftn.siit.recepti.ui.ocena.OcenaReceptaFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/diskusija_recepta"
+                    android:name="rs.ac.uns.ftn.siit.recepti.ui.komentari.DiskusijaFragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
             </LinearLayout>
