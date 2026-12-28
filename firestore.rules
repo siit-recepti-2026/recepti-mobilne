@@ -222,6 +222,22 @@ service cloud.firestore {
         && opcioniTekst(r, 'opisIzmena', 2000);
     }
 
+    // Ocena i prosek recepta menjaju se u istoj transakciji (sekcija 8, S2).
+    // get() cita stanje pre transakcije, a getAfter() stanje posle nje. Broj ocena raste
+    // za jedan samo kod prve ocene korisnika, a zbir ocena se menja tacno za njegovu ocenu.
+    function ocenaPratiProsek(receptId) {
+      let staro = get(/databases/$(database)/documents/recepti/$(receptId)).data;
+      let novo = getAfter(/databases/$(database)/documents/recepti/$(receptId)).data;
+      let ocenio = exists(/databases/$(database)/documents/recepti/$(receptId)/ocene/$(request.auth.uid));
+      let staraOcena = ocenio
+        ? get(/databases/$(database)/documents/recepti/$(receptId)/ocene/$(request.auth.uid)).data.ocena : 0;
+      let novaOcena = getAfter(/databases/$(database)/documents/recepti/$(receptId)/ocene/$(request.auth.uid)).data.ocena;
+      let promenaZbira = novo.prosecnaOcena * novo.brojOcena - staro.prosecnaOcena * staro.brojOcena;
+      // Prosek je decimalan broj, pa se poredi uz malo odstupanje
+      return novo.brojOcena == staro.brojOcena + (ocenio ? 0 : 1)
+        && math.abs(promenaZbira - (novaOcena - staraOcena)) < 0.001;
+    }
+
     match /recepti/{receptId} {
       // Aktivne recepte vidi i neprijavljen korisnik (odgovor asistenata);
       // obrisan recept vide samo autor i administrator.
@@ -257,7 +273,7 @@ service cloud.firestore {
       // Autor, datum, ocena i veza ka originalu se ne menjaju.
       // Administrator logicki brise tudji recept (sekcija 9.1), i to samo zajedno sa
       // smanjenjem broja recepata autora u istom upisu.
-      // Izmena ocene (sekcija 8) dodaje se kasnije.
+      // Drugi korisnici menjaju samo prosek i broj ocena, zajedno sa svojom ocenom (sekcija 8).
       allow update: if (jaSam(resource.data.autorId)
         && resource.data.obrisan == false
         && ((menjaSamo([
@@ -271,9 +287,32 @@ service cloud.firestore {
           && menjaSamo(['obrisan'])
           && request.resource.data.obrisan == true
           && getAfter(/databases/$(database)/documents/korisnici/$(resource.data.autorId)).data.brojRecepata
-             == get(/databases/$(database)/documents/korisnici/$(resource.data.autorId)).data.brojRecepata - 1);
+             == get(/databases/$(database)/documents/korisnici/$(resource.data.autorId)).data.brojRecepata - 1)
+        || (potvrdjen()
+          && resource.data.autorId != request.auth.uid
+          && resource.data.obrisan == false
+          && menjaSamo(['prosecnaOcena', 'brojOcena'])
+          && ocenaPratiProsek(receptId));
 
       allow delete: if false;
+
+      // Ocene (S2): id dokumenta je korisnik, pa svako ima najvise jednu ocenu po receptu.
+      match /ocene/{korisnikId} {
+        allow create, update: if jaSam(korisnikId) && potvrdjen()
+          && request.resource.data.keys().hasOnly(['ocena', 'datum'])
+          && request.resource.data.ocena is int
+          && request.resource.data.ocena >= 1 && request.resource.data.ocena <= 5
+          && request.resource.data.datum == request.time
+          && get(/databases/$(database)/documents/recepti/$(receptId)).data.autorId != request.auth.uid
+          && get(/databases/$(database)/documents/recepti/$(receptId)).data.obrisan == false
+          && ocenaPratiProsek(receptId);
+        allow delete: if false;
+      }
+    }
+
+    // Ocene svih recepata odjednom, za popularne recepte na pocetnoj strani; vidi ih i gost.
+    match /{putanja=**}/ocene/{korisnikId} {
+      allow read: if true;
     }
 
     // Slike (S1): JPEG kao Base64; svaka slika ima dokumente {id} i {id}_mala.

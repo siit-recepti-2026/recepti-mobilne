@@ -338,5 +338,14 @@
     <string name="na_listu_dodato">Dodato na listu %1$s.</string>
     <string name="na_listu_otvori">Otvori</string>
     <string name="na_listu_puna">Lista može da ima najviše 200 namirnica.</string>
-
+    <string name="ocena_naslov">Ocena</string>
+    <string name="ocena_prosek">★ %1$.1f · Broj ocena: %2$d</string>
+    <string name="ocena_nema">Recept još nije ocenjen.</string>
+    <string name="ocena_zvezdice">Tvoja ocena, od 1 do 5 zvezdica</string>
+    <string name="ocena_oceni">Oceni recept:</string>
+    <string name="ocena_moja">Tvoja ocena: %1$d. Klikni na drugu zvezdicu da je promeniš.</string>
+    <string name="ocena_gost">Prijavi se da oceniš recept:</string>
+    <string name="ocena_autor">Ovo je tvoj recept, pa ne možeš da ga oceniš.</string>
+    <string name="ocena_sacuvana">Ocena je sačuvana.</string>
+    <string name="ocena_nije_sacuvana">Ocena nije sačuvana. Proveri internet i pokušaj ponovo.</string>
 </resources>
