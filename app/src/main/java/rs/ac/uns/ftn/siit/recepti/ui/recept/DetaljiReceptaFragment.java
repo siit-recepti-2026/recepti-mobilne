@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.TooltipCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
@@ -110,6 +111,32 @@ public class DetaljiReceptaFragment extends Fragment {
                 getString(R.string.recept_obrisi_naslov), getString(R.string.recept_obrisi_poruka),
                 R.string.recept_obrisi, viewModel::obrisi));
         viewModel.getBrisanje().observe(getViewLifecycleOwner(), this::brisanje);
+        pratiOmiljen(view);
+    }
+
+    private void pratiOmiljen(View view) {
+        MaterialButton dugme = view.findViewById(R.id.dugme_omiljeni);
+        dugme.setOnClickListener(v -> {
+            // Omiljene ima samo prijavljen korisnik; gost ide na prijavu (sekcija 2.2)
+            if (!SesijaKorisnika.getInstance(requireContext()).jePrijavljen()) {
+                NavHostFragment.findNavController(this).navigate(R.id.prijavaFragment);
+                return;
+            }
+            viewModel.promeniOmiljen();
+        });
+        viewModel.getOmiljen().observe(getViewLifecycleOwner(), omiljen -> {
+            boolean jeste = Boolean.TRUE.equals(omiljen);
+            dugme.setIconResource(jeste ? R.drawable.ic_omiljeni : R.drawable.ic_omiljeni_prazno);
+            dugme.setContentDescription(getString(jeste ? R.string.omiljeni_ukloni : R.string.omiljeni_dodaj));
+            TooltipCompat.setTooltipText(dugme, dugme.getContentDescription());
+        });
+        viewModel.getOmiljenUToku().observe(getViewLifecycleOwner(), uToku -> dugme.setEnabled(!uToku));
+        viewModel.getOmiljenGreska().observe(getViewLifecycleOwner(), greska -> {
+            if (greska) {
+                Toast.makeText(requireContext(), R.string.omiljeni_greska, Toast.LENGTH_LONG).show();
+                viewModel.greskaOmiljenogPrikazana();
+            }
+        });
     }
 
     // Liste za kupovinu ima samo prijavljen korisnik; gost ide na prijavu (sekcija 11.1)
@@ -137,6 +164,9 @@ public class DetaljiReceptaFragment extends Fragment {
         // Posle izmene recepta (#17) prikaz mora da pokaze nove podatke
         if (viewModel != null && viewModel.trebaOsveziti()) {
             viewModel.osvezi();
+        }
+        if (viewModel != null) {
+            viewModel.proveriOmiljen();
         }
     }
 

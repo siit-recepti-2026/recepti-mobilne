@@ -10,6 +10,7 @@ import java.util.List;
 import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
 import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
 import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
+import rs.ac.uns.ftn.siit.recepti.data.repository.OmiljeniRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.ReceptRepository;
 import rs.ac.uns.ftn.siit.recepti.domain.SkaliranjeRecepta;
 import rs.ac.uns.ftn.siit.recepti.util.Callback;
@@ -25,6 +26,11 @@ public class DetaljiReceptaViewModel extends ViewModel {
     private boolean tekUcitan;
     private final MutableLiveData<Integer> brojOsoba = new MutableLiveData<>();
     private int originalnoOsoba;
+
+    // null dok se ne zna da li je recept omiljen
+    private final MutableLiveData<Boolean> omiljen = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> omiljenUToku = new MutableLiveData<>(false);
+    private final MutableLiveData<Boolean> omiljenGreska = new MutableLiveData<>(false);
 
     public void postavi(String receptId) {
         if (this.receptId == null) {
@@ -101,5 +107,60 @@ public class DetaljiReceptaViewModel extends ViewModel {
 
     public void porukaPrikazana() {
         brisanje.setValue(null);
+    }
+
+    public LiveData<Boolean> getOmiljen() { return omiljen; }
+    public LiveData<Boolean> getOmiljenUToku() { return omiljenUToku; }
+    public LiveData<Boolean> getOmiljenGreska() { return omiljenGreska; }
+
+    // Cita se pri svakom prikazu ekrana, jer se korisnik u medjuvremenu mogao prijaviti ili odjaviti
+    public void proveriOmiljen() {
+        if (receptId == null) {
+            return;
+        }
+        OmiljeniRepository.getInstance().jeOmiljen(receptId, new Callback<Boolean>() {
+            @Override
+            public void uspeh(Boolean jeste) {
+                if (!Boolean.TRUE.equals(omiljenUToku.getValue())) {
+                    omiljen.setValue(jeste);
+                }
+            }
+
+            @Override
+            public void greska(Exception e) {
+            }
+        });
+    }
+
+    public void promeniOmiljen() {
+        Boolean trenutno = omiljen.getValue();
+        if (trenutno == null || Boolean.TRUE.equals(omiljenUToku.getValue())) {
+            return;
+        }
+        omiljenUToku.setValue(true);
+        Callback<Void> kraj = new Callback<Void>() {
+            @Override
+            public void uspeh(Void v) {
+                omiljen.setValue(!trenutno);
+                omiljenUToku.setValue(false);
+            }
+
+            @Override
+            public void greska(Exception e) {
+                omiljenUToku.setValue(false);
+                omiljenGreska.setValue(true);
+                // Recept je mozda u medjuvremenu dodat ili uklonjen na drugom uredjaju
+                proveriOmiljen();
+            }
+        };
+        if (trenutno) {
+            OmiljeniRepository.getInstance().ukloni(receptId, kraj);
+        } else {
+            OmiljeniRepository.getInstance().dodaj(receptId, kraj);
+        }
+    }
+
+    public void greskaOmiljenogPrikazana() {
+        omiljenGreska.setValue(false);
     }
 }

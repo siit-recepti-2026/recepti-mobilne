@@ -110,6 +110,12 @@
     <string name="recept_obrisi_poruka">Recept više neće biti vidljiv. Da li želiš da ga obrišeš?</string>
     <string name="recept_obrisan">Recept je obrisan.</string>
     <string name="recept_brisanje_neuspelo">Recept nije obrisan. Pokušaj ponovo.</string>
+    <string name="omiljeni_dodaj">Dodaj u omiljene</string>
+    <string name="omiljeni_ukloni">Ukloni iz omiljenih</string>
+    <string name="omiljeni_greska">Izmena omiljenih nije uspela. Pokušaj ponovo.</string>
+    <string name="omiljeni_naslov">Omiljeni recepti</string>
+    <string name="omiljeni_prazno">Još nemaš omiljenih recepata. Dodaj ih srcem na receptu.</string>
+    <string name="omiljeni_greska_citanja">Omiljeni recepti nisu učitani.</string>
     <string name="nav_forma_recepta">Novi recept</string>
     <string name="profil_dodaj_recept">Dodaj recept</string>
     <string name="forma_osnovno">Osnovno</string>

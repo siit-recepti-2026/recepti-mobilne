@@ -216,7 +216,8 @@ public class MainActivity extends AppCompatActivity {
                 || odrediste == R.id.kupovinaFragment
                 || odrediste == R.id.listaKupovineFragment
                 || odrediste == R.id.notifikacijeFragment
-                || odrediste == R.id.administracijaFragment;
+                || odrediste == R.id.administracijaFragment
+                || odrediste == R.id.omiljeniFragment;
     }
 
     private boolean proveriPristup(int odrediste) {

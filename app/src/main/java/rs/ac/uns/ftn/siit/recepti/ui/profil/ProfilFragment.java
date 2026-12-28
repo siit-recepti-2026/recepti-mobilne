@@ -99,6 +99,10 @@ public class ProfilFragment extends Fragment {
                     NavHostFragment.findNavController(this).navigate(R.id.formaReceptaFragment));
             IzborLokacijeDialog.slusajIzbor(getChildFragmentManager(), getViewLifecycleOwner(),
                     lokacija -> viewModel.izmeniRegion(lokacija));
+            View dugmeOmiljeni = view.findViewById(R.id.dugme_omiljeni);
+            dugmeOmiljeni.setVisibility(View.VISIBLE);
+            dugmeOmiljeni.setOnClickListener(v ->
+                    NavHostFragment.findNavController(this).navigate(R.id.omiljeniFragment));
             View dugmeLozinka = view.findViewById(R.id.dugme_lozinka);
             dugmeLozinka.setVisibility(View.VISIBLE);
             dugmeLozinka.setOnClickListener(v -> PromenaLozinkeDialog.prikazi(getChildFragmentManager()));
