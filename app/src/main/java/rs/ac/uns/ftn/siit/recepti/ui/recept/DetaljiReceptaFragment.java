@@ -48,6 +48,7 @@ import rs.ac.uns.ftn.siit.recepti.ui.slike.PrikazSlike;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.DijalogPotvrde;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazBrenda;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.PrikazStanja;
+import rs.ac.uns.ftn.siit.recepti.ui.kupovina.DodavanjeNaListuDialog;
 
 // Detalji recepta; vidi ih i gost. Otvara se sa ARG_RECEPT_ID.
 public class DetaljiReceptaFragment extends Fragment {
@@ -99,6 +100,7 @@ public class DetaljiReceptaFragment extends Fragment {
         view.findViewById(R.id.vise_osoba).setOnClickListener(v -> viewModel.promeniBrojOsoba(1));
         viewModel.getBrojOsoba().observe(getViewLifecycleOwner(), broj -> osvezi());
 
+        view.findViewById(R.id.dugme_na_listu).setOnClickListener(v -> dodajNaListu());
         view.findViewById(R.id.dugme_izmeni).setOnClickListener(v -> {
             Bundle argumenti = new Bundle();
             argumenti.putString(FormaReceptaFragment.ARG_RECEPT_ID, receptId);
@@ -108,6 +110,19 @@ public class DetaljiReceptaFragment extends Fragment {
                 getString(R.string.recept_obrisi_naslov), getString(R.string.recept_obrisi_poruka),
                 R.string.recept_obrisi, viewModel::obrisi));
         viewModel.getBrisanje().observe(getViewLifecycleOwner(), this::brisanje);
+    }
+
+    // Liste za kupovinu ima samo prijavljen korisnik; gost ide na prijavu (sekcija 11.1)
+    private void dodajNaListu() {
+        if (!SesijaKorisnika.getInstance(requireContext()).jePrijavljen()) {
+            NavHostFragment.findNavController(this).navigate(R.id.prijavaFragment);
+            return;
+        }
+        Integer osoba = viewModel.getBrojOsoba().getValue();
+        if (prikazan != null && osoba != null) {
+            DodavanjeNaListuDialog.prikazi(getChildFragmentManager(), prikazan.getNaziv(),
+                    SkaliranjeRecepta.skaliraj(prikazan.getSastojci(), prikazan.getBrojPorcija(), osoba));
+        }
     }
 
     private void osvezi() {

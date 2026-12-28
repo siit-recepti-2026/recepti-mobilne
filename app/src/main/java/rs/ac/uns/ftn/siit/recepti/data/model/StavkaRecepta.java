@@ -2,10 +2,12 @@ package rs.ac.uns.ftn.siit.recepti.data.model;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.enums.MernaJedinica;
 
+import java.io.Serializable;
+
 // Jedan sastojak recepta, na primer 500 g brasna.
 // Naziv je kopija iz namirnice, da lista ne bi trazila dodatne pozive.
 // Da li je namirnica brendirana i njena boja citaju se iz NamirnicaRepository.
-public class StavkaRecepta {
+public class StavkaRecepta implements Serializable {
 
     private String namirnicaId;
     private String naziv;
