@@ -392,6 +392,17 @@ public class KorisnikRepository {
         });
     }
 
+    // Administrator dodeljuje ulogu drugom korisniku (sekcija 1); pravila dozvoljavaju samo ovu izmenu.
+    // Korisnik dobija prava odmah u bazi, a u aplikaciji posle sledeceg pokretanja ili prijave.
+    public void dodeliUloguAdministratora(String uid, Callback<Void> callback) {
+        db.collection(KORISNICI).document(uid).update("uloga", Uloga.ADMINISTRATOR.name())
+                .addOnSuccessListener(v -> callback.uspeh(null))
+                .addOnFailureListener(e -> {
+                    Log.e(TAG, "Dodela uloge administratora nije uspela", e);
+                    callback.greska(e);
+                });
+    }
+
     private void izmeniPolje(String polje, @Nullable Object vrednost, Callback<Void> callback) {
         String uid = getUid();
         if (uid == null) {
