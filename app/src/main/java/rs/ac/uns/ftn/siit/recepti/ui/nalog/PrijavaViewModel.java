@@ -21,6 +21,7 @@ public class PrijavaViewModel extends ViewModel {
     private final MutableLiveData<Boolean> nepotvrdjen = new MutableLiveData<>(false);
     private final MutableLiveData<Aktivacija> aktivacija = new MutableLiveData<>();
     private final MutableLiveData<Korisnik> prijavljen = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> resetPoslat = new MutableLiveData<>(false);
 
     public LiveData<Boolean> getIdentifikatorPrazan() { return identifikatorPrazan; }
     public LiveData<Boolean> getLozinkaPrazna() { return lozinkaPrazna; }
@@ -29,6 +30,12 @@ public class PrijavaViewModel extends ViewModel {
     public LiveData<Boolean> getNepotvrdjen() { return nepotvrdjen; }
     public LiveData<Aktivacija> getAktivacija() { return aktivacija; }
     public LiveData<Korisnik> getPrijavljen() { return prijavljen; }
+    public LiveData<Boolean> getResetPoslat() { return resetPoslat; }
+
+    public void resetPoslat() {
+        greska.setValue(null);
+        resetPoslat.setValue(true);
+    }
 
     public void prijavi(String identifikator, String lozinka) {
         if (Boolean.TRUE.equals(ucitavanje.getValue())) {
@@ -40,6 +47,7 @@ public class PrijavaViewModel extends ViewModel {
         identifikatorPrazan.setValue(bezImena);
         lozinkaPrazna.setValue(bezLozinke);
         greska.setValue(null);
+        resetPoslat.setValue(false);
         if (bezImena || bezLozinke) {
             return;
         }

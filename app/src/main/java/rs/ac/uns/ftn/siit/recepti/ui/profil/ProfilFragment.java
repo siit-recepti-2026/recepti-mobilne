@@ -23,6 +23,7 @@ import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.model.Korisnik;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.IzborLokacijeDialog;
+import rs.ac.uns.ftn.siit.recepti.ui.nalog.PromenaLozinkeDialog;
 import rs.ac.uns.ftn.siit.recepti.ui.recept.DetaljiReceptaFragment;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.KarticaReceptaAdapter;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.PrikazLokacije;
@@ -97,6 +98,11 @@ public class ProfilFragment extends Fragment {
                     NavHostFragment.findNavController(this).navigate(R.id.formaReceptaFragment));
             IzborLokacijeDialog.slusajIzbor(getChildFragmentManager(), getViewLifecycleOwner(),
                     lokacija -> viewModel.izmeniRegion(lokacija));
+            View dugmeLozinka = view.findViewById(R.id.dugme_lozinka);
+            dugmeLozinka.setVisibility(View.VISIBLE);
+            dugmeLozinka.setOnClickListener(v -> PromenaLozinkeDialog.prikazi(getChildFragmentManager()));
+            PromenaLozinkeDialog.slusajPromenu(getChildFragmentManager(), getViewLifecycleOwner(), () ->
+                    Snackbar.make(view, R.string.lozinka_promenjena, Snackbar.LENGTH_LONG).show());
         }
 
         viewModel.postavi(uid);
