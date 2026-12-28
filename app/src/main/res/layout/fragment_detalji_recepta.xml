@@ -218,9 +218,10 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical" />
 
-                <!-- Ocene i komentari (sekcija 8, Ilija) -->
-                <FrameLayout
-                    android:id="@+id/ocene_i_komentari"
+                <!-- Ocena (sekcija 8, Ilija); komentari dolaze ispod nje -->
+                <androidx.fragment.app.FragmentContainerView
+                    android:id="@+id/ocena_recepta"
+                    android:name="rs.ac.uns.ftn.siit.recepti.ui.ocena.OcenaReceptaFragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
             </LinearLayout>

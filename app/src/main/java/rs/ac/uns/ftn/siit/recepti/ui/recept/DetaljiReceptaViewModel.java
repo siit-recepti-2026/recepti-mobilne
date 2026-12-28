@@ -11,6 +11,7 @@ import rs.ac.uns.ftn.siit.recepti.data.model.Namirnica;
 import rs.ac.uns.ftn.siit.recepti.data.model.Recept;
 import rs.ac.uns.ftn.siit.recepti.data.repository.NamirnicaRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.ReceptRepository;
+import rs.ac.uns.ftn.siit.recepti.domain.ProsekOcena;
 import rs.ac.uns.ftn.siit.recepti.domain.SkaliranjeRecepta;
 import rs.ac.uns.ftn.siit.recepti.util.Callback;
 
@@ -53,6 +54,17 @@ public class DetaljiReceptaViewModel extends ViewModel {
     }
 
     public LiveData<Recept> getRecept() { return recept; }
+
+
+    // Posle ocenjivanja (sekcija 8) menja se samo prosek, pa recept ne mora ponovo da se cita
+    public void postaviProsek(ProsekOcena prosek) {
+        Recept trenutni = recept.getValue();
+        if (trenutni != null) {
+            trenutni.setProsecnaOcena(prosek.getProsek());
+            trenutni.setBrojOcena(prosek.getBroj());
+            recept.setValue(trenutni);
+        }
+    }
 
     // Izabran broj osoba (sekcija 4); cita ga i rezim kuvanja i dodavanje na listu za kupovinu
     public LiveData<Integer> getBrojOsoba() { return brojOsoba; }
