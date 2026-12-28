@@ -46,6 +46,8 @@ public class ProfilFragment extends Fragment {
     private View sadrzaj;
     private ShapeableImageView slika;
     private TextView korisnickoIme;
+    private View oznakaAdmin;
+    private View dugmeAdmin;
     private TextView brojRecepata;
     private TextView region;
     private TextView biografija;
@@ -65,6 +67,8 @@ public class ProfilFragment extends Fragment {
         sadrzaj = view.findViewById(R.id.sadrzaj);
         slika = view.findViewById(R.id.slika);
         korisnickoIme = view.findViewById(R.id.korisnicko_ime);
+        oznakaAdmin = view.findViewById(R.id.oznaka_admin);
+        dugmeAdmin = view.findViewById(R.id.dugme_admin);
         brojRecepata = view.findViewById(R.id.broj_recepata);
         region = view.findViewById(R.id.region);
         biografija = view.findViewById(R.id.biografija);
@@ -117,6 +121,9 @@ public class ProfilFragment extends Fragment {
         }
 
         viewModel.postavi(uid);
+        if (!svoj) {
+            pratiDodeluUloge(view);
+        }
         prikaziRecepte(view);
         stanje.ucitavanje();
         viewModel.getProfil().observe(getViewLifecycleOwner(), this::prikazi);
@@ -137,6 +144,30 @@ public class ProfilFragment extends Fragment {
         if (viewModel.getProfil() != null) {
             viewModel.ucitajRecepte();
         }
+    }
+
+    private void pratiDodeluUloge(View view) {
+        dugmeAdmin.setOnClickListener(v -> {
+            Korisnik k = viewModel.getProfil().getValue();
+            if (k == null) {
+                return;
+            }
+            DijalogPotvrde.prikazi(requireContext(), getString(R.string.profil_dodela_naslov),
+                    getString(R.string.profil_dodela_poruka, k.getKorisnickoIme()),
+                    R.string.profil_dodeli, viewModel::dodeliUloguAdministratora);
+        });
+        viewModel.getDodelaUToku().observe(getViewLifecycleOwner(), uToku -> dugmeAdmin.setEnabled(!uToku));
+        viewModel.getDodelaUspela().observe(getViewLifecycleOwner(), uspela -> {
+            if (uspela == null) {
+                return;
+            }
+            Korisnik k = viewModel.getProfil().getValue();
+            String poruka = uspela && k != null
+                    ? getString(R.string.profil_dodela_uspela, k.getKorisnickoIme())
+                    : getString(R.string.profil_dodela_neuspela);
+            Snackbar.make(view, poruka, Snackbar.LENGTH_LONG).show();
+            viewModel.porukaDodelePrikazana();
+        });
     }
 
     private void prikaziRecepte(View view) {
@@ -166,6 +197,11 @@ public class ProfilFragment extends Fragment {
         sadrzaj.setVisibility(View.VISIBLE);
 
         korisnickoIme.setText(korisnik.getKorisnickoIme());
+        oznakaAdmin.setVisibility(korisnik.jeAdministrator() ? View.VISIBLE : View.GONE);
+        // Dugme vidi samo administrator, na tudjem profilu korisnika koji jos nije administrator
+        boolean mozeDodela = !svoj && SesijaKorisnika.getInstance(requireContext()).jeAdmin()
+                && !korisnik.jeAdministrator();
+        dugmeAdmin.setVisibility(mozeDodela ? View.VISIBLE : View.GONE);
         // Oblik "Objavljeni recepti: N" je tacan za svaki broj; srpska mnozina zavisi od jezika telefona
         brojRecepata.setText(getString(R.string.profil_broj_recepata, korisnik.getBrojRecepata()));
         prikaziSliku(korisnik.getSlikaId());
