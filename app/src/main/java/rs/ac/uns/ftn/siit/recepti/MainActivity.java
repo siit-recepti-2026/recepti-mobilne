@@ -212,6 +212,7 @@ public class MainActivity extends AppCompatActivity {
 
     private boolean traziPrijavu(int odrediste) {
         return odrediste == R.id.profilFragment
+                || odrediste == R.id.profilKorisnikaFragment
                 || odrediste == R.id.namirniceFragment
                 || odrediste == R.id.kupovinaFragment
                 || odrediste == R.id.listaKupovineFragment
@@ -220,11 +221,19 @@ public class MainActivity extends AppCompatActivity {
                 || odrediste == R.id.omiljeniFragment;
     }
 
+    // Jedna lista i tudji profil ne mogu da se otvore bez svog id-ja, pa se posle prijave
+    // umesto njih otvara pregled lista, odnosno svoj profil.
+    private int odredisteBezId(int odrediste) {
+        if (odrediste == R.id.listaKupovineFragment) {
+            return R.id.kupovinaFragment;
+        }
+        return odrediste == R.id.profilKorisnikaFragment ? R.id.profilFragment : odrediste;
+    }
+
     private boolean proveriPristup(int odrediste) {
         if (traziPrijavu(odrediste) && !sesija.jePrijavljen()) {
             // Jedna lista ne moze da se otvori bez svog id-ja, pa se posle prijave otvara pregled lista.
-            odredistePoslePrijave = odrediste == R.id.listaKupovineFragment
-                    ? R.id.kupovinaFragment : odrediste;
+            odredistePoslePrijave = odredisteBezId(odrediste);
             if (trenutnoOdrediste() != R.id.prijavaFragment) {
                 navigacija.navigate(R.id.prijavaFragment, null,
                         new NavOptions.Builder()

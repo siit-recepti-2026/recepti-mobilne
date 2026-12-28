@@ -221,7 +221,7 @@ public class DetaljiReceptaFragment extends Fragment {
             }
             Bundle argumenti = new Bundle();
             argumenti.putString(ProfilFragment.ARG_KORISNIK_ID, recept.getAutorId());
-            NavHostFragment.findNavController(this).navigate(R.id.profilFragment, argumenti);
+            NavHostFragment.findNavController(this).navigate(R.id.profilKorisnikaFragment, argumenti);
         });
     }
 
