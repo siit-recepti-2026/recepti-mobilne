@@ -95,6 +95,12 @@ public class PrijavaFragment extends Fragment {
         dugmePosaljiPonovo.setOnClickListener(v ->
                 viewModel.posaljiAktivacijuPonovo(tekstIz(unosIdentifikator), tekstIz(unosLozinka)));
         view.findViewById(R.id.dugme_nazad).setOnClickListener(v -> viewModel.nazadNaPrijavu());
+        view.findViewById(R.id.dugme_zaboravljena).setOnClickListener(v ->
+                ResetLozinkeDialog.prikazi(getChildFragmentManager(), tekstIz(unosIdentifikator)));
+        ResetLozinkeDialog.slusajSlanje(getChildFragmentManager(), getViewLifecycleOwner(), viewModel::resetPoslat);
+        View resetPoruka = view.findViewById(R.id.reset_poruka);
+        viewModel.getResetPoslat().observe(getViewLifecycleOwner(), poslat ->
+                resetPoruka.setVisibility(poslat ? View.VISIBLE : View.GONE));
 
         viewModel.getIdentifikatorPrazan().observe(getViewLifecycleOwner(), prazno ->
                 poljeIdentifikator.setError(prazno ? getString(R.string.nalog_greska_obavezno) : null));

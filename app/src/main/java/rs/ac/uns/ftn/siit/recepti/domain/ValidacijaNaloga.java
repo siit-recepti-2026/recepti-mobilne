@@ -21,7 +21,8 @@ public final class ValidacijaNaloga {
         EMAIL_NEISPRAVAN,
         LOZINKA_DUZINA,
         LOZINKA_SLOVO_I_BROJ,
-        LOZINKE_SE_RAZLIKUJU
+        LOZINKE_SE_RAZLIKUJU,
+        ISTA_LOZINKA
     }
 
     private static final Pattern ZNAKOVI_IMENA = Pattern.compile("^[A-Za-z0-9._-]+$");
@@ -59,6 +60,14 @@ public final class ValidacijaNaloga {
             return Greska.LOZINKA_DUZINA;
         }
         return SLOVO_I_BROJ.matcher(lozinka).matches() ? null : Greska.LOZINKA_SLOVO_I_BROJ;
+    }
+
+    public static Greska proveriNovuLozinku(String stara, String nova) {
+        Greska greska = proveriLozinku(nova);
+        if (greska != null) {
+            return greska;
+        }
+        return nova.equals(stara) ? Greska.ISTA_LOZINKA : null;
     }
 
     public static Greska proveriPonovljenuLozinku(String lozinka, String ponovljena) {

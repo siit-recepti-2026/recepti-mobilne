@@ -9,6 +9,7 @@ public class NalogException extends Exception {
         EMAIL_NEISPRAVAN,
         SLABA_LOZINKA,
         POGRESNI_PODACI,
+        POGRESNA_STARA_LOZINKA,
         EMAIL_NIJE_POTVRDJEN,
         NALOG_OBRISAN,
         REGISTRACIJA_NIJE_ZAVRSENA,

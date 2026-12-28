@@ -9,6 +9,8 @@ import androidx.lifecycle.LiveData;
 
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
@@ -283,6 +285,38 @@ public class KorisnikRepository {
         auth.signOut();
     }
 
+    // Lozinka
+
+    // Firebase menja lozinku samo posle nedavne prijave, pa se stara lozinka prvo proverava ponovnom prijavom.
+    public void promeniLozinku(String stara, String nova, Callback<Void> callback) {
+        FirebaseUser korisnik = auth.getCurrentUser();
+        if (korisnik == null || korisnik.getEmail() == null) {
+            callback.greska(new NalogException(Razlog.NEPOZNATO));
+            return;
+        }
+        AuthCredential podaci = EmailAuthProvider.getCredential(korisnik.getEmail(), stara);
+        korisnik.reauthenticate(podaci)
+                .addOnSuccessListener(v -> korisnik.updatePassword(nova)
+                        .addOnSuccessListener(x -> callback.uspeh(null))
+                        .addOnFailureListener(e -> callback.greska(prevediNovuLozinku(e))))
+                .addOnFailureListener(e -> callback.greska(
+                        e instanceof FirebaseAuthInvalidCredentialsException
+                                ? new NalogException(Razlog.POGRESNA_STARA_LOZINKA, e) : prevedi(e)));
+    }
+
+    // Nepostojeci nalog se javlja kao uspeh, da se ne otkrije koji emailovi imaju nalog.
+    public void posaljiResetLozinke(String email, Callback<Void> callback) {
+        auth.sendPasswordResetEmail(email.trim())
+                .addOnSuccessListener(v -> callback.uspeh(null))
+                .addOnFailureListener(e -> {
+                    if (e instanceof FirebaseAuthInvalidUserException) {
+                        callback.uspeh(null);
+                    } else {
+                        callback.greska(prevedi(e));
+                    }
+                });
+    }
+
     // Profil
 
     // Prati profil uzivo, pa se vidi i nova slika i promena broja recepata.
@@ -399,6 +433,14 @@ public class KorisnikRepository {
     private static NalogException prevediPrijavu(Exception e) {
         if (e instanceof FirebaseAuthInvalidCredentialsException || e instanceof FirebaseAuthInvalidUserException) {
             return new NalogException(Razlog.POGRESNI_PODACI, e);
+        }
+        return prevedi(e);
+    }
+
+    // Posle uspesne ponovne prijave neispravni podaci mogu biti samo nova lozinka (npr. politika iz konzole)
+    private static NalogException prevediNovuLozinku(Exception e) {
+        if (e instanceof FirebaseAuthWeakPasswordException || e instanceof FirebaseAuthInvalidCredentialsException) {
+            return new NalogException(Razlog.SLABA_LOZINKA, e);
         }
         return prevedi(e);
     }
