@@ -25,6 +25,7 @@ import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.IzborLokacijeDialog;
 import rs.ac.uns.ftn.siit.recepti.ui.nalog.PromenaLozinkeDialog;
 import rs.ac.uns.ftn.siit.recepti.ui.recept.DetaljiReceptaFragment;
+import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.DijalogPotvrde;
 import rs.ac.uns.ftn.siit.recepti.ui.zajednicko.KarticaReceptaAdapter;
 import rs.ac.uns.ftn.siit.recepti.ui.lokacija.PrikazLokacije;
 import rs.ac.uns.ftn.siit.recepti.ui.slike.IzborSlike;
@@ -103,6 +104,12 @@ public class ProfilFragment extends Fragment {
             dugmeLozinka.setOnClickListener(v -> PromenaLozinkeDialog.prikazi(getChildFragmentManager()));
             PromenaLozinkeDialog.slusajPromenu(getChildFragmentManager(), getViewLifecycleOwner(), () ->
                     Snackbar.make(view, R.string.lozinka_promenjena, Snackbar.LENGTH_LONG).show());
+            View dugmeOdjava = view.findViewById(R.id.dugme_odjava);
+            dugmeOdjava.setVisibility(View.VISIBLE);
+            // Posle odjave MainActivity vodi na prijavu, jer profil vidi samo prijavljen korisnik
+            dugmeOdjava.setOnClickListener(v -> DijalogPotvrde.prikazi(requireContext(),
+                    getString(R.string.profil_odjava_naslov), getString(R.string.profil_odjava_poruka),
+                    R.string.profil_odjavi_se, () -> SesijaKorisnika.getInstance(requireContext()).odjavi()));
         }
 
         viewModel.postavi(uid);

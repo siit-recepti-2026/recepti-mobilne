@@ -56,6 +56,9 @@
     <string name="lozinka_promeni">Promeni</string>
     <string name="lozinka_promenjena">Lozinka je promenjena.</string>
     <string name="profil_promeni_lozinku">Promeni lozinku</string>
+    <string name="profil_odjavi_se">Odjavi se</string>
+    <string name="profil_odjava_naslov">Odjaviti se?</string>
+    <string name="profil_odjava_poruka">Za ponovni ulazak trebaće ti korisničko ime ili email i lozinka.</string>
     <string name="reset_dugme">Zaboravljena lozinka?</string>
     <string name="reset_naslov">Zaboravljena lozinka</string>
     <string name="reset_opis">Unesi email naloga. Poslaćemo ti link za postavljanje nove lozinke.</string>
