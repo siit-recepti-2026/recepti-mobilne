@@ -155,7 +155,7 @@ public class PromenaLozinkeDialog extends DialogFragment {
         switch (greska) {
             case OBAVEZNO: return getString(R.string.nalog_greska_obavezno);
             case LOZINKA_DUZINA: return getString(R.string.nalog_greska_lozinka_duzina);
-            case LOZINKA_SLOVO_I_BROJ: return getString(R.string.nalog_greska_lozinka_slovo_broj);
+            case LOZINKA_BROJ: return getString(R.string.nalog_greska_lozinka_broj);
             case LOZINKE_SE_RAZLIKUJU: return getString(R.string.nalog_greska_lozinke_razlicite);
             case ISTA_LOZINKA: return getString(R.string.nalog_greska_ista_lozinka);
             default: return null;

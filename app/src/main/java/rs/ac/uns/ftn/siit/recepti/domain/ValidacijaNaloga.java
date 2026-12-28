@@ -3,7 +3,8 @@ package rs.ac.uns.ftn.siit.recepti.domain;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-// Ista pravila kao RegistracijaZahtev i IspravnaLozinka na serveru (ISS).
+// Korisnicko ime i email po istim pravilima kao RegistracijaZahtev na serveru (ISS).
+// Lozinka po istoj politici kao u Firebase konzoli (najmanje 8 znakova i cifra), jer nju proverava i stranica za reset.
 // Metode vracaju null kada je vrednost ispravna.
 public final class ValidacijaNaloga {
 
@@ -11,7 +12,8 @@ public final class ValidacijaNaloga {
     public static final int MAX_KORISNICKO_IME = 50;
     public static final int MAX_EMAIL = 255;
     public static final int MIN_LOZINKA = 8;
-    public static final int MAX_LOZINKA = 72;
+    // Najvise sto Firebase prima
+    public static final int MAX_LOZINKA = 4096;
     public static final int MAX_BIOGRAFIJA = 1000;
 
     public enum Greska {
@@ -20,14 +22,14 @@ public final class ValidacijaNaloga {
         KORISNICKO_IME_ZNAKOVI,
         EMAIL_NEISPRAVAN,
         LOZINKA_DUZINA,
-        LOZINKA_SLOVO_I_BROJ,
+        LOZINKA_BROJ,
         LOZINKE_SE_RAZLIKUJU,
         ISTA_LOZINKA
     }
 
     private static final Pattern ZNAKOVI_IMENA = Pattern.compile("^[A-Za-z0-9._-]+$");
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-    private static final Pattern SLOVO_I_BROJ = Pattern.compile("^(?=.*\\p{L})(?=.*\\d).+$");
+    private static final Pattern BROJ = Pattern.compile(".*[0-9].*", Pattern.DOTALL);
 
     private ValidacijaNaloga() {
     }
@@ -59,7 +61,7 @@ public final class ValidacijaNaloga {
         if (lozinka.length() < MIN_LOZINKA || lozinka.length() > MAX_LOZINKA) {
             return Greska.LOZINKA_DUZINA;
         }
-        return SLOVO_I_BROJ.matcher(lozinka).matches() ? null : Greska.LOZINKA_SLOVO_I_BROJ;
+        return BROJ.matcher(lozinka).matches() ? null : Greska.LOZINKA_BROJ;
     }
 
     public static Greska proveriNovuLozinku(String stara, String nova) {

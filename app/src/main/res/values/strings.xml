@@ -30,13 +30,13 @@
     <string name="nalog_korisnicko_ime">Korisničko ime</string>
     <string name="nalog_email">Email</string>
     <string name="nalog_lozinka">Lozinka</string>
-    <string name="nalog_lozinka_pomoc">Najmanje 8 znakova, bar jedno slovo i jedan broj</string>
+    <string name="nalog_lozinka_pomoc">Najmanje 8 znakova, bar jedan broj</string>
     <string name="nalog_greska_obavezno">Ovo polje je obavezno.</string>
     <string name="nalog_greska_ime_duzina">Korisničko ime mora imati od 3 do 50 znakova.</string>
     <string name="nalog_greska_ime_znakovi">Dozvoljena su slova bez kvačica, brojevi i znakovi . _ -</string>
     <string name="nalog_greska_email">Email nije u ispravnom formatu.</string>
-    <string name="nalog_greska_lozinka_duzina">Lozinka mora imati od 8 do 72 znaka.</string>
-    <string name="nalog_greska_lozinka_slovo_broj">Lozinka mora sadržati bar jedno slovo i bar jedan broj.</string>
+    <string name="nalog_greska_lozinka_duzina">Lozinka mora imati najmanje 8 znakova.</string>
+    <string name="nalog_greska_lozinka_broj">Lozinka mora sadržati bar jedan broj.</string>
     <string name="nalog_greska_lozinke_razlicite">Lozinke se ne poklapaju.</string>
     <string name="nalog_greska_ime_zauzeto">Korisničko ime je zauzeto.</string>
     <string name="nalog_greska_email_zauzet">Nalog sa ovim emailom već postoji.</string>
