@@ -6,12 +6,17 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import rs.ac.uns.ftn.siit.recepti.data.model.ListaKupovine;
 import rs.ac.uns.ftn.siit.recepti.data.repository.ListaKupovineRepository;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SesijaKorisnika;
+import rs.ac.uns.ftn.siit.recepti.data.model.StavkaKupovine;
+import rs.ac.uns.ftn.siit.recepti.data.model.StavkaRecepta;
+import rs.ac.uns.ftn.siit.recepti.domain.DodavanjeNaListu;
 
 public class ListeKupovineViewModel extends AndroidViewModel {
 
@@ -54,6 +59,30 @@ public class ListeKupovineViewModel extends AndroidViewModel {
         } else {
             repository.izmeni(korisnikId, lista);
         }
+    }
+
+    // Dodaje sastojke recepta na postojecu listu.
+    // Vraca id liste, ili null ako na njoj nema mesta za toliko namirnica.
+    @Nullable
+    public String dodajSastojke(ListaKupovine lista, List<StavkaRecepta> sastojci) {
+        List<StavkaKupovine> stavke = new ArrayList<>();
+        for (StavkaKupovine stavka : lista.getStavke()) {
+            stavke.add(stavka.kopija());
+        }
+        DodavanjeNaListu.dodaj(stavke, sastojci);
+        if (stavke.size() > DodavanjeNaListu.NAJVISE_STAVKI) {
+            return null;
+        }
+        repository.sacuvajStavke(korisnikId, lista.getId(), stavke, lista.isArhivirana());
+        return lista.getId();
+    }
+
+    // Pravi novu listu od sastojaka recepta i vraca njen id.
+    public String napraviOdSastojaka(String naziv, List<StavkaRecepta> sastojci) {
+        ListaKupovine nova = new ListaKupovine();
+        nova.setNaziv(naziv);
+        DodavanjeNaListu.dodaj(nova.getStavke(), sastojci);
+        return repository.kreiraj(korisnikId, nova);
     }
 
     public void obrisi(ListaKupovine lista) {

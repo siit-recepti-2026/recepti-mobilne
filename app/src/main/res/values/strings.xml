@@ -309,4 +309,17 @@
     <string name="dostupne_najvise_opis">Koliko namirnica sme da nedostaje</string>
     <string name="dostupne_izabrano">Izabrano: %1$d</string>
     <string name="dostupne_istekle">Namirnice kojima je istekao rok se ne računaju. Klikni na namirnicu da je izmeniš.</string>
+    <string name="na_listu_otvori_izbor">Dodaj na listu za kupovinu</string>
+    <string name="na_listu_naslov">Dodaj na listu</string>
+    <string name="na_listu_sve">Sve</string>
+    <string name="na_listu_nemam">Samo što nemam</string>
+    <string name="na_listu_sastojak">%1$s %2$s %3$s</string>
+    <string name="na_listu_izbor">Lista za kupovinu</string>
+    <string name="na_listu_nova">+ Napravi novu listu</string>
+    <string name="na_listu_isti_naziv">%1$s (%2$s)</string>
+    <string name="na_listu_dodaj">Dodaj</string>
+    <string name="na_listu_dodato">Dodato na listu %1$s.</string>
+    <string name="na_listu_otvori">Otvori</string>
+    <string name="na_listu_puna">Lista može da ima najviše 200 namirnica.</string>
+
 </resources>
