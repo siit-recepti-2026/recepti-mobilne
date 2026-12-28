@@ -49,7 +49,7 @@
                 android:imeOptions="actionNext"
                 android:nextFocusForward="@id/unos_ponovljena"
                 android:inputType="textPassword"
-                android:maxLength="72" />
+                android:maxLength="4096" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -68,7 +68,7 @@
                 android:autofillHints="newPassword"
                 android:imeOptions="actionDone"
                 android:inputType="textPassword"
-                android:maxLength="72" />
+                android:maxLength="4096" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView

@@ -151,7 +151,7 @@ public class RegistracijaFragment extends Fragment {
             case KORISNICKO_IME_ZNAKOVI: return getString(R.string.nalog_greska_ime_znakovi);
             case EMAIL_NEISPRAVAN: return getString(R.string.nalog_greska_email);
             case LOZINKA_DUZINA: return getString(R.string.nalog_greska_lozinka_duzina);
-            case LOZINKA_SLOVO_I_BROJ: return getString(R.string.nalog_greska_lozinka_slovo_broj);
+            case LOZINKA_BROJ: return getString(R.string.nalog_greska_lozinka_broj);
             case LOZINKE_SE_RAZLIKUJU: return getString(R.string.nalog_greska_lozinke_razlicite);
             default: return null;
         }
