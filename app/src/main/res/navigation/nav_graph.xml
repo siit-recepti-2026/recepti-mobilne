@@ -9,6 +9,8 @@
     <fragment android:id="@+id/mapaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.mapa.MapaFragment" android:label="@string/nav_mapa" />
     <fragment android:id="@+id/namirniceFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.namirnice.NamirniceFragment" android:label="@string/nav_namirnice" />
     <fragment android:id="@+id/profilFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.profil.ProfilFragment" android:label="@string/nav_profil" />
+    <!-- Profil otvoren sa recepta ili komentara. Odvojen je od kartice Profil, da bi donja traka ostala na kartici sa koje se doslo -->
+    <fragment android:id="@+id/profilKorisnikaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.profil.ProfilFragment" android:label="@string/nav_profil" />
     <fragment android:id="@+id/notifikacijeFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.notifikacije.NotifikacijeFragment" android:label="@string/nav_notifikacije" />
     <fragment android:id="@+id/kupovinaFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.kupovina.KupovinaFragment" android:label="@string/nav_kupovina" />
     <fragment android:id="@+id/listaKupovineFragment" android:name="rs.ac.uns.ftn.siit.recepti.ui.kupovina.ListaKupovineFragment" android:label="@string/nav_lista_kupovine" />
