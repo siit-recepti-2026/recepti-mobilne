@@ -58,6 +58,13 @@
     <string name="profil_promeni_lozinku">Promeni lozinku</string>
     <string name="profil_odjavi_se">Odjavi se</string>
     <string name="profil_odjava_naslov">Odjaviti se?</string>
+    <string name="profil_administrator">Administrator</string>
+    <string name="profil_dodeli_admina">Dodeli ulogu administratora</string>
+    <string name="profil_dodela_naslov">Dodela uloge</string>
+    <string name="profil_dodela_poruka">Dodeliti ulogu administratora korisniku %1$s? Uloga se posle ne može oduzeti.</string>
+    <string name="profil_dodeli">Dodeli</string>
+    <string name="profil_dodela_uspela">%1$s je sada administrator.</string>
+    <string name="profil_dodela_neuspela">Uloga nije dodeljena. Pokušaj ponovo.</string>
     <string name="profil_odjava_poruka">Za ponovni ulazak trebaće ti korisničko ime ili email i lozinka.</string>
     <string name="reset_dugme">Zaboravljena lozinka?</string>
     <string name="reset_naslov">Zaboravljena lozinka</string>

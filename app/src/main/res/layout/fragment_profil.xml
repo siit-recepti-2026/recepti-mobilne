@@ -66,6 +66,16 @@
                     android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
                 <TextView
+                    android:id="@+id/oznaka_admin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/profil_administrator"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorPrimary"
+                    android:visibility="gone" />
+
+                <TextView
                     android:id="@+id/broj_recepata"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -107,6 +117,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text="@string/profil_odjavi_se"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/dugme_admin"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profil_dodeli_admina"
                         android:visibility="gone" />
                 </LinearLayout>
 

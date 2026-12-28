@@ -25,6 +25,9 @@ public class ProfilViewModel extends ViewModel {
     private final KorisnikRepository korisnici = KorisnikRepository.getInstance();
     private final MutableLiveData<Boolean> cuvanjeSlike = new MutableLiveData<>(false);
     private final MutableLiveData<Boolean> izmenaNeuspela = new MutableLiveData<>(false);
+    // null dok nema dodele; true ili false kad se zavrsi
+    private final MutableLiveData<Boolean> dodelaUspela = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> dodelaUToku = new MutableLiveData<>(false);
 
     private String uid;
     private LiveData<Korisnik> profil;
@@ -86,6 +89,34 @@ public class ProfilViewModel extends ViewModel {
 
     public void porukaPrikazana() {
         izmenaNeuspela.setValue(false);
+    }
+
+    public LiveData<Boolean> getDodelaUspela() { return dodelaUspela; }
+    public LiveData<Boolean> getDodelaUToku() { return dodelaUToku; }
+
+    // Profil se prati uzivo, pa posle dodele sam pokaze oznaku i sakrije dugme
+    public void dodeliUloguAdministratora() {
+        if (Boolean.TRUE.equals(dodelaUToku.getValue())) {
+            return;
+        }
+        dodelaUToku.setValue(true);
+        korisnici.dodeliUloguAdministratora(uid, new Callback<Void>() {
+            @Override
+            public void uspeh(Void v) {
+                dodelaUToku.setValue(false);
+                dodelaUspela.setValue(true);
+            }
+
+            @Override
+            public void greska(Exception e) {
+                dodelaUToku.setValue(false);
+                dodelaUspela.setValue(false);
+            }
+        });
+    }
+
+    public void porukaDodelePrikazana() {
+        dodelaUspela.setValue(null);
     }
 
     // Uspeh se ne javlja posebno: profil se prati uzivo, pa se izmena odmah vidi.
