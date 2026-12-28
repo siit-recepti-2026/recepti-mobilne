@@ -54,12 +54,16 @@ public final class DostupnostNamirnica {
         return rezultat;
     }
 
+    public static boolean nedostaje(String namirnicaId, Set<String> dostupne) {
+        return !VODA.equals(namirnicaId) && !dostupne.contains(namirnicaId);
+    }
+
     private static List<String> staNedostaje(Recept recept, Set<String> dostupne) {
         // Ista namirnica moze da bude u receptu dva puta, a broji se jednom
         Map<String, String> nedostaje = new LinkedHashMap<>();
         for (StavkaRecepta stavka : recept.getSastojci()) {
             String id = stavka.getNamirnicaId();
-            if (!VODA.equals(id) && !dostupne.contains(id)) {
+            if (nedostaje(id, dostupne)) {
                 nedostaje.put(id, stavka.getNaziv());
             }
         }
