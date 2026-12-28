@@ -308,6 +308,43 @@ service cloud.firestore {
           && ocenaPratiProsek(receptId);
         allow delete: if false;
       }
+
+      // Komentari (S2): citaju ih svi, a pise korisnik sa potvrdjenim emailom pod svojim imenom.
+      match /komentari/{komentarId} {
+        function ispravanTekst() {
+          return request.resource.data.tekst is string
+            && request.resource.data.tekst.trim().size() > 0
+            && request.resource.data.tekst.size() <= 1000;
+        }
+
+        // Upit mora da sadrzi uslov obrisan == false.
+        allow read: if resource.data.obrisan == false || jeAdmin();
+
+        // Odgovor moze da se napise samo na komentar istog recepta koji nije obrisan.
+        allow create: if potvrdjen()
+          && request.resource.data.keys().hasOnly(
+               ['tekst', 'autorId', 'autorKorisnickoIme', 'datum', 'roditeljId', 'izmenjen', 'obrisan'])
+          && ispravanTekst()
+          && request.resource.data.autorId == request.auth.uid
+          && request.resource.data.autorKorisnickoIme
+               == get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.korisnickoIme
+          && request.resource.data.datum == request.time
+          && request.resource.data.izmenjen == false
+          && request.resource.data.obrisan == false
+          && get(/databases/$(database)/documents/recepti/$(receptId)).data.obrisan == false
+          && (request.resource.data.get('roditeljId', null) == null
+            || get(/databases/$(database)/documents/recepti/$(receptId)/komentari/$(request.resource.data.roditeljId)).data.obrisan == false);
+
+        // Autor menja tekst ili logicki brise komentar. Autor, datum i roditelj se ne menjaju.
+        allow update: if jaSam(resource.data.autorId)
+          && resource.data.obrisan == false
+          && ((menjaSamo(['tekst', 'izmenjen'])
+              && ispravanTekst()
+              && request.resource.data.izmenjen == true)
+            || (menjaSamo(['obrisan']) && request.resource.data.obrisan == true));
+
+        allow delete: if false;
+      }
     }
 
     // Ocene svih recepata odjednom, za popularne recepte na pocetnoj strani; vidi ih i gost.
