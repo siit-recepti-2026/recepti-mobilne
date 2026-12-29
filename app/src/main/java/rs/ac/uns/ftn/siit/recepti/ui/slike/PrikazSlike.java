@@ -2,6 +2,8 @@ package rs.ac.uns.ftn.siit.recepti.ui.slike;
 
 import android.graphics.Bitmap;
 import android.widget.ImageView;
+import android.content.Context;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import rs.ac.uns.ftn.siit.recepti.R;
 import rs.ac.uns.ftn.siit.recepti.data.repository.SlikaRepository;
@@ -10,6 +12,17 @@ import rs.ac.uns.ftn.siit.recepti.util.Callback;
 public final class PrikazSlike {
 
     private PrikazSlike() {
+    }
+
+    // Uvecana slika, na klik na umanjenu
+    public static void prikaziVeliku(Context context, String slikaId) {
+        ImageView velika = new ImageView(context);
+        velika.setAdjustViewBounds(true);
+        prikazi(velika, slikaId, false);
+        new MaterialAlertDialogBuilder(context)
+                .setView(velika)
+                .setPositiveButton(R.string.recept_zatvori, null)
+                .show();
     }
 
     // mala = true u listama i za sicice, false na detaljima.
