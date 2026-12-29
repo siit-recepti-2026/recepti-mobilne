@@ -38,13 +38,28 @@ public class IzborSlike {
     private final ActivityResultLauncher<String> dozvolaZaKameru;
 
     public IzborSlike(Fragment fragment, Slusalac slusalac) {
+        this(fragment, 1, slusalac);
+    }
+
+    // najvise je broj slika koje mogu odjednom da se izaberu iz galerije.
+    // Slusalac se poziva za svaku izabranu sliku posebno.
+    public IzborSlike(Fragment fragment, int najvise, Slusalac slusalac) {
         this.fragment = fragment;
         this.slusalac = slusalac;
-        galerija = fragment.registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-            if (uri != null) {
-                slusalac.izabrana(uri);
-            }
-        });
+        if (najvise > 1) {
+            galerija = fragment.registerForActivityResult(
+                    new ActivityResultContracts.PickMultipleVisualMedia(najvise), izabrane -> {
+                        for (Uri uri : izabrane) {
+                            slusalac.izabrana(uri);
+                        }
+                    });
+        } else {
+            galerija = fragment.registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    slusalac.izabrana(uri);
+                }
+            });
+        }
         kamera = fragment.registerForActivityResult(new ActivityResultContracts.TakePicture(), uspelo -> {
             if (Boolean.TRUE.equals(uspelo)) {
                 slusalac.izabrana(uriZaKameru());
