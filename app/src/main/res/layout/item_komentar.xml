@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -34,24 +35,65 @@
             android:orientation="vertical"
             android:paddingTop="4dp">
 
-            <TextView
-                android:id="@+id/komentar_autor"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:paddingVertical="4dp"
-                android:textAppearance="?attr/textAppearanceTitleSmall"
-                android:textColor="?attr/colorPrimary"
-                android:textStyle="bold"
-                tools:text="ilija ▸ stefan" />
-
-            <TextView
-                android:id="@+id/komentar_datum"
+            <!-- Klik na sliku, ime ili datum otvara profil autora -->
+            <LinearLayout
+                android:id="@+id/komentar_zaglavlje"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorOnSurfaceVariant"
-                tools:text="28.12.2026. 20:12 (izmenjeno)" />
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="12dp"
+                    android:importantForAccessibility="noHideDescendants">
+
+                    <TextView
+                        android:id="@+id/komentar_slovo_autora"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/krug_autora"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        tools:text="I" />
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/komentar_slika_autora"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/komentar_autor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="?attr/colorPrimary"
+                        android:textStyle="bold"
+                        tools:text="ilija ▸ stefan" />
+
+                    <TextView
+                        android:id="@+id/komentar_datum"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        tools:text="28.12.2026. 20:12 (izmenjeno)" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/komentar_tekst"
@@ -60,6 +102,19 @@
                 android:layout_marginTop="4dp"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 tools:text="Odlične palačinke!" />
+
+            <HorizontalScrollView
+                android:id="@+id/komentar_okvir_slika"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <LinearLayout
+                    android:id="@+id/komentar_slike"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
 
             <LinearLayout
                 android:layout_width="match_parent"

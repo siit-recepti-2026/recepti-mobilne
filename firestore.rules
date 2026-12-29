@@ -311,10 +311,11 @@ service cloud.firestore {
 
       // Komentari (S2): citaju ih svi, a pise korisnik sa potvrdjenim emailom pod svojim imenom.
       match /komentari/{komentarId} {
-        function ispravanTekst() {
+        function ispravanSadrzaj() {
           return request.resource.data.tekst is string
             && request.resource.data.tekst.trim().size() > 0
-            && request.resource.data.tekst.size() <= 1000;
+            && request.resource.data.tekst.size() <= 1000
+            && opcionaLista(request.resource.data, 'slikeIds', 10);
         }
 
         // Upit mora da sadrzi uslov obrisan == false.
@@ -323,8 +324,9 @@ service cloud.firestore {
         // Odgovor moze da se napise samo na komentar istog recepta koji nije obrisan.
         allow create: if potvrdjen()
           && request.resource.data.keys().hasOnly(
-               ['tekst', 'autorId', 'autorKorisnickoIme', 'datum', 'roditeljId', 'izmenjen', 'obrisan'])
-          && ispravanTekst()
+               ['tekst', 'slikeIds', 'autorId', 'autorKorisnickoIme', 'datum', 'roditeljId',
+                'izmenjen', 'obrisan'])
+          && ispravanSadrzaj()
           && request.resource.data.autorId == request.auth.uid
           && request.resource.data.autorKorisnickoIme
                == get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.korisnickoIme
@@ -335,11 +337,11 @@ service cloud.firestore {
           && (request.resource.data.get('roditeljId', null) == null
             || get(/databases/$(database)/documents/recepti/$(receptId)/komentari/$(request.resource.data.roditeljId)).data.obrisan == false);
 
-        // Autor menja tekst ili logicki brise komentar. Autor, datum i roditelj se ne menjaju.
+        // Autor menja tekst i slike ili logicki brise komentar. Autor, datum i roditelj se ne menjaju.
         allow update: if jaSam(resource.data.autorId)
           && resource.data.obrisan == false
-          && ((menjaSamo(['tekst', 'izmenjen'])
-              && ispravanTekst()
+          && ((menjaSamo(['tekst', 'slikeIds', 'izmenjen'])
+              && ispravanSadrzaj()
               && request.resource.data.izmenjen == true)
             || (menjaSamo(['obrisan']) && request.resource.data.obrisan == true));
 

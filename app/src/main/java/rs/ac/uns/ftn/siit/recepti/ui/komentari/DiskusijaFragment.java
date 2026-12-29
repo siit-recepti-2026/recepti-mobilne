@@ -67,6 +67,7 @@ public class DiskusijaFragment extends Fragment implements DiskusijaAdapter.Akci
                     }
                 });
         viewModel.getStavke().observe(getViewLifecycleOwner(), this::prikazi);
+        viewModel.getSlikeAutora().observe(getViewLifecycleOwner(), adapter::postaviSlikeAutora);
         viewModel.getSesija().observe(getViewLifecycleOwner(),
                 sesija -> adapter.postaviKorisnika(viewModel.getKorisnikId()));
         viewModel.getBrisanjeNeuspelo().observe(getViewLifecycleOwner(), neuspelo -> {

@@ -45,13 +45,14 @@ public class KomentarRepository {
     }
 
     // roditeljId je komentar na koji se odgovara, ili null za komentar na recept.
-    public void dodaj(String receptId, String autorId, String tekst, @Nullable String roditeljId,
-                      Callback<Void> callback) {
+    public void dodaj(String receptId, String autorId, String tekst, List<String> slikeIds,
+                      @Nullable String roditeljId, Callback<Void> callback) {
         DocumentReference autor = baza.collection("korisnici").document(autorId);
         DocumentReference novi = kolekcija(receptId).document();
         izvrsi(transakcija -> {
             Komentar komentar = new Komentar();
             komentar.setTekst(tekst);
+            komentar.setSlikeIds(slikeIds);
             komentar.setAutorId(autorId);
             komentar.setAutorKorisnickoIme(transakcija.get(autor).getString("korisnickoIme"));
             komentar.setRoditeljId(roditeljId);
@@ -60,9 +61,11 @@ public class KomentarRepository {
         }, callback);
     }
 
-    public void izmeni(String receptId, String komentarId, String tekst, Callback<Void> callback) {
+    public void izmeni(String receptId, String komentarId, String tekst, List<String> slikeIds,
+                       Callback<Void> callback) {
         izvrsi(transakcija -> {
-            transakcija.update(kolekcija(receptId).document(komentarId), "tekst", tekst, "izmenjen", true);
+            transakcija.update(kolekcija(receptId).document(komentarId),
+                    "tekst", tekst, "slikeIds", slikeIds, "izmenjen", true);
             return null;
         }, callback);
     }

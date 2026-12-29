@@ -386,4 +386,8 @@
     <string name="komentar_brisanje">Da li sigurno želiš da obrišeš ovaj komentar?</string>
     <string name="komentar_brisanje_odgovori">Obrisaće se i svi odgovori na ovaj komentar (%1$d).</string>
     <string name="komentar_nije_obrisan">Komentar nije obrisan. Proveri internet i pokušaj ponovo.</string>
+    <string name="komentar_slike">Slike %1$d/%2$d</string>
+    <string name="komentar_slike_otpremanje">Otpremanje…</string>
+    <string name="komentar_slika_opis">Slika uz komentar</string>
+    <string name="komentar_previse_slika">Uz komentar može da ide najviše 10 slika.</string>
 </resources>
